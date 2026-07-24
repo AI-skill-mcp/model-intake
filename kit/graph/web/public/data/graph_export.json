@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1.0",
-  "generated_at": "2026-07-24T08:13:19.778811+00:00",
+  "generated_at": "2026-07-24T08:13:36.558134+00:00",
   "stats": {
     "nodes": 278,
     "edges": 1165,
@@ -1477,7 +1477,9 @@
       "model_id": "hdock",
       "name": "HDOCK",
       "display_name": "HDOCK",
-      "alias": [],
+      "alias": [
+        "HDOCKlite"
+      ],
       "summary": "HDOCK 是华中科大 Huang 实验室开发的蛋白-蛋白（及蛋白-核酸）对接服务与本地引擎，采用**模板建模 + 从头对接**混合策略，提供 HDOCKlite 单机版。",
       "version": null,
       "node_subtype": "downstream",
@@ -1487,7 +1489,7 @@
       "multimodal": false,
       "commercial_use": "unknown",
       "source_path": "bioinformatics/model/interaction/hdock.md",
-      "content_hash": "08b3b2a8bb10d83bef7d9006fe6267ea55be12a23f7cc102b08d064f3df55d05",
+      "content_hash": "cb76049660b27d8291bd60c6a496f558a7c9d4df55bf75a2f102212fb9802922",
       "online_resources": {
         "github": "https://github.com/huang-laboratory/HDOCKlite"
       },
@@ -9360,7 +9362,7 @@
       },
       "to": {
         "node_type": "Model",
-        "id": "clean-ecn"
+        "id": "pplm"
       },
       "properties": {}
     },
@@ -9372,7 +9374,7 @@
       },
       "to": {
         "node_type": "Model",
-        "id": "clean-ecn"
+        "id": "pplm"
       },
       "properties": {}
     },
@@ -13702,7 +13704,7 @@
       },
       "to": {
         "node_type": "Model",
-        "id": "clean-ecn"
+        "id": "pplm"
       },
       "properties": {}
     },
@@ -13738,7 +13740,7 @@
       },
       "to": {
         "node_type": "Model",
-        "id": "clean-ecn"
+        "id": "pplm"
       },
       "properties": {}
     },
@@ -17750,7 +17752,7 @@
       },
       "to": {
         "node_type": "Model",
-        "id": "clean-ecn"
+        "id": "pplm"
       },
       "properties": {}
     },
@@ -17896,7 +17898,7 @@
       },
       "to": {
         "node_type": "Model",
-        "id": "clean-ecn"
+        "id": "pplm"
       },
       "properties": {}
     },
@@ -17994,7 +17996,7 @@
       },
       "to": {
         "node_type": "Model",
-        "id": "clean-ecn"
+        "id": "pplm"
       },
       "properties": {}
     },
@@ -18104,7 +18106,7 @@
       },
       "to": {
         "node_type": "Model",
-        "id": "clean-ecn"
+        "id": "pplm"
       },
       "properties": {}
     },
