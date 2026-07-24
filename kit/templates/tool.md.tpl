@@ -14,8 +14,8 @@
 | 字段 | 值 |
 |------|-----|
 | `tool_id` | <小写连字符>（**勿**在表格值外加反引号） |
-| `name` | |
-| `alias` | （可选） |
+| `name` | **常用短名**（简洁可分辨；禁止论文标题或一句话）如 `OpenFE` / `PRODIGY` |
+| `alias` | （可选；曾用名 / 扩写全称） |
 | `tool_type` | predictor / annotator / converter / pipeline |
 | `organization` | |
 | `homepage` | |

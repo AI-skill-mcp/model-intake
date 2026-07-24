@@ -185,6 +185,8 @@ RNAbpFlow 是 ... [100-300 字概述]
 | `license` | GPL-3.0 |
 ```
 
+> `name` 用常用短名（如 RNAbpFlow）；论文标题放 `paper`，勿写成整句方法描述。
+
 完整条目见：`bioinformatics/model/rna/rnabpflow.md`
 
 ---

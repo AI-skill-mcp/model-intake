@@ -16,8 +16,8 @@
 | 字段 | 值 |
 |------|-----|
 | `model_id` | `<org-modelname 小写连字符>` |
-| `alias` | |
-| `name` | |
+| `alias` | （可选；曾用名 / 扩写全称，勿把论文句塞进 name） |
+| `name` | **常用短名**（简洁可分辨；禁止论文标题或一句话）如 `BindCraft` / `ESM2` |
 | `version` | （可选） |
 | `organization` | |
 | `homepage` | |
@@ -161,6 +161,8 @@
 ## 填写检查清单
 
 **必填**：model_id, name, organization, release_date, category, task_coverage, input_format, output_format, architecture_type, parameter_count, license / license_type, commercial_use
+
+**`name` 自检**：常用短名、简洁可分辨；不是论文标题/描述句（长标题放 `paper`）
 
 **推荐**：paper_url, benchmark, gpu_memory, quick start, github, training_data
 

@@ -1,10 +1,10 @@
 {
   "schema_version": "0.1.0",
-  "generated_at": "2026-07-07T03:01:25.992240+00:00",
+  "generated_at": "2026-07-24T08:13:19.778811+00:00",
   "stats": {
-    "nodes": 255,
-    "edges": 984,
-    "models": 168
+    "nodes": 278,
+    "edges": 1165,
+    "models": 183
   },
   "nodes": [
     {
@@ -231,6 +231,11 @@
         "protein_sequence",
         "small_molecule"
       ],
+      "label_metrics": [
+        "kcat预测",
+        "Km预测"
+      ],
+      "file_formats": "CSV, FASTA, SMILES",
       "source_path": "bioinformatics/datasets/catpred-db.md"
     },
     {
@@ -498,6 +503,12 @@
         "protein_sequence",
         "small_molecule"
       ],
+      "label_metrics": [
+        "kcat预测",
+        "Km预测",
+        "Ki预测"
+      ],
+      "file_formats": "CSV, JSON",
       "source_path": "bioinformatics/datasets/brenda.md"
     },
     {
@@ -871,6 +882,11 @@
         "protein_sequence",
         "mutation_info"
       ],
+      "label_metrics": [
+        "kcat预测",
+        "Km预测"
+      ],
+      "file_formats": "CSV, FASTA",
       "source_path": "bioinformatics/datasets/kinhub-27k.md"
     },
     {
@@ -1375,7 +1391,6 @@
       "node_type": "Metric",
       "metric_id": "embedding",
       "name": "序列表征",
-      "unit": null,
       "description": "序列或细胞状态的高维数值表征，非单一物理量，常作为下游模型输入。",
       "quantity_kind": "表征向量",
       "domains": [
@@ -1384,27 +1399,6 @@
         "genome"
       ],
       "source_path": "bioinformatics/metrics/embedding.md"
-    },
-    {
-      "node_type": "Dataset",
-      "dataset_id": "ncbi-refseq",
-      "name": "NCBI RefSeq",
-      "dataset_type": "reference",
-      "description": "NCBI 参考序列数据库，收录人类及多物种基因组与转录本参考序列；Nucleotide Transformer 等基因组模型训练来源。",
-      "url": "https://www.ncbi.nlm.nih.gov/refseq/",
-      "paper_doi": "10.1093/nar/gkaa1105",
-      "license_note": "公共领域/开放政府数据，部分基因组有独立许可",
-      "organizations": [
-        "NCBI",
-        "NLM",
-        "InstaDeep"
-      ],
-      "modalities": [
-        "dna_sequence",
-        "genome",
-        "rna_sequence"
-      ],
-      "source_path": "bioinformatics/datasets/ncbi-refseq.md"
     },
     {
       "node_type": "Model",
@@ -1481,8 +1475,8 @@
     {
       "node_type": "Model",
       "model_id": "hdock",
-      "name": "HDOCK / HDOCKlite",
-      "display_name": "HDOCK / HDOCKlite",
+      "name": "HDOCK",
+      "display_name": "HDOCK",
       "alias": [],
       "summary": "HDOCK 是华中科大 Huang 实验室开发的蛋白-蛋白（及蛋白-核酸）对接服务与本地引擎，采用**模板建模 + 从头对接**混合策略，提供 HDOCKlite 单机版。",
       "version": null,
@@ -1493,7 +1487,7 @@
       "multimodal": false,
       "commercial_use": "unknown",
       "source_path": "bioinformatics/model/interaction/hdock.md",
-      "content_hash": "477c3c6a8a26877d1e7a196656cf3020118196f5e83b76b32d3cd8e599f8d04a",
+      "content_hash": "08b3b2a8bb10d83bef7d9006fe6267ea55be12a23f7cc102b08d064f3df55d05",
       "online_resources": {
         "github": "https://github.com/huang-laboratory/HDOCKlite"
       },
@@ -1621,7 +1615,6 @@
       "node_type": "Metric",
       "metric_id": "contact_map",
       "name": "残基接触",
-      "unit": null,
       "description": "预测残基对之间是否存在空间接触或接近。",
       "quantity_kind": "接触图",
       "domains": [
@@ -1739,7 +1732,7 @@
     {
       "node_type": "Model",
       "model_id": "abaffinity",
-      "name": "AbAffinity: Chain-Aware Tri-Stream Antibody–Antigen Binding Affinity Prediction",
+      "name": "AbAffinity",
       "display_name": "AbAffinity",
       "alias": [
         "AbAffinity"
@@ -1753,7 +1746,7 @@
       "multimodal": false,
       "commercial_use": "restricted",
       "source_path": "bioinformatics/model/protein/abaffinity.md",
-      "content_hash": "1b19666b1f4d421bf0841d96b0188e09df5f3b1f8f1f251492ff49ac52cfa4d6",
+      "content_hash": "392e269bd2e518019c796805ba8b6870ecf364ceda500d20e40e246edf96ce27",
       "online_resources": {
         "github": "https://github.com/harshitsinghsnu/AbAffinity"
       },
@@ -1793,9 +1786,86 @@
       "source_path": "bioinformatics/metrics/pkd.md"
     },
     {
+      "node_type": "Metric",
+      "metric_id": "kd",
+      "name": "Kd",
+      "unit": "M",
+      "description": "蛋白-蛋白或蛋白-配体复合物解离平衡常数；与 pKd 关系：pKd = −log₁₀(Kd)。",
+      "quantity_kind": "解离常数",
+      "domains": [
+        "interaction",
+        "protein"
+      ],
+      "typical_range": "10⁻¹²–10⁻³ M（视体系而定）",
+      "higher_is_better": false,
+      "source_path": "bioinformatics/metrics/kd.md"
+    },
+    {
       "node_type": "License",
       "license_id": "github-license",
       "name": "见 GitHub LICENSE"
+    },
+    {
+      "node_type": "Model",
+      "model_id": "abagipa",
+      "name": "AbAgIPA",
+      "display_name": "AbAgIPA",
+      "alias": [
+        "AbAgIPA",
+        "AbAgIPA-Paddle",
+        "AbAgIPA-Twins"
+      ],
+      "summary": "AbAgIPA（清华大学自动化系，*BMC Bioinformatics* 2024）面向**抗体结构未知**场景的抗体–抗原相互作用预测：用 IgFold 由抗体序列预测骨架，抗原侧使用候选表位结构；以残基骨架刚体帧 \\(T_i=(R_i,t_i)\\) 与理化特征为输入，经改进的不变点注意力（Invariant Point Attention，IPA）提取相互作用模式，再经全局 max-pool、特征拼接与全连接层输出 **bind / non-bind** 二分类。代码开源于 [gmthu66/AbAgIPA](https://github.com/gmthu66/AbAgIPA)。",
+      "version": null,
+      "node_subtype": "downstream",
+      "release_date": "2024-11",
+      "parameter_count": null,
+      "architecture_type": "预测骨架 + 改进 IPA + max-pool / FC 分类",
+      "multimodal": false,
+      "commercial_use": "restricted",
+      "source_path": "bioinformatics/model/protein/abagipa.md",
+      "content_hash": "69b6f007e7acbe2d95a92dc24a84fb01378166efcce7e3f4dc07ef2681cbcbe2",
+      "online_resources": {
+        "github": "https://github.com/gmthu66/AbAgIPA"
+      },
+      "online_resources_meta": {
+        "github": {
+          "status": "verified"
+        }
+      },
+      "organization": "清华大学自动化系（Miao Gu, Weiyang Yang, Min Liu）",
+      "modalities": [
+        "protein_sequence",
+        "protein_structure"
+      ],
+      "paper": {
+        "paper_id": "10-1186-s12859-024-05961-w",
+        "title": "Prediction of antibody-antigen interaction based on backbone aware with invariant point attention",
+        "url": "https://doi.org/10.1186/s12859-024-05961-w"
+      }
+    },
+    {
+      "node_type": "License",
+      "license_id": "cc-by-nc-nd-4-0-spdx",
+      "name": "论文：CC BY-NC-ND 4.0；代码：未声明 SPDX"
+    },
+    {
+      "node_type": "Model",
+      "model_id": "abagintpre",
+      "name": "AbAgIntPre",
+      "summary": "外部引用模型（库外）: AbAgIntPre",
+      "in_corpus": false,
+      "node_subtype": "external",
+      "source_path": null
+    },
+    {
+      "node_type": "Model",
+      "model_id": "igfold-antiberty",
+      "name": "IgFold / AntiBERTy（抗体结构侧）",
+      "summary": "外部引用: IgFold / AntiBERTy（抗体结构侧）",
+      "in_corpus": false,
+      "node_subtype": "external",
+      "source_path": null
     },
     {
       "node_type": "Model",
@@ -1844,6 +1914,10 @@
       "modalities": [
         "antibody_sequence"
       ],
+      "label_metrics": [
+        "序列表征"
+      ],
+      "file_formats": "FASTA, CSV",
       "source_path": "bioinformatics/datasets/oas.md"
     },
     {
@@ -1858,7 +1932,7 @@
     {
       "node_type": "Model",
       "model_id": "affinityflow",
-      "name": "AffinityFlow: Guided Flows for Antibody Affinity Maturation",
+      "name": "AffinityFlow",
       "display_name": "AffinityFlow",
       "alias": [],
       "summary": "AffinityFlow是一个专为抗体亲和力成熟设计的流匹配（flow matching）框架，由Can Chen等人于2025年2月发表于arXiv。该方法的核心创新在于仅需抗体和抗原序列（不需要3D结构）即可进行亲和力优化，通过交替优化策略将结构生成（基于AlphaFlow）与逆折叠（inverse folding）相结合，并引入co-teaching模块解决标注数据稀缺问题。AffinityFlow在亲和力成熟实验中达到SOTA性能，是当前少数纯序列输入、端到端的抗体亲和力优化方法之一。",
@@ -1870,7 +1944,7 @@
       "multimodal": false,
       "commercial_use": "restricted",
       "source_path": "bioinformatics/model/protein/affinityflow.md",
-      "content_hash": "de0143d80217bde92f8ec28a73d7c36d1888711f6ba0b90fe37e4937042a07c6",
+      "content_hash": "4b785c15731e7f6f4a1f2c5b2b70fdebf6081d483be99c4f36469b6332d71539",
       "online_resources": {},
       "online_resources_meta": {},
       "organization": "学术团队（Can Chen, Karla-Luise Herpoldt 等）",
@@ -1904,7 +1978,7 @@
     {
       "node_type": "Model",
       "model_id": "fudan-aippa",
-      "name": "AiPPA: AI-enabled protein-protein affinity prediction and nanobody design",
+      "name": "AiPPA",
       "display_name": "AiPPA",
       "alias": [
         "AiPPA"
@@ -1918,7 +1992,7 @@
       "multimodal": false,
       "commercial_use": "restricted",
       "source_path": "bioinformatics/model/protein/aippa.md",
-      "content_hash": "4672222443d0d1711aa30d76b118040c053e2ba8ab8dd7f9fbe8ec437a786c8f",
+      "content_hash": "c030e08ac2958aef7ed3e8b5d3e8d0dbed1d981c78bec588905845237c91ec01",
       "online_resources": {
         "github": "https://github.com/Fudan-HQLab/AiPPA"
       },
@@ -1956,17 +2030,21 @@
         "PDBBind Consortium",
         "Fudan HQLab / Molecafe",
         "MIT Tommi Jaakkola Lab",
-        "学术团队",
-        "Zhang Haotian et al."
+        "学术团队"
       ],
       "modalities": [
         "protein_structure",
         "small_molecule",
         "binding_affinity",
         "ppi",
-        "protein_ligand_complex",
-        "protein_sequence"
+        "protein_ligand_complex"
       ],
+      "label_metrics": [
+        "pKd预测",
+        "解离常数 Kd 预测",
+        "Ki预测"
+      ],
+      "file_formats": "PDB, CSV",
       "source_path": "bioinformatics/datasets/pdbbind.md"
     },
     {
@@ -1977,6 +2055,42 @@
       "in_corpus": false,
       "node_subtype": "external",
       "source_path": null
+    },
+    {
+      "node_type": "Model",
+      "model_id": "alphabind",
+      "name": "AlphaBind",
+      "display_name": "AlphaBind",
+      "alias": [
+        "AlphaBind"
+      ],
+      "summary": "AlphaBind（A-Alpha Bio）是面向抗体–抗原结合亲和力预测与优化的域专用深度学习模型：以 ESM-2nv 嵌入编码抗体与靶抗原序列，经 Transformer 回归结合强度；在约数百万条 AlphaSeq 定量测量上预训练后，对特定亲本抗体做微调，并以随机贪心搜索生成突变候选。公开仓库提供微调、推理与优化教程（MIT）；正式发表于 *mAbs*（2025），亦有 bioRxiv 预印本。",
+      "version": null,
+      "node_subtype": "downstream",
+      "release_date": "2024-11",
+      "parameter_count": null,
+      "architecture_type": "PLM 嵌入 + Transformer 回归头",
+      "multimodal": false,
+      "commercial_use": "restricted",
+      "source_path": "bioinformatics/model/protein/alphabind.md",
+      "content_hash": "08ae4a7e9801be8f1e79d6b0810c621356ff022777d7840e2c9dc37f395ba7ae",
+      "online_resources": {
+        "github": "https://github.com/A-Alpha-Bio/alphabind"
+      },
+      "online_resources_meta": {
+        "github": {
+          "status": "verified"
+        }
+      },
+      "organization": "A-Alpha Bio（与 NVIDIA BioNeMo / AWS HealthOmics 协作演示）",
+      "modalities": [
+        "protein_sequence"
+      ],
+      "paper": {
+        "paper_id": "10-1080-19420862-2025-2534626",
+        "title": "AlphaBind, a domain-specific model to predict and optimize antibody–antigen binding affinity",
+        "url": "https://doi.org/10.1080/19420862.2025.2534626"
+      }
     },
     {
       "node_type": "Model",
@@ -2062,6 +2176,7 @@
         "covalent_modifier",
         "small_molecule"
       ],
+      "file_formats": "PDB, mmCIF",
       "source_path": "bioinformatics/datasets/pdb.md"
     },
     {
@@ -2223,8 +2338,74 @@
     },
     {
       "node_type": "Model",
+      "model_id": "antipasti",
+      "name": "ANTIPASTI",
+      "display_name": "ANTIPASTI",
+      "alias": [
+        "ANTIPASTI"
+      ],
+      "summary": "ANTIPASTI（ANTIbody Predictor of Affinity from STructural Information）是 Imperial College 等提出的结构基抗体–抗原亲和力回归模型（*Structure* 2024）：以弹性网络模型（ENM）的简正模（Normal Mode）残基相关图为输入，经 CNN 回归 \\(\\log_{10}(K_D)\\)，并支持将学到的表征映射回抗体区域做可解释性分析。训练数据来自 SAbDab 中带实验 \\(K_D\\) 标注的复合物（约 634 条）。提供 Python 包、教程 notebook（含与 AlphaFold 联用）及 MIT 开源代码。",
+      "version": null,
+      "node_subtype": "downstream",
+      "release_date": "2024-10",
+      "parameter_count": null,
+      "architecture_type": "ENM/NMA 相关图 + CNN",
+      "multimodal": false,
+      "commercial_use": "restricted",
+      "source_path": "bioinformatics/model/protein/antipasti.md",
+      "content_hash": "60362f0fdc61e107a99c3ba98f1320e2761066d96c1f3a8964fc09d3fad18fcf",
+      "online_resources": {
+        "github": "https://github.com/kevinmicha/ANTIPASTI",
+        "homepage": "https://kevinmicha.github.io/ANTIPASTI/"
+      },
+      "online_resources_meta": {
+        "github": {
+          "status": "verified"
+        },
+        "homepage": {
+          "status": "verified"
+        }
+      },
+      "organization": "Imperial College London（Michalewicz, Barahona, Bravi 等）",
+      "modalities": [
+        "protein_structure"
+      ],
+      "paper": {
+        "paper_id": "10-1016-j-str-2024-10-001",
+        "title": "ANTIPASTI: Interpretable prediction of antibody binding affinity exploiting normal modes and deep learning",
+        "url": "https://doi.org/10.1016/j.str.2024.10.001"
+      }
+    },
+    {
+      "node_type": "Dataset",
+      "dataset_id": "sabdab",
+      "name": "SAbDab",
+      "dataset_type": "reference",
+      "description": "Structural Antibody Database：抗体三维结构、配对信息与注释，源自 PDB 审编。",
+      "url": "https://opig.stats.ox.ac.uk/webapps/sabdab/",
+      "paper_doi": "10.1093/nar/gkt1043",
+      "license_note": "开放学术使用",
+      "organizations": [
+        "Oxford Protein Informatics Group",
+        "Imperial College London（Michalewicz, Barahona, Bravi 等）",
+        "百奥几何（BioGeom）"
+      ],
+      "modalities": [
+        "antibody_sequence",
+        "protein_structure",
+        "protein_sequence",
+        "functional_scores"
+      ],
+      "label_metrics": [
+        "抗体-抗原亲和力预测"
+      ],
+      "file_formats": "PDB, mmCIF",
+      "source_path": "bioinformatics/datasets/sabdab.md"
+    },
+    {
+      "node_type": "Model",
       "model_id": "bind-ddg",
-      "name": "Bind-ddG: Geometric deep learning predictor of binding free-energy changes upon mutation",
+      "name": "Bind-ddG",
       "display_name": "Bind-ddG",
       "alias": [
         "Bind-ddG",
@@ -2240,7 +2421,7 @@
       "multimodal": false,
       "commercial_use": "restricted",
       "source_path": "bioinformatics/model/protein/bind-ddg.md",
-      "content_hash": "27844e144c206bd56c02b46919688bcd17799ee28592e4e8bd924c0de0855d92",
+      "content_hash": "fcce7d13a2580df8396edd0b59ae66972fda8f3e5af04a24d630afe5f1e493ab",
       "online_resources": {
         "github": "https://github.com/HeliXonProtein/binding-ddg-predictor"
       },
@@ -2271,6 +2452,7 @@
       "organizations": [
         "Barcelona Supercomputing Center",
         "HeliXon Protein / Tsinghua University（Shan Sisi, Luo Shitong 等）",
+        "DeepGraphLearning (Mila / HEC Montreal); Fudan University (Tianlei Ying lab, 湿实验)",
         "Tsinghua University（Liu Xianggen, Peng Jian 等）"
       ],
       "modalities": [
@@ -2278,6 +2460,10 @@
         "ppi",
         "binding_affinity"
       ],
+      "label_metrics": [
+        "ΔΔGbind预测"
+      ],
+      "file_formats": "PDB, CSV, TSV",
       "source_path": "bioinformatics/datasets/skempi-v2.md"
     },
     {
@@ -2303,31 +2489,54 @@
       "model_id": "bindcraft",
       "name": "BindCraft",
       "display_name": "BindCraft",
-      "alias": [],
-      "summary": "BindCraft 是 Baker 实验室发布的端到端高亲和力结合剂设计管线，整合 RFdiffusion（结合剂骨架生成）、ProteinMPNN（序列设计）与 AlphaFold2（结构自洽性过滤），面向蛋白-蛋白结合剂与抗体样结合分子设计。",
+      "alias": [
+        "BindCraft"
+      ],
+      "summary": "BindCraft（EPFL / SIB Correia 实验室与 MIT Ovchinnikov 实验室等合作，*Nature* 2025）是面向蛋白–蛋白结合剂（binder）的**开源端到端设计管线**：经 ColabDesign 对 AlphaFold2-Multimer（AF2-Multimer）权重反向传播「幻觉」（hallucination）出 binder 骨架与界面，再用 ProteinMPNN 优化序列，最后以 AF2 单体/复合物置信度与 PyRosetta 界面能量过滤。实验成功率约 **10–100%**，可在无需高通量筛选的情况下得到纳摩尔级亲和力设计。",
       "version": null,
       "node_subtype": "pipeline",
-      "release_date": "2024",
-      "parameter_count": null,
-      "architecture_type": null,
+      "release_date": "2024-09（bioRxiv）；正式刊出 2025-10",
+      "parameter_count": "管线级（不单独训练新大模型；依赖 AF2 / MPNN 权重）",
+      "architecture_type": "pipeline（AF2 反向传播 hallucination + ProteinMPNN + AF2/PyRosetta 过滤）",
       "multimodal": false,
-      "commercial_use": "unknown",
+      "commercial_use": "restricted",
       "source_path": "bioinformatics/model/protein/bindcraft.md",
-      "content_hash": "04b7a401d11a3a1c9f65445953039d85771839f5019761816f05851c0524637a",
+      "content_hash": "424813fa29814b4a1079d7077ccb104bde4d95b9e8dbbf2a3b9b5190b979d62f",
       "online_resources": {
-        "github": "https://github.com/martinpacesa/BindCraft"
+        "github": "https://github.com/martinpacesa/BindCraft",
+        "homepage": "https://github.com/martinpacesa/BindCraft/wiki"
       },
       "online_resources_meta": {
         "github": {
           "status": "verified"
+        },
+        "homepage": {
+          "status": "verified"
         }
       },
-      "organization": "Baker Lab (UW)",
+      "organization": "Correia Lab（EPFL / SIB）；Ovchinnikov Lab（MIT）；多机构协作",
+      "modalities": [
+        "protein_structure"
+      ],
       "paper": {
-        "paper_id": "10-1038-s41586-024-08070-x",
-        "title": "BindCraft: one-shot design of functional protein binders",
-        "url": "https://doi.org/10.1038/s41586-024-08070-x"
+        "paper_id": "10-1038-s41586-025-09429-6",
+        "title": "One-shot design of functional protein binders with BindCraft",
+        "url": "https://doi.org/10.1038/s41586-025-09429-6"
       }
+    },
+    {
+      "node_type": "License",
+      "license_id": "mit-cc-by-nc-nd-4-0-pyrosetta-af",
+      "name": "代码 MIT；论文 CC BY-NC-ND 4.0；PyRosetta / AF2 另议"
+    },
+    {
+      "node_type": "Model",
+      "model_id": "af2-af2-multimer-proteinmpnn-original-soluble",
+      "name": "AF2 / AF2-Multimer 权重；ProteinMPNN（original / soluble）",
+      "summary": "外部引用: AF2 / AF2-Multimer 权重；ProteinMPNN（original / soluble）",
+      "in_corpus": false,
+      "node_subtype": "external",
+      "source_path": null
     },
     {
       "node_type": "Model",
@@ -2367,7 +2576,7 @@
     {
       "node_type": "Model",
       "model_id": "boltz-2",
-      "name": "Boltz-2: Towards Accurate and Efficient Binding Affinity Prediction",
+      "name": "Boltz-2",
       "display_name": "Boltz-2",
       "alias": [
         "Boltz-2",
@@ -2382,7 +2591,7 @@
       "multimodal": false,
       "commercial_use": "allowed",
       "source_path": "bioinformatics/model/protein/boltz-2.md",
-      "content_hash": "8714496830546e452063333c373d305785854a7cd93e5b5f6aa9496cd07fecef",
+      "content_hash": "77cf4d9feab268b5970ee6123c8bfcd178807863959cd98d7ff79c133075730e",
       "online_resources": {
         "github": "https://github.com/jwohlwend/boltz",
         "homepage": "https://boltz.bio/boltz2"
@@ -2465,8 +2674,8 @@
     {
       "node_type": "Model",
       "model_id": "fredhutch-cosine",
-      "name": "Conditionally Site-Independent Neural Evolution",
-      "display_name": "Conditionally Site-Independent Neural Evol...",
+      "name": "CoSiNE",
+      "display_name": "CoSiNE",
       "alias": [
         "CoSiNE"
       ],
@@ -2479,7 +2688,7 @@
       "multimodal": false,
       "commercial_use": "restricted",
       "source_path": "bioinformatics/model/protein/cosine.md",
-      "content_hash": "1fadede16f1f391f72049a55e1100fd2899a347f4fbf5af5e358aa01954c2ca3",
+      "content_hash": "3f4d2aef300358bee4dac8ebb65d6c1a97c97a62952ab737ddf76ff17eaa81cb",
       "online_resources": {},
       "online_resources_meta": {},
       "organization": "Lu et al.（Fred Hutch / UW）",
@@ -2537,9 +2746,59 @@
     },
     {
       "node_type": "Model",
+      "model_id": "deepab",
+      "name": "DeepAb",
+      "display_name": "DeepAb",
+      "alias": [
+        "DeepAb"
+      ],
+      "summary": "DeepAb（RosettaCommons / Gray lab）是可解释深度学习抗体 **Fv 结构预测**方法：由重/轻链序列预测 Fv 三维结构，注意力机制可标注关键残基对；并给出基于网络置信度的**突变排序度量**，用于亲和力工程候选筛选（非直接 \\(K_D\\) 回归）。代码与权重以 Rosetta-DL 许可随 RosettaCommons/DeepAb 发布，提供 Colab。",
+      "version": null,
+      "node_subtype": "downstream",
+      "release_date": "2022",
+      "parameter_count": null,
+      "architecture_type": "深度学习结构预测 + 可解释注意力",
+      "multimodal": false,
+      "commercial_use": "restricted",
+      "source_path": "bioinformatics/model/protein/deepab.md",
+      "content_hash": "7915bcfd1079a2232a18a65ac9c04f0b35a55764ca21250a17c7fc01924acd24",
+      "online_resources": {
+        "github": "https://github.com/RosettaCommons/DeepAb"
+      },
+      "online_resources_meta": {
+        "github": {
+          "status": "verified"
+        }
+      },
+      "organization": "Johns Hopkins / RosettaCommons（Ruffolo, Sulam, Gray 等）",
+      "modalities": [
+        "protein_sequence"
+      ],
+      "paper": {
+        "paper_id": "10-1016-j-patter-2021-100406",
+        "title": "Antibody structure prediction using interpretable deep learning",
+        "url": "https://doi.org/10.1016/j.patter.2021.100406"
+      }
+    },
+    {
+      "node_type": "License",
+      "license_id": "rosetta-dl",
+      "name": "Rosetta-DL（见仓库 LICENSE.md）"
+    },
+    {
+      "node_type": "Model",
+      "model_id": "abodybuilder2",
+      "name": "ABodyBuilder2",
+      "summary": "外部引用模型（库外）: ABodyBuilder2",
+      "in_corpus": false,
+      "node_subtype": "external",
+      "source_path": null
+    },
+    {
+      "node_type": "Model",
       "model_id": "deepnano-seq",
-      "name": "DeepNano: Nanobody–antigen interaction prediction with ensemble deep learning and prompt-based PLMs",
-      "display_name": "DeepNano",
+      "name": "DeepNano-seq",
+      "display_name": "DeepNano-seq",
       "alias": [
         "DeepNano-seq",
         "DeepNano",
@@ -2554,7 +2813,7 @@
       "multimodal": false,
       "commercial_use": "restricted",
       "source_path": "bioinformatics/model/protein/deepnano-seq.md",
-      "content_hash": "e8d6bc8e233d90baee80ec18e6c8601a4433b2067dc9437d4af80911b23005a1",
+      "content_hash": "3e4556d9b3cd1790780d1a8cc310f08662d6fadf88ab22ab25d828f100f4de60",
       "online_resources": {
         "github": "https://github.com/ddd9898/DeepNano",
         "zenodo": "https://doi.org/10.5281/zenodo.13822580"
@@ -2623,6 +2882,43 @@
       ],
       "typical_range": "0–1（相对最大可及性）",
       "source_path": "bioinformatics/metrics/rsa.md"
+    },
+    {
+      "node_type": "Model",
+      "model_id": "deeprank-ab",
+      "name": "DeepRank-Ab",
+      "display_name": "DeepRank-Ab",
+      "alias": [
+        "DeepRank-Ab",
+        "DeepRankAb"
+      ],
+      "summary": "DeepRank-Ab（HADDOCK / Utrecht）是面向抗体–抗原界面的几何深度学习打分函数：以原子级图 + Voronoi 表面分解与抗体区域特征（含 ESM-2 嵌入）经 EGNN 回归 **DockQ**，用于对接/共折叠 decoy 排序。配套约 230 万 decoy（1,442 个复合物）基准；报告相对 AlphaFold3 / HADDOCK / FTDMP 等提升 Top1 成功率。开源推理管线：PDB → 链识别（ANARCI）→ 图构建 → DockQ 与质量 flag。",
+      "version": null,
+      "node_subtype": "downstream",
+      "release_date": "2025-12",
+      "parameter_count": null,
+      "architecture_type": "原子级 EGNN / 几何图神经网络",
+      "multimodal": false,
+      "commercial_use": "restricted",
+      "source_path": "bioinformatics/model/protein/deeprank-ab.md",
+      "content_hash": "152cc40db08c7926bd5109cacd7cee7f1edc5da5d61396c7fb193bc512429a42",
+      "online_resources": {
+        "github": "https://github.com/haddocking/DeepRank-Ab"
+      },
+      "online_resources_meta": {
+        "github": {
+          "status": "verified"
+        }
+      },
+      "organization": "Utrecht University / HADDOCK（Bonvin lab 等）",
+      "modalities": [
+        "protein_structure"
+      ],
+      "paper": {
+        "paper_id": "10-1038-s42003-026-10408-4",
+        "title": "DeepRank-Ab: a scoring function for antibody-antigen complexes based on geometric deep learning",
+        "url": "https://doi.org/10.1038/s42003-026-10408-4"
+      }
     },
     {
       "node_type": "Model",
@@ -2721,8 +3017,45 @@
     },
     {
       "node_type": "Model",
+      "model_id": "dlab",
+      "name": "DLAB",
+      "display_name": "DLAB",
+      "alias": [
+        "DLAB",
+        "DLAB-VS"
+      ],
+      "summary": "DLAB（Deep Learning for Antibodies，Oxford OPIG）是结构基抗体虚拟筛选框架：在对接姿态上以 CNN 集成（DLAB-VS）判别 binder/非 binder，并改善抗体–抗原对接姿态排序。适用于抗原尚无已知抗体结合剂时的库筛选与姿态优选；**输出为分类/排序分数，不是标定 \\(K_D\\)**。",
+      "version": null,
+      "node_subtype": "downstream",
+      "release_date": "2021",
+      "parameter_count": null,
+      "architecture_type": "3D CNN 集成（对接姿态体素/网格特征）",
+      "multimodal": false,
+      "commercial_use": "restricted",
+      "source_path": "bioinformatics/model/protein/dlab.md",
+      "content_hash": "5d457808c86a3689a065d50623fa5fce28eda6002ff9bf2e2be8f329599f4218",
+      "online_resources": {
+        "github": "https://github.com/oxpig/DLAB"
+      },
+      "online_resources_meta": {
+        "github": {
+          "status": "verified"
+        }
+      },
+      "organization": "University of Oxford / OPIG（Schneider, Buchanan, Taddese, Deane 等）",
+      "modalities": [
+        "protein_structure"
+      ],
+      "paper": {
+        "paper_id": "10-1093-bioinformatics-btab660",
+        "title": "DLAB: deep learning methods for structure-based virtual screening of antibodies",
+        "url": "https://doi.org/10.1093/bioinformatics/btab660"
+      }
+    },
+    {
+      "node_type": "Model",
       "model_id": "zywang-dlp-affinity",
-      "name": "DLP-Affinity: Dual-Level Protein Representation for Antibody-Antigen Affinity Prediction",
+      "name": "DLP-Affinity",
       "display_name": "DLP-Affinity",
       "alias": [
         "DLP-Affinity",
@@ -2739,7 +3072,7 @@
       "multimodal": false,
       "commercial_use": "allowed",
       "source_path": "bioinformatics/model/protein/dlp-affinity.md",
-      "content_hash": "cafd77195d9b1a8bcacb28774308072b34f6cb6963b16457d38a614ec8058cf0",
+      "content_hash": "8711e5bfeb15e7fe7691d3a41e73eb5c3a7d6f4c2667f8034ebef0923b752239",
       "online_resources": {
         "github": "https://github.com/Zy-Wang-bit/DLP_Affinity",
         "zenodo": "https://doi.org/10.5281/zenodo.18437656",
@@ -2782,26 +3115,44 @@
         "nanobody",
         "protein_sequence"
       ],
+      "label_metrics": [
+        "序列表征",
+        "sdAb亲和力"
+      ],
+      "file_formats": "FASTA, CSV",
       "source_path": "bioinformatics/datasets/indi.md"
     },
     {
       "node_type": "Dataset",
       "dataset_id": "ab-bind",
-      "name": "AB-Bind",
+      "name": "AB-Bind: Antibody binding mutational database for computational affinity predictions",
       "dataset_type": "benchmark",
-      "description": "抗体-抗原结合亲和力突变效应基准数据库，收录 ΔΔG 等实验测量。",
-      "url": "http://ab-bind.chemnet.rpi.edu/",
-      "paper_doi": "10.1038/ncomms13349",
-      "license_note": "学术使用",
+      "description": "32 个抗体–抗原（及 Fc–受体、纳米抗体等）复合物上 1101 条实验 \\(\\Delta\\Delta G\\) 突变数据，附结构以便结构基建模评测。",
+      "size_description": "1101 mutants / 32 complexes",
+      "scope": "以大型球状抗原的抗体界面为主；含 Fc–受体、nanobody–抗原及抗体样复合物以扩充样本量；优先同实验室、同测定技术的突变系列以降低跨实验噪声。",
+      "url": "https://github.com/sarahsirin/AB-Bind-Database",
+      "paper_doi": "10.1002/pro.2829",
+      "license_note": "公开 GitHub 数据；学术使用须引用原文（以仓库与期刊条款为准）",
+      "release_date": "2016-02",
+      "version": "论文发布版（2016）",
+      "composition": "突变标识、实验 \\(\\Delta\\Delta G\\)、复合物/PDB、测定条件等（见 `AB-Bind_experimental_data.csv`）；配套亲本/同源复合物 PDB；可选计算势能对照（`ABbind_compt_data.zip`）",
+      "preprocessing": "需结构时可直接用仓库 PDB；突变体结构通常由用户以 FoldX / Rosetta 等自建",
       "organizations": [
-        "Rensselaer Polytechnic Institute",
+        "Massachusetts Institute of Technology (Keating Lab)",
+        "Pfizer",
         "Xiamen University（Wang Ziyang, Zhang Yu, Min Xiaoping, Ge Shengxiang, Xia Ningshao 等）"
       ],
       "modalities": [
         "antibody_sequence",
+        "protein_structure",
         "binding_affinity",
         "protein_sequence"
       ],
+      "label_metrics": [
+        "ΔΔGbind预测"
+      ],
+      "file_formats": "PDB, CSV, XLSX",
+      "sample_count": "1101",
       "source_path": "bioinformatics/datasets/ab-bind.md"
     },
     {
@@ -2822,7 +3173,49 @@
         "antibody_sequence",
         "protein_sequence"
       ],
+      "label_metrics": [
+        "sdAb亲和力",
+        "pKd预测",
+        "解离常数 Kd 预测"
+      ],
+      "file_formats": "FASTA, CSV",
       "source_path": "bioinformatics/datasets/sdab-db.md"
+    },
+    {
+      "node_type": "Model",
+      "model_id": "dsmbind",
+      "name": "DSMBind",
+      "display_name": "DSMBind",
+      "alias": [
+        "DSMBind"
+      ],
+      "summary": "DSMBind（Jin 等）是基于 SE(3) 去噪分数匹配（denoising score matching）的无监督结合能量预测框架：在蛋白–配体、蛋白–蛋白与抗体–抗原复合物上估计结合相关能量，并支持纳米抗体设计场景。官方提供 Zenodo 数据与 `tutorials.ipynb` 推理示例；预印本 bioRxiv 2023，另有 NeurIPS 2023 相关蛋白–配体工作。",
+      "version": null,
+      "node_subtype": "downstream",
+      "release_date": "2023-12",
+      "parameter_count": null,
+      "architecture_type": "SE(3) 去噪分数匹配 / 能量模型",
+      "multimodal": false,
+      "commercial_use": "restricted",
+      "source_path": "bioinformatics/model/protein/dsmbind.md",
+      "content_hash": "835848414aaa1d56bea3231bf98942d2f9e3e9f05a9ec2cc3eb6743d57053122",
+      "online_resources": {
+        "github": "https://github.com/wengong-jin/DSMBind"
+      },
+      "online_resources_meta": {
+        "github": {
+          "status": "verified"
+        }
+      },
+      "organization": "Jin 等（MIT / 合作单位，以论文为准）",
+      "modalities": [
+        "protein_structure"
+      ],
+      "paper": {
+        "paper_id": "10-1101-2023-12-22-573145",
+        "title": "DSMBind: SE(3) denoising score matching for unsupervised binding energy prediction and nanobody design",
+        "url": "https://doi.org/10.1101/2023.12.22.573145"
+      }
     },
     {
       "node_type": "Model",
@@ -2855,8 +3248,8 @@
     {
       "node_type": "Model",
       "model_id": "meta-esm2",
-      "name": "Evolutionary Scale Modeling 2",
-      "display_name": "Evolutionary Scale Modeling 2",
+      "name": "ESM2",
+      "display_name": "ESM2",
       "alias": [
         "ESM",
         "ESM-2"
@@ -2870,7 +3263,7 @@
       "multimodal": false,
       "commercial_use": "allowed",
       "source_path": "bioinformatics/model/protein/esm2.md",
-      "content_hash": "e7be712907ba2c07552976b4c6456b7a5bf5ca5a9f729246629ac1150f96ede3",
+      "content_hash": "93835f8f3dc4141d4c4c9af10045ef0c530d7e75e9bd368ba9d7ea7e6157f61c",
       "online_resources": {
         "pypi": "esm"
       },
@@ -2901,6 +3294,10 @@
       "modalities": [
         "protein_sequence"
       ],
+      "label_metrics": [
+        "序列表征"
+      ],
+      "file_formats": "FASTA",
       "source_path": "bioinformatics/datasets/uniref50-uniref90.md"
     },
     {
@@ -2984,8 +3381,8 @@
     {
       "node_type": "Model",
       "model_id": "meta-esmfold",
-      "name": "ESM Protein Structure Predictor",
-      "display_name": "ESM Protein Structure Predictor",
+      "name": "ESMFold",
+      "display_name": "ESMFold",
       "alias": [
         "ESMFold",
         "esmfold"
@@ -2999,7 +3396,7 @@
       "multimodal": false,
       "commercial_use": "allowed",
       "source_path": "bioinformatics/model/protein/esmfold.md",
-      "content_hash": "d7e9615562a57b64518a3fe4cb377ad3167c6544e9905ae4dcf8aa7df9fa9e03",
+      "content_hash": "2e8a8801ecf89c98faa220f627e76a54c1df11e5ce23fe0e80d3a089a90df81a",
       "online_resources": {
         "pypi": "esm"
       },
@@ -3035,8 +3432,8 @@
     {
       "node_type": "Model",
       "model_id": "`biohub-esmfold2`",
-      "name": "ESMFold2 (ESM-Fold v2)",
-      "display_name": "ESMFold2 (ESM-Fold v2)",
+      "name": "ESMFold2",
+      "display_name": "ESMFold2",
       "alias": [
         "ESMFold2",
         "esmfold2",
@@ -3051,7 +3448,7 @@
       "multimodal": false,
       "commercial_use": "allowed",
       "source_path": "bioinformatics/model/protein/esmfold2.md",
-      "content_hash": "10c8fe9e6ee0305e418a2a6b67cffe38c130c61740fdeed66914ca18ac911a83",
+      "content_hash": "99a088559b920631fda0dd5ada2040dc9a901d37a36bc97eaedd44eea826ed11",
       "online_resources": {},
       "online_resources_meta": {},
       "organization": "Biohub（Chan Zuckerberg Biohub）",
@@ -3067,29 +3464,6 @@
         "title": "*Language Modeling Materializes a World Model of Protein Biology* (Candido et al., 2026)",
         "url": "https://biohub.ai/papers/esm_protein.pdf"
       }
-    },
-    {
-      "node_type": "Dataset",
-      "dataset_id": "esm-metagenomic-atlas",
-      "name": "ESM Metagenomic Atlas",
-      "dataset_type": "reference",
-      "description": "EvolutionaryScale 发布的宏基因组蛋白图谱，含数十亿预测蛋白序列与大规模 AF2 结构。",
-      "url": "https://esmatlas.com/",
-      "paper_doi": "10.1101/2024.03.07.583805",
-      "license_note": "见 ESM Atlas 使用条款",
-      "organizations": [
-        "EvolutionaryScale",
-        "Biohub（Chan Zuckerberg Biohub）"
-      ],
-      "modalities": [
-        "protein_sequence",
-        "protein_structure",
-        "dna",
-        "rna",
-        "ligand (CCD)",
-        "covalent_modifier"
-      ],
-      "source_path": "bioinformatics/datasets/esm-metagenomic-atlas.md"
     },
     {
       "node_type": "Model",
@@ -3151,7 +3525,7 @@
     {
       "node_type": "Model",
       "model_id": "evolvepro",
-      "name": "EVOLVEpro — Rapid in silico directed evolution by a protein language model",
+      "name": "EVOLVEpro",
       "display_name": "EVOLVEpro",
       "alias": [],
       "summary": "EVOLVEpro是Abudayyeh/Gootenberg实验室（MIT/Broad Institute）开发的few-shot active learning框架，用于快速提升蛋白质活性。该框架将蛋白语言模型（PLM）的序列表征能力与回归模型的活性预测能力相结合，通过迭代式实验-预测循环，在极少实验轮次（典型4轮）内实现蛋白质功能的大幅改善（最高100倍活性提升）。已在RNA生产、基因组编辑、抗体结合等6种蛋白上验证有效性，发表于Science 2025。EVOLVEpro的核心创新在于用active learning替代传统zero-shot预测和大规模高通量筛选，实现了\"少量实验+AI引导\"的高效蛋白工程范式。",
@@ -3163,7 +3537,7 @@
       "multimodal": false,
       "commercial_use": "restricted",
       "source_path": "bioinformatics/model/protein/evolvepro.md",
-      "content_hash": "e835051bb487b617ef38e80e2dec47f585d2cc61146f8b43d8bc6f057982ffa9",
+      "content_hash": "f57c9497f3fa739e648ec023c88a253959cc7a3b89f1db3f529603bc7d16f940",
       "online_resources": {
         "pypi": "待确认（GitHub仓库待发布）"
       },
@@ -3256,7 +3630,7 @@
     {
       "node_type": "Model",
       "model_id": "gearbind",
-      "name": "GearBind: Pretrainable geometric graph neural network for antibody affinity maturation",
+      "name": "GearBind",
       "display_name": "GearBind",
       "alias": [
         "GearBind",
@@ -3272,7 +3646,7 @@
       "multimodal": false,
       "commercial_use": "allowed",
       "source_path": "bioinformatics/model/protein/gearbind.md",
-      "content_hash": "b2c87111f4445150544db9e08b332df16f7a0fc0ea16f1361b9f5677e5507f78",
+      "content_hash": "23d03d2894381b758467875a59e10f31d48a80ff4776f5d3a7135fd93045f0c7",
       "online_resources": {
         "github": "https://github.com/DeepGraphLearning/GearBind",
         "zenodo": "https://doi.org/10.5281/zenodo.13085795",
@@ -3314,13 +3688,17 @@
         "protein_structure",
         "protein_sequence"
       ],
+      "label_metrics": [
+        "序列表征"
+      ],
+      "file_formats": "PDB, FASTA",
       "source_path": "bioinformatics/datasets/cath.md"
     },
     {
       "node_type": "Model",
       "model_id": "biogeom-geoflow-v3",
-      "name": "GeoFlow V3 Generative AI Platform",
-      "display_name": "GeoFlow V3 Generative AI Platform",
+      "name": "GeoFlow V3",
+      "display_name": "GeoFlow V3",
       "alias": [
         "GeoFlow",
         "GeoFlow V3",
@@ -3335,7 +3713,7 @@
       "multimodal": false,
       "commercial_use": "allowed",
       "source_path": "bioinformatics/model/protein/geoflow-v3.md",
-      "content_hash": "e1226a3067917b29fb6a6d170a47d3e9037db543ed1333a899690e9c21af20b7",
+      "content_hash": "83762177ec03212da37adbe61349ef966fa667102f804772e9b42ce912a896ff",
       "online_resources": {},
       "online_resources_meta": {},
       "organization": "百奥几何（BioGeom）",
@@ -3349,27 +3727,6 @@
         "title": "无公开同行评议论文（公司技术报告 / 官网）",
         "url": null
       }
-    },
-    {
-      "node_type": "Dataset",
-      "dataset_id": "sabdab",
-      "name": "SAbDab",
-      "dataset_type": "reference",
-      "description": "Structural Antibody Database：抗体三维结构、配对信息与注释，源自 PDB 审编。",
-      "url": "https://opig.stats.ox.ac.uk/webapps/sabdab/",
-      "paper_doi": "10.1093/nar/gkt1043",
-      "license_note": "开放学术使用",
-      "organizations": [
-        "Oxford Protein Informatics Group",
-        "百奥几何（BioGeom）"
-      ],
-      "modalities": [
-        "antibody_sequence",
-        "protein_structure",
-        "protein_sequence",
-        "functional_scores"
-      ],
-      "source_path": "bioinformatics/datasets/sabdab.md"
     },
     {
       "node_type": "Model",
@@ -3392,7 +3749,7 @@
     {
       "node_type": "Model",
       "model_id": "geoppi",
-      "name": "GeoPPI: Deep geometric representations for modeling effects of mutations on protein-protein binding affinity",
+      "name": "GeoPPI",
       "display_name": "GeoPPI",
       "alias": [
         "GeoPPI"
@@ -3406,7 +3763,7 @@
       "multimodal": false,
       "commercial_use": "restricted",
       "source_path": "bioinformatics/model/protein/geoppi.md",
-      "content_hash": "218bd7762f53bd2f6c48ac815438696efa09b00ec146c9f356aed5e08f193487",
+      "content_hash": "b40f52798424b1e6d2141d50fdfecdd21aad82b76f4fb9842fe09d47c1d346cb",
       "online_resources": {
         "github": "https://github.com/Liuxg16/GeoPPI"
       },
@@ -3487,7 +3844,7 @@
     {
       "node_type": "Model",
       "model_id": "hyperbind2",
-      "name": "HyperBind2: Open-source antibody design and binding affinity ranking with ESM3",
+      "name": "HyperBind2",
       "display_name": "HyperBind2",
       "alias": [
         "HyperBind2"
@@ -3501,7 +3858,7 @@
       "multimodal": false,
       "commercial_use": "restricted",
       "source_path": "bioinformatics/model/protein/hyperbind2.md",
-      "content_hash": "83d0b023683370b08ef1381c1b990bc1770f782fa4817f42e1e0655cc7792ca0",
+      "content_hash": "5ea80660cedd3a52c14a6adcfc4c94ce0769aee7d444121acc4f0ff8d18752a6",
       "online_resources": {
         "github": "https://github.com/baverso/HyperBind2-OpenSource"
       },
@@ -3618,8 +3975,8 @@
     {
       "node_type": "Model",
       "model_id": "marks-lab-ml-nanobody-maturation",
-      "name": "Machine learning-assisted nanobody affinity maturation from sparse yeast display data",
-      "display_name": "Machine learning-assisted nanobody affinit...",
+      "name": "ML Nanobody Maturation",
+      "display_name": "ML Nanobody Maturation",
       "alias": [
         "ML affinity maturation",
         "Debbie Marks nanobody ML"
@@ -3633,7 +3990,7 @@
       "multimodal": false,
       "commercial_use": "unknown",
       "source_path": "bioinformatics/model/protein/ml-nanobody-maturation.md",
-      "content_hash": "e4cd82c30c38500600a5c39a888d4d05917fd1a467ea0972661d0241eb0cd84f",
+      "content_hash": "602ff22af5e59819e8ee27536c4c7c305b2fa173ad6b52bb8e977913794b243f",
       "online_resources": {
         "github": "https://github.com/debbiemarkslab/ML_affinity_maturation"
       },
@@ -3656,8 +4013,8 @@
     {
       "node_type": "Model",
       "model_id": "aist-multidim-vhh-maturation",
-      "name": "Machine learning-assisted multidimensional affinity maturation of VHH",
-      "display_name": "Machine learning-assisted multidimensional...",
+      "name": "Multidim VHH Maturation",
+      "display_name": "Multidim VHH Maturation",
       "alias": [
         "GP VHH maturation",
         "Ito VHH ML"
@@ -3671,7 +4028,7 @@
       "multimodal": false,
       "commercial_use": "unknown",
       "source_path": "bioinformatics/model/protein/multidim-vhh-maturation.md",
-      "content_hash": "b4ec07a95ac54711e553caa5049efd337560d974ab345dd31b5d71a070062e6d",
+      "content_hash": "cc806397ecaba19956b3fd01e9b55e0a213083323168a7509939b6ab4ce04e0e",
       "online_resources": {},
       "online_resources_meta": {},
       "organization": "Ito et al.（东北大学 / AIST）",
@@ -3689,7 +4046,6 @@
       "node_type": "Metric",
       "metric_id": "expression_level",
       "name": "基因表达",
-      "unit": null,
       "description": "预测或生成基因在细胞中的表达水平。",
       "quantity_kind": "表达量",
       "domains": [
@@ -3700,7 +4056,7 @@
     {
       "node_type": "Model",
       "model_id": "mvsf-ab",
-      "name": "MVSF-AB: Accurate antibody–antigen binding affinity prediction via multi-view sequence feature learning",
+      "name": "MVSF-AB",
       "display_name": "MVSF-AB",
       "alias": [
         "MVSF-AB"
@@ -3714,7 +4070,7 @@
       "multimodal": false,
       "commercial_use": "restricted",
       "source_path": "bioinformatics/model/protein/mvsf-ab.md",
-      "content_hash": "5c7bc8e2db235204844337c98766a88bff85b5c8d7a0fea88fdc9a8c471438b7",
+      "content_hash": "17356ac00fd36b6a5d8eba13c562185f0cccccfe47de002a870c4cf797642c6d",
       "online_resources": {
         "github": "https://github.com/TAI-Medical-Lab/MVSF-AB"
       },
@@ -3735,9 +4091,79 @@
     },
     {
       "node_type": "Model",
+      "model_id": "nesso-1",
+      "name": "Nesso-1",
+      "display_name": "Nesso-1",
+      "alias": [
+        "Nesso-1",
+        "Nesso",
+        "nesso"
+      ],
+      "summary": "Nesso-1（Valence Labs / Recursion，技术报告 2026）是面向**蛋白–小分子结合亲和力**的开源粗粒度共折叠（coarse-grained cofolding）模型：以蛋白序列与配体 SMILES/CCD/SDF 为输入，经 Pairformer trunk 学习 token 级成对表示后，用独立亲和力模块输出结合似然与亲和力连续值。相对全原子基线 Boltz-2，单 GPU 约 **~1 s/预测**（文内报告平均 **>10×** 加速），并在 Boltz-2 同款公开基准、OpenBind 及内部生化 assay 上匹配或超过其精度。代码与权重以 **Apache-2.0** 发布。",
+      "version": null,
+      "node_subtype": "downstream",
+      "release_date": "2026-07",
+      "parameter_count": null,
+      "architecture_type": "粗粒度共折叠 Pairformer trunk + 独立亲和力模块",
+      "multimodal": false,
+      "commercial_use": "allowed",
+      "source_path": "bioinformatics/model/protein/nesso-1.md",
+      "content_hash": "1094813c256ade19f5c408407edfa2c14c2372c5a7353b5198dc303722ca4e19",
+      "online_resources": {
+        "github": "https://github.com/recursionpharma/nesso",
+        "homepage": "https://huggingface.co/recursionpharma/nesso"
+      },
+      "online_resources_meta": {
+        "github": {
+          "status": "verified"
+        },
+        "homepage": {
+          "status": "verified"
+        }
+      },
+      "organization": "Valence Labs / Recursion（Nikhil Shenoy, David Errington, Emmanuel Bengio, Francesco Di Giovanni 等）",
+      "modalities": [
+        "protein_sequence",
+        "small_molecule"
+      ],
+      "paper": {
+        "paper_id": "https-www-valencelabs-com-wp-content-uploads-2026-07-nesso1-pdf",
+        "title": "Nesso-1: Accelerating Open-Source Binding Affinity Predictions",
+        "url": "https://www.valencelabs.com/wp-content/uploads/2026/07/nesso1.pdf"
+      }
+    },
+    {
+      "node_type": "Model",
+      "model_id": "terrabind",
+      "name": "TerraBind（闭源）",
+      "summary": "外部引用模型（库外）: TerraBind（闭源）",
+      "in_corpus": false,
+      "node_subtype": "external",
+      "source_path": null
+    },
+    {
+      "node_type": "Model",
+      "model_id": "hermes",
+      "name": "Hermes",
+      "summary": "外部引用模型（库外）: Hermes",
+      "in_corpus": false,
+      "node_subtype": "external",
+      "source_path": null
+    },
+    {
+      "node_type": "Model",
+      "model_id": "boltz-2-terrabind-token-trunk",
+      "name": "Boltz-2（训练数据与亲和力优化框架对齐）；方法上借鉴 TerraBind（去扩散模块、token 级 trunk）",
+      "summary": "外部引用: Boltz-2（训练数据与亲和力优化框架对齐）；方法上借鉴 TerraBind（去扩散模块、token 级 trunk）",
+      "in_corpus": false,
+      "node_subtype": "external",
+      "source_path": null
+    },
+    {
+      "node_type": "Model",
       "model_id": "fredhutch-nucleotide-cnn-shm",
-      "name": "Nucleotide context CNN for somatic hypermutation modeling",
-      "display_name": "Nucleotide context CNN for somatic hypermu...",
+      "name": "Nucleotide CNN (SHM)",
+      "display_name": "Nucleotide CNN (SHM)",
       "alias": [
         "NT-AA CNN",
         "EPAM nucleotide model"
@@ -3751,7 +4177,7 @@
       "multimodal": false,
       "commercial_use": "unknown",
       "source_path": "bioinformatics/model/protein/nucleotide-cnn-shm.md",
-      "content_hash": "570f676970d3841d38ccdf91bf511f6c8ddaf5a894d6a32d526a5375b721b6f2",
+      "content_hash": "d6b47d0cdb4320208a5a14f22c75f71e6e8f831b75e819dddf367d349903afe8",
       "online_resources": {},
       "online_resources_meta": {},
       "organization": "Johnson et al.（Fred Hutch / Matsen Lab）",
@@ -3836,7 +4262,7 @@
     {
       "node_type": "Model",
       "model_id": "p2pxml",
-      "name": "P2PXML: Deep Geometric Framework to Predict Antibody–Antigen Binding Affinity",
+      "name": "P2PXML",
       "display_name": "P2PXML",
       "alias": [
         "P2PXML"
@@ -3850,7 +4276,7 @@
       "multimodal": false,
       "commercial_use": "restricted",
       "source_path": "bioinformatics/model/protein/p2pxml.md",
-      "content_hash": "6438d723e77b62e8375c8888553b4339a0a1a5e7ca3f75c96d023ae82046341c",
+      "content_hash": "2e26d05e5938b12eaac7dfb3cd2b68c20b81c93250d22e13a142494cfbdc6aa7",
       "online_resources": {
         "github": "https://github.com/Drug-Discovery-ENTC/p2pxml",
         "zenodo": "https://zenodo.org/records/11531319",
@@ -3911,8 +4337,8 @@
     {
       "node_type": "Model",
       "model_id": "zhanggroup-pplm-2026",
-      "name": "Protein Pair Language Model",
-      "display_name": "Protein Pair Language Model",
+      "name": "PPLM (2026)",
+      "display_name": "PPLM (2026)",
       "alias": [
         "PPLM",
         "PPLM-PPI",
@@ -3928,7 +4354,7 @@
       "multimodal": false,
       "commercial_use": "restricted",
       "source_path": "bioinformatics/model/protein/pplm-2026.md",
-      "content_hash": "90f10cb0a8cc2cfe6b1f4ce5002e5694d0fcacbeae5e738211b701f92215a833",
+      "content_hash": "c8d87d94a2228917af8f61daccaa639d9028ea452a5e48b43d09c43b835ea8b0",
       "online_resources": {
         "github": "https://github.com/junliu621/PPLM"
       },
@@ -4091,8 +4517,8 @@
     {
       "node_type": "Model",
       "model_id": "rfdiffusion3",
-      "name": "De novo Design of All-atom Biomolecular Interactions with RFdiffusion3",
-      "display_name": "De novo Design of All-atom Biomolecular In...",
+      "name": "RFdiffusion3",
+      "display_name": "RFdiffusion3",
       "alias": [
         "RFdiffusion3",
         "RFD3"
@@ -4106,7 +4532,7 @@
       "multimodal": false,
       "commercial_use": "allowed",
       "source_path": "bioinformatics/model/protein/rfdiffusion3.md",
-      "content_hash": "fe6e524cc9a845e9e8ef98034d6a95b10003030950adfccea40fa4f947321ad3",
+      "content_hash": "1634a97ea73f9df1ff8697f34eb53e574b26ccf2a859a036ce438174a5fa0b66",
       "online_resources": {
         "github": "https://github.com/RosettaCommons/foundry",
         "homepage": "https://rosettacommons.github.io/foundry/models/rfd3/",
@@ -4148,7 +4574,7 @@
       "multimodal": false,
       "commercial_use": "denied",
       "source_path": "bioinformatics/model/protein/rosettafold.md",
-      "content_hash": "c72a8ea5bb2c71c47222301a0efcadc444571a40a87841b6b8a8737f5619697f",
+      "content_hash": "6080dd1767a5ba2732c3896d4966f838f734dc6a39c0a6023caaecdf61378cd4",
       "online_resources": {},
       "online_resources_meta": {},
       "organization": "Rosetta Commons (David Baker Lab)",
@@ -4164,8 +4590,8 @@
     {
       "node_type": "Model",
       "model_id": "rosettafold3",
-      "name": "Accelerating Biomolecular Modeling with AtomWorks and RF3",
-      "display_name": "Accelerating Biomolecular Modeling with At...",
+      "name": "RoseTTAFold3",
+      "display_name": "RoseTTAFold3",
       "alias": [
         "RosettaFold3",
         "RF3",
@@ -4180,7 +4606,7 @@
       "multimodal": true,
       "commercial_use": "allowed",
       "source_path": "bioinformatics/model/protein/rosettafold3.md",
-      "content_hash": "509274dbf90786dfe7d1fe10dcffef1e755b01a6a6911e94a3afc3a1d7f669a7",
+      "content_hash": "231cd2dc854fdd30ef576b4bc7543a8879cef185889646356183e806ce57445f",
       "online_resources": {
         "github": "https://github.com/RosettaCommons/foundry",
         "homepage": "https://labs.ai.azure.com/innovations/rosettafold3/",
@@ -4247,7 +4673,7 @@
     {
       "node_type": "Model",
       "model_id": "zhanghaotian-ssif-affinity",
-      "name": "SSIF-Affinity: Sequence-Structure Integrated Features for PPI Binding Affinity Prediction",
+      "name": "SSIF-Affinity",
       "display_name": "SSIF-Affinity",
       "alias": [
         "SSIF-Affinity"
@@ -4261,7 +4687,7 @@
       "multimodal": false,
       "commercial_use": "restricted",
       "source_path": "bioinformatics/model/protein/ssif-affinity.md",
-      "content_hash": "33c472750b68024ee45262d0d154eaaf787f3345faa9442e6e25bb4fab1fc639",
+      "content_hash": "64b676d0e1879c3e6f8efda0de5099b87931a4e9daa2e7a229ab7f96d67759c3",
       "online_resources": {
         "github": "https://github.com/Zhanghaotian-maker/SSIF-Affinity"
       },
@@ -4329,6 +4755,10 @@
         "stability",
         "protein_structure"
       ],
+      "label_metrics": [
+        "ΔΔG预测"
+      ],
+      "file_formats": "CSV, FASTA",
       "source_path": "bioinformatics/datasets/megascale.md"
     },
     {
@@ -4561,6 +4991,10 @@
       "modalities": [
         "rna_sequence"
       ],
+      "label_metrics": [
+        "序列表征"
+      ],
+      "file_formats": "FASTA",
       "source_path": "bioinformatics/datasets/rnacentral.md"
     },
     {
@@ -4742,6 +5176,10 @@
         "rna_structure",
         "base_pair_map"
       ],
+      "label_metrics": [
+        "结构置信度"
+      ],
+      "file_formats": "PDB, mmCIF, FASTA",
       "source_path": "bioinformatics/datasets/rna3db.md"
     },
     {
@@ -4762,6 +5200,10 @@
         "rna_structure",
         "base_pair_map"
       ],
+      "label_metrics": [
+        "接触图"
+      ],
+      "file_formats": "FASTA, CSV",
       "source_path": "bioinformatics/datasets/bprna.md"
     },
     {
@@ -4882,6 +5324,10 @@
         "gene_expression",
         "single_cell_rna"
       ],
+      "label_metrics": [
+        "基因表达预测"
+      ],
+      "file_formats": "CSV, H5AD",
       "source_path": "bioinformatics/datasets/cellxgene-census.md"
     },
     {
@@ -4910,6 +5356,24 @@
       },
       "alias": "bpRNA-1m",
       "license": "见官方仓库"
+    },
+    {
+      "node_type": "Tool",
+      "tool_id": "csm-ab",
+      "name": "CSM-AB",
+      "summary": "CSM-AB（bioCSM / Ascher lab）是图签名机器学习工具，用于**绝对**抗体–抗原结合亲和力预测，并可作为 Ab–Ag **对接打分函数**排序近天然姿态。盲测 Pearson 相关可达约 0.64。提供 Web 服务（2024-06 曾修复模型，此前预测可能偏差）。",
+      "tool_type": "predictor",
+      "source_path": "bioinformatics/tools/csm-ab.md",
+      "online_resources": {
+        "homepage": "https://biosig.lab.uq.edu.au/csm_ab/"
+      },
+      "online_resources_meta": {
+        "homepage": {
+          "status": "verified"
+        }
+      },
+      "alias": "CSM_AB",
+      "license": "Web 服务学术使用（以站点条款为准）"
     },
     {
       "node_type": "Tool",
@@ -4942,20 +5406,56 @@
     },
     {
       "node_type": "Tool",
-      "tool_id": "mcsm-ab2",
-      "name": "mCSM-AB2",
-      "summary": "mCSM-AB2（Myung / Pires / Ascher，*Bioinformatics* 2020）是面向抗体–抗原的突变亲和力变化预测 Web 工具：在图签名表示上融合进化与能量特征（含 FoldX 相关项），回归单点突变 \\(\\Delta\\Delta G\\)。提供界面扫描与亲和力成熟设计指导；前身 **mCSM-AB / CSM-AB** 亦提供图基契合打分。续作 **mmCSM-AB**（NAR 2020）扩展多点突变。",
+      "tool_id": "mcsm-ab",
+      "name": "mCSM-AB",
+      "summary": "mCSM-AB（NAR 2016）是面向抗体–抗原**单点突变**亲和力变化（\\(\\Delta\\Delta G\\)）的图签名预测 Web 工具，为后续 mCSM-AB2 / mmCSM-AB 系列的奠基版本。输入野生型复合物 PDB 与突变编码，输出 \\(\\Delta\\Delta G\\)（kcal/mol）及稳定/不稳定方向；批量模式附 RSA 等界面描述。",
       "tool_type": "predictor",
-      "source_path": "bioinformatics/tools/mcsm-ab2.md",
+      "source_path": "bioinformatics/tools/mcsm-ab.md",
       "online_resources": {
-        "homepage": "http://biosig.unimelb.edu.au/mcsm_ab2"
+        "homepage": "https://biosig.lab.uq.edu.au/mcsm_ab/"
       },
       "online_resources_meta": {
         "homepage": {
           "status": "verified"
         }
       },
-      "alias": "mCSM-AB, CSM-AB, mmCSM-AB",
+      "alias": "mCSM_AB",
+      "license": "Web 服务学术使用（以站点条款为准）"
+    },
+    {
+      "node_type": "Tool",
+      "tool_id": "mcsm-ab2",
+      "name": "mCSM-AB2",
+      "summary": "mCSM-AB2（Myung / Pires / Ascher，*Bioinformatics* 2020）是面向抗体–抗原的**单点突变**亲和力变化预测 Web 工具：在图签名表示上融合进化与能量特征（含 FoldX 相关项），回归 \\(\\Delta\\Delta G\\)。提供界面 Ala 扫描、饱和突变与亲和力成熟设计指导。前身为 [mCSM-AB](./mcsm-ab.md)；绝对亲和力/对接打分见 [CSM-AB](./csm-ab.md)；多点突变见 [mmCSM-AB](./mmcsm-ab.md)。",
+      "tool_type": "predictor",
+      "source_path": "bioinformatics/tools/mcsm-ab2.md",
+      "online_resources": {
+        "homepage": "https://biosig.lab.uq.edu.au/mcsm_ab2/"
+      },
+      "online_resources_meta": {
+        "homepage": {
+          "status": "verified"
+        }
+      },
+      "alias": "mCSM_AB2",
+      "license": "Web 服务学术使用（以站点条款为准）"
+    },
+    {
+      "node_type": "Tool",
+      "tool_id": "mmcsm-ab",
+      "name": "mmCSM-AB",
+      "summary": "mmCSM-AB（NAR 2020）扩展 mCSM 抗体系列，支持抗体–抗原界面上的**多点突变**对结合亲和力变化（\\(\\Delta\\Delta G\\)）的预测，用于理性亲和力成熟中的组合突变评估。提供 Web 服务。",
+      "tool_type": "predictor",
+      "source_path": "bioinformatics/tools/mmcsm-ab.md",
+      "online_resources": {
+        "homepage": "https://biosig.lab.uq.edu.au/mmcsm_ab/"
+      },
+      "online_resources_meta": {
+        "homepage": {
+          "status": "verified"
+        }
+      },
+      "alias": "mmCSM_AB, multiple-mutation mCSM-AB",
       "license": "Web 服务学术使用（以站点条款为准）"
     },
     {
@@ -5005,7 +5505,29 @@
     },
     {
       "node_type": "Tool",
-      "tool_id": "`prodigy`",
+      "tool_id": "openfe",
+      "name": "OpenFE（Open Free Energy toolkit）",
+      "summary": "OpenFE（Open Free Energy，OMSF 托管的预竞争联盟旗舰包）是面向药物发现的**开源炼金术相对/绝对结合自由能（RBFE / ABFE）**计算工具包：可规划配体变换网络、准备体系并驱动分子动力学自由能协议。2026 年 JCIM 大规模工业协作评测（15 家药企、>1700 配体）表明其开箱精度接近商业方案，满足大规模工业应用所需的稳健性、可重复性与吞吐；代码以 **MIT** 许可持续更新，**商业可用**。",
+      "tool_type": "pipeline",
+      "source_path": "bioinformatics/tools/openfe.md",
+      "online_resources": {
+        "github": "https://github.com/OpenFreeEnergy/openfe",
+        "homepage": "https://openfree.energy/"
+      },
+      "online_resources_meta": {
+        "github": {
+          "status": "verified"
+        },
+        "homepage": {
+          "status": "verified"
+        }
+      },
+      "alias": "OpenFE, openfe, Open Free Energy",
+      "license": "MIT"
+    },
+    {
+      "node_type": "Tool",
+      "tool_id": "prodigy",
       "name": "PRODIGY",
       "summary": "PRODIGY（PROtein binDIng enerGY prediction）是 Utrecht University Bonvin Lab / HADDOCK 团队开发的蛋白-蛋白复合物结合亲和力预测工具，基于分子间接触（Intermolecular Contacts, ICs）与界面残基理化性质，从原子级三维结构直接预测结合自由能 ΔG_bind（kcal/mol）与解离常数 Kd（M）。支持单结构 PDB/mmCIF、多模型 ensemble PDB 及批量目录输入；可通过 `--selection` 指定链分组以适配抗体-抗原等复合物。当前 PyPI 包 `prodigy-pro",
       "tool_type": "predictor",
@@ -5025,19 +5547,50 @@
       "license": "Apache-2.0"
     },
     {
-      "node_type": "Metric",
-      "metric_id": "kd",
-      "name": "Kd",
-      "unit": "M",
-      "description": "蛋白-蛋白或蛋白-配体复合物解离平衡常数；与 pKd 关系：pKd = −log₁₀(Kd)。",
-      "quantity_kind": "解离常数",
-      "domains": [
-        "interaction",
-        "protein"
+      "node_type": "Dataset",
+      "dataset_id": "esm-metagenomic-atlas",
+      "name": "ESM Metagenomic Atlas",
+      "dataset_type": "reference",
+      "description": "EvolutionaryScale 发布的宏基因组蛋白图谱，含数十亿预测蛋白序列与大规模 AF2 结构。",
+      "url": "https://esmatlas.com/",
+      "paper_doi": "10.1101/2024.03.07.583805",
+      "license_note": "见 ESM Atlas 使用条款",
+      "organizations": [
+        "EvolutionaryScale"
       ],
-      "typical_range": "10⁻¹²–10⁻³ M（视体系而定）",
-      "higher_is_better": false,
-      "source_path": "bioinformatics/metrics/kd.md"
+      "modalities": [
+        "protein_sequence",
+        "protein_structure"
+      ],
+      "label_metrics": [
+        "结构置信度",
+        "序列表征"
+      ],
+      "file_formats": "PDB, FASTA",
+      "source_path": "bioinformatics/datasets/esm-metagenomic-atlas.md"
+    },
+    {
+      "node_type": "Dataset",
+      "dataset_id": "ncbi-refseq",
+      "name": "NCBI RefSeq",
+      "dataset_type": "reference",
+      "description": "NCBI 参考序列数据库，收录人类及多物种基因组与转录本参考序列；Nucleotide Transformer 等基因组模型训练来源。",
+      "url": "https://www.ncbi.nlm.nih.gov/refseq/",
+      "paper_doi": "10.1093/nar/gkaa1105",
+      "license_note": "公共领域/开放政府数据，部分基因组有独立许可",
+      "organizations": [
+        "NCBI",
+        "NLM"
+      ],
+      "modalities": [
+        "dna_sequence",
+        "genome"
+      ],
+      "label_metrics": [
+        "序列表征"
+      ],
+      "file_formats": "FASTA",
+      "source_path": "bioinformatics/datasets/ncbi-refseq.md"
     },
     {
       "node_type": "Dataset",
@@ -5055,7 +5608,17 @@
       "modalities": [
         "enzyme_kinetics"
       ],
+      "label_metrics": [
+        "kcat预测",
+        "Km预测"
+      ],
+      "file_formats": "CSV, JSON",
       "source_path": "bioinformatics/datasets/sabio-rk.md"
+    },
+    {
+      "node_type": "FileType",
+      "format_id": "h5ad",
+      "name": "H5AD"
     }
   ],
   "edges": [
@@ -8072,18 +8635,6 @@
       "properties": {}
     },
     {
-      "type": "TRAINED_ON",
-      "from": {
-        "node_type": "Model",
-        "id": "instadeep-nucleotide-transformer"
-      },
-      "to": {
-        "node_type": "Dataset",
-        "id": "ncbi-refseq"
-      },
-      "properties": {}
-    },
-    {
       "type": "ALTERNATIVE_TO",
       "from": {
         "node_type": "Model",
@@ -8809,7 +9360,7 @@
       },
       "to": {
         "node_type": "Model",
-        "id": "gromacs"
+        "id": "clean-ecn"
       },
       "properties": {}
     },
@@ -8821,7 +9372,7 @@
       },
       "to": {
         "node_type": "Model",
-        "id": "gromacs"
+        "id": "clean-ecn"
       },
       "properties": {}
     },
@@ -8858,6 +9409,18 @@
       "to": {
         "node_type": "Metric",
         "id": "pkd"
+      },
+      "properties": {}
+    },
+    {
+      "type": "MEASURES",
+      "from": {
+        "node_type": "Model",
+        "id": "abaffinity"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "kd"
       },
       "properties": {}
     },
@@ -8944,6 +9507,166 @@
       "to": {
         "node_type": "Model",
         "id": "meta-esm2"
+      },
+      "properties": {}
+    },
+    {
+      "type": "BELONGS_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "abagipa"
+      },
+      "to": {
+        "node_type": "Category",
+        "id": "protein"
+      },
+      "properties": {}
+    },
+    {
+      "type": "MEASURES",
+      "from": {
+        "node_type": "Model",
+        "id": "abagipa"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "docking_score"
+      },
+      "properties": {}
+    },
+    {
+      "type": "MEASURES",
+      "from": {
+        "node_type": "Model",
+        "id": "abagipa"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "binding_affinity"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ACCEPTS",
+      "from": {
+        "node_type": "Model",
+        "id": "abagipa"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "fasta"
+      },
+      "properties": {
+        "required": true
+      }
+    },
+    {
+      "type": "ACCEPTS",
+      "from": {
+        "node_type": "Model",
+        "id": "abagipa"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "pdb"
+      },
+      "properties": {
+        "required": true
+      }
+    },
+    {
+      "type": "PRODUCES",
+      "from": {
+        "node_type": "Model",
+        "id": "abagipa"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "json"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PRODUCES",
+      "from": {
+        "node_type": "Model",
+        "id": "abagipa"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "csv"
+      },
+      "properties": {}
+    },
+    {
+      "type": "HAS_LICENSE",
+      "from": {
+        "node_type": "Model",
+        "id": "abagipa"
+      },
+      "to": {
+        "node_type": "License",
+        "id": "cc-by-nc-nd-4-0-spdx"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ALTERNATIVE_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "abagipa"
+      },
+      "to": {
+        "node_type": "Model",
+        "id": "dlab"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ALTERNATIVE_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "abagipa"
+      },
+      "to": {
+        "node_type": "Model",
+        "id": "deeprank-ab"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ALTERNATIVE_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "abagipa"
+      },
+      "to": {
+        "node_type": "Model",
+        "id": "abagintpre"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ALTERNATIVE_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "abagipa"
+      },
+      "to": {
+        "node_type": "Model",
+        "id": "deepab"
+      },
+      "properties": {}
+    },
+    {
+      "type": "BASED_ON",
+      "from": {
+        "node_type": "Model",
+        "id": "abagipa"
+      },
+      "to": {
+        "node_type": "Model",
+        "id": "igfold-antiberty"
       },
       "properties": {}
     },
@@ -9286,6 +10009,154 @@
       "to": {
         "node_type": "Model",
         "id": "metropolis-mc"
+      },
+      "properties": {}
+    },
+    {
+      "type": "BELONGS_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "alphabind"
+      },
+      "to": {
+        "node_type": "Category",
+        "id": "protein"
+      },
+      "properties": {}
+    },
+    {
+      "type": "MEASURES",
+      "from": {
+        "node_type": "Model",
+        "id": "alphabind"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "binding_affinity"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ACCEPTS",
+      "from": {
+        "node_type": "Model",
+        "id": "alphabind"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "fasta"
+      },
+      "properties": {
+        "required": true
+      }
+    },
+    {
+      "type": "ACCEPTS",
+      "from": {
+        "node_type": "Model",
+        "id": "alphabind"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "csv"
+      },
+      "properties": {
+        "required": true
+      }
+    },
+    {
+      "type": "PRODUCES",
+      "from": {
+        "node_type": "Model",
+        "id": "alphabind"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "fasta"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PRODUCES",
+      "from": {
+        "node_type": "Model",
+        "id": "alphabind"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "csv"
+      },
+      "properties": {}
+    },
+    {
+      "type": "HAS_LICENSE",
+      "from": {
+        "node_type": "Model",
+        "id": "alphabind"
+      },
+      "to": {
+        "node_type": "License",
+        "id": "mit"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ALTERNATIVE_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "alphabind"
+      },
+      "to": {
+        "node_type": "Model",
+        "id": "hyperbind2"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ALTERNATIVE_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "alphabind"
+      },
+      "to": {
+        "node_type": "Model",
+        "id": "zywang-dlp-affinity"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ALTERNATIVE_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "alphabind"
+      },
+      "to": {
+        "node_type": "Model",
+        "id": "abaffinity"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ALTERNATIVE_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "alphabind"
+      },
+      "to": {
+        "node_type": "Model",
+        "id": "affinityflow"
+      },
+      "properties": {}
+    },
+    {
+      "type": "BASED_ON",
+      "from": {
+        "node_type": "Model",
+        "id": "alphabind"
+      },
+      "to": {
+        "node_type": "Model",
+        "id": "meta-esm2"
       },
       "properties": {}
     },
@@ -9819,6 +10690,140 @@
       "type": "BELONGS_TO",
       "from": {
         "node_type": "Model",
+        "id": "antipasti"
+      },
+      "to": {
+        "node_type": "Category",
+        "id": "protein"
+      },
+      "properties": {}
+    },
+    {
+      "type": "MEASURES",
+      "from": {
+        "node_type": "Model",
+        "id": "antipasti"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "binding_affinity"
+      },
+      "properties": {}
+    },
+    {
+      "type": "MEASURES",
+      "from": {
+        "node_type": "Model",
+        "id": "antipasti"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "kd"
+      },
+      "properties": {}
+    },
+    {
+      "type": "MEASURES",
+      "from": {
+        "node_type": "Model",
+        "id": "antipasti"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "pkd"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ACCEPTS",
+      "from": {
+        "node_type": "Model",
+        "id": "antipasti"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "pdb"
+      },
+      "properties": {
+        "required": true
+      }
+    },
+    {
+      "type": "PRODUCES",
+      "from": {
+        "node_type": "Model",
+        "id": "antipasti"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "json"
+      },
+      "properties": {}
+    },
+    {
+      "type": "HAS_LICENSE",
+      "from": {
+        "node_type": "Model",
+        "id": "antipasti"
+      },
+      "to": {
+        "node_type": "License",
+        "id": "mit"
+      },
+      "properties": {}
+    },
+    {
+      "type": "TRAINED_ON",
+      "from": {
+        "node_type": "Model",
+        "id": "antipasti"
+      },
+      "to": {
+        "node_type": "Dataset",
+        "id": "sabdab"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ALTERNATIVE_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "antipasti"
+      },
+      "to": {
+        "node_type": "Model",
+        "id": "zywang-dlp-affinity"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ALTERNATIVE_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "antipasti"
+      },
+      "to": {
+        "node_type": "Model",
+        "id": "abaffinity"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ALTERNATIVE_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "antipasti"
+      },
+      "to": {
+        "node_type": "Model",
+        "id": "mvsf-ab"
+      },
+      "properties": {}
+    },
+    {
+      "type": "BELONGS_TO",
+      "from": {
+        "node_type": "Model",
         "id": "bind-ddg"
       },
       "to": {
@@ -9981,7 +10986,31 @@
       },
       "to": {
         "node_type": "Metric",
+        "id": "binding_site"
+      },
+      "properties": {}
+    },
+    {
+      "type": "MEASURES",
+      "from": {
+        "node_type": "Model",
+        "id": "bindcraft"
+      },
+      "to": {
+        "node_type": "Metric",
         "id": "plddt"
+      },
+      "properties": {}
+    },
+    {
+      "type": "MEASURES",
+      "from": {
+        "node_type": "Model",
+        "id": "bindcraft"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "ddG_bind"
       },
       "properties": {}
     },
@@ -10038,6 +11067,18 @@
       "properties": {}
     },
     {
+      "type": "PRODUCES",
+      "from": {
+        "node_type": "Model",
+        "id": "bindcraft"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "csv"
+      },
+      "properties": {}
+    },
+    {
       "type": "HAS_LICENSE",
       "from": {
         "node_type": "Model",
@@ -10045,7 +11086,31 @@
       },
       "to": {
         "node_type": "License",
-        "id": "mit"
+        "id": "mit-cc-by-nc-nd-4-0-pyrosetta-af"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ALTERNATIVE_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "bindcraft"
+      },
+      "to": {
+        "node_type": "Model",
+        "id": "rfdiffusion"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ALTERNATIVE_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "bindcraft"
+      },
+      "to": {
+        "node_type": "Model",
+        "id": "biogeom-geoflow-v3"
       },
       "properties": {}
     },
@@ -10057,7 +11122,7 @@
       },
       "to": {
         "node_type": "Model",
-        "id": "rfdiffusion"
+        "id": "alphafold2"
       },
       "properties": {}
     },
@@ -10074,14 +11139,14 @@
       "properties": {}
     },
     {
-      "type": "INTEGRATES",
+      "type": "BASED_ON",
       "from": {
         "node_type": "Model",
         "id": "bindcraft"
       },
       "to": {
         "node_type": "Model",
-        "id": "alphafold2"
+        "id": "af2-af2-multimer-proteinmpnn-original-soluble"
       },
       "properties": {}
     },
@@ -10456,6 +11521,18 @@
       "properties": {}
     },
     {
+      "type": "ALTERNATIVE_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "boltz-2"
+      },
+      "to": {
+        "node_type": "Model",
+        "id": "nesso-1"
+      },
+      "properties": {}
+    },
+    {
       "type": "BASED_ON",
       "from": {
         "node_type": "Model",
@@ -10731,6 +11808,116 @@
       "type": "BELONGS_TO",
       "from": {
         "node_type": "Model",
+        "id": "deepab"
+      },
+      "to": {
+        "node_type": "Category",
+        "id": "protein"
+      },
+      "properties": {}
+    },
+    {
+      "type": "MEASURES",
+      "from": {
+        "node_type": "Model",
+        "id": "deepab"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "binding_affinity"
+      },
+      "properties": {}
+    },
+    {
+      "type": "MEASURES",
+      "from": {
+        "node_type": "Model",
+        "id": "deepab"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "plddt"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ACCEPTS",
+      "from": {
+        "node_type": "Model",
+        "id": "deepab"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "fasta"
+      },
+      "properties": {
+        "required": true
+      }
+    },
+    {
+      "type": "PRODUCES",
+      "from": {
+        "node_type": "Model",
+        "id": "deepab"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "pdb"
+      },
+      "properties": {}
+    },
+    {
+      "type": "HAS_LICENSE",
+      "from": {
+        "node_type": "Model",
+        "id": "deepab"
+      },
+      "to": {
+        "node_type": "License",
+        "id": "rosetta-dl"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ALTERNATIVE_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "deepab"
+      },
+      "to": {
+        "node_type": "Model",
+        "id": "abodybuilder2"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ALTERNATIVE_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "deepab"
+      },
+      "to": {
+        "node_type": "Model",
+        "id": "alphafold3"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ALTERNATIVE_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "deepab"
+      },
+      "to": {
+        "node_type": "Model",
+        "id": "boltz-1"
+      },
+      "properties": {}
+    },
+    {
+      "type": "BELONGS_TO",
+      "from": {
+        "node_type": "Model",
         "id": "deepnano-seq"
       },
       "to": {
@@ -10908,6 +12095,92 @@
       "to": {
         "node_type": "License",
         "id": ""
+      },
+      "properties": {}
+    },
+    {
+      "type": "BELONGS_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "deeprank-ab"
+      },
+      "to": {
+        "node_type": "Category",
+        "id": "protein"
+      },
+      "properties": {}
+    },
+    {
+      "type": "MEASURES",
+      "from": {
+        "node_type": "Model",
+        "id": "deeprank-ab"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "docking_score"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ACCEPTS",
+      "from": {
+        "node_type": "Model",
+        "id": "deeprank-ab"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "pdb"
+      },
+      "properties": {
+        "required": true
+      }
+    },
+    {
+      "type": "PRODUCES",
+      "from": {
+        "node_type": "Model",
+        "id": "deeprank-ab"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "csv"
+      },
+      "properties": {}
+    },
+    {
+      "type": "HAS_LICENSE",
+      "from": {
+        "node_type": "Model",
+        "id": "deeprank-ab"
+      },
+      "to": {
+        "node_type": "License",
+        "id": "github-license"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ALTERNATIVE_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "deeprank-ab"
+      },
+      "to": {
+        "node_type": "Model",
+        "id": "dlab"
+      },
+      "properties": {}
+    },
+    {
+      "type": "BASED_ON",
+      "from": {
+        "node_type": "Model",
+        "id": "deeprank-ab"
+      },
+      "to": {
+        "node_type": "Model",
+        "id": "meta-esm2"
       },
       "properties": {}
     },
@@ -11185,6 +12458,116 @@
       "type": "BELONGS_TO",
       "from": {
         "node_type": "Model",
+        "id": "dlab"
+      },
+      "to": {
+        "node_type": "Category",
+        "id": "protein"
+      },
+      "properties": {}
+    },
+    {
+      "type": "MEASURES",
+      "from": {
+        "node_type": "Model",
+        "id": "dlab"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "docking_score"
+      },
+      "properties": {}
+    },
+    {
+      "type": "MEASURES",
+      "from": {
+        "node_type": "Model",
+        "id": "dlab"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "binding_affinity"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ACCEPTS",
+      "from": {
+        "node_type": "Model",
+        "id": "dlab"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "pdb"
+      },
+      "properties": {
+        "required": true
+      }
+    },
+    {
+      "type": "PRODUCES",
+      "from": {
+        "node_type": "Model",
+        "id": "dlab"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "json"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PRODUCES",
+      "from": {
+        "node_type": "Model",
+        "id": "dlab"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "csv"
+      },
+      "properties": {}
+    },
+    {
+      "type": "HAS_LICENSE",
+      "from": {
+        "node_type": "Model",
+        "id": "dlab"
+      },
+      "to": {
+        "node_type": "License",
+        "id": ""
+      },
+      "properties": {}
+    },
+    {
+      "type": "ALTERNATIVE_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "dlab"
+      },
+      "to": {
+        "node_type": "Model",
+        "id": "deeprank-ab"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ALTERNATIVE_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "dlab"
+      },
+      "to": {
+        "node_type": "Model",
+        "id": "abagipa"
+      },
+      "properties": {}
+    },
+    {
+      "type": "BELONGS_TO",
+      "from": {
+        "node_type": "Model",
         "id": "zywang-dlp-affinity"
       },
       "to": {
@@ -11214,6 +12597,18 @@
       "to": {
         "node_type": "Metric",
         "id": "pkd"
+      },
+      "properties": {}
+    },
+    {
+      "type": "MEASURES",
+      "from": {
+        "node_type": "Model",
+        "id": "zywang-dlp-affinity"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "kd"
       },
       "properties": {}
     },
@@ -11320,6 +12715,128 @@
       "from": {
         "node_type": "Model",
         "id": "zywang-dlp-affinity"
+      },
+      "to": {
+        "node_type": "Model",
+        "id": "meta-esm2"
+      },
+      "properties": {}
+    },
+    {
+      "type": "BELONGS_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "dsmbind"
+      },
+      "to": {
+        "node_type": "Category",
+        "id": "protein"
+      },
+      "properties": {}
+    },
+    {
+      "type": "MEASURES",
+      "from": {
+        "node_type": "Model",
+        "id": "dsmbind"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "binding_affinity"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ACCEPTS",
+      "from": {
+        "node_type": "Model",
+        "id": "dsmbind"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "pdb"
+      },
+      "properties": {
+        "required": true
+      }
+    },
+    {
+      "type": "PRODUCES",
+      "from": {
+        "node_type": "Model",
+        "id": "dsmbind"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "json"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PRODUCES",
+      "from": {
+        "node_type": "Model",
+        "id": "dsmbind"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "csv"
+      },
+      "properties": {}
+    },
+    {
+      "type": "HAS_LICENSE",
+      "from": {
+        "node_type": "Model",
+        "id": "dsmbind"
+      },
+      "to": {
+        "node_type": "License",
+        "id": "mit"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ALTERNATIVE_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "dsmbind"
+      },
+      "to": {
+        "node_type": "Model",
+        "id": "gearbind"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ALTERNATIVE_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "dsmbind"
+      },
+      "to": {
+        "node_type": "Model",
+        "id": "bind-ddg"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ALTERNATIVE_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "dsmbind"
+      },
+      "to": {
+        "node_type": "Model",
+        "id": "geoppi"
+      },
+      "properties": {}
+    },
+    {
+      "type": "BASED_ON",
+      "from": {
+        "node_type": "Model",
+        "id": "dsmbind"
       },
       "to": {
         "node_type": "Model",
@@ -11782,18 +13299,6 @@
       "properties": {}
     },
     {
-      "type": "TRAINED_ON",
-      "from": {
-        "node_type": "Model",
-        "id": "meta-esmfold"
-      },
-      "to": {
-        "node_type": "Dataset",
-        "id": "uniref50-uniref90"
-      },
-      "properties": {}
-    },
-    {
       "type": "ALTERNATIVE_TO",
       "from": {
         "node_type": "Model",
@@ -11914,18 +13419,6 @@
       "to": {
         "node_type": "FileType",
         "id": "mmcif"
-      },
-      "properties": {}
-    },
-    {
-      "type": "TRAINED_ON",
-      "from": {
-        "node_type": "Model",
-        "id": "`biohub-esmfold2`"
-      },
-      "to": {
-        "node_type": "Dataset",
-        "id": "esm-metagenomic-atlas"
       },
       "properties": {}
     },
@@ -12209,7 +13702,7 @@
       },
       "to": {
         "node_type": "Model",
-        "id": "gromacs"
+        "id": "clean-ecn"
       },
       "properties": {}
     },
@@ -12245,7 +13738,7 @@
       },
       "to": {
         "node_type": "Model",
-        "id": "gromacs"
+        "id": "clean-ecn"
       },
       "properties": {}
     },
@@ -12530,6 +14023,18 @@
       "to": {
         "node_type": "Dataset",
         "id": "cath"
+      },
+      "properties": {}
+    },
+    {
+      "type": "TRAINED_ON",
+      "from": {
+        "node_type": "Model",
+        "id": "gearbind"
+      },
+      "to": {
+        "node_type": "Dataset",
+        "id": "skempi-v2"
       },
       "properties": {}
     },
@@ -13754,6 +15259,18 @@
       "properties": {}
     },
     {
+      "type": "MEASURES",
+      "from": {
+        "node_type": "Model",
+        "id": "mvsf-ab"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "kd"
+      },
+      "properties": {}
+    },
+    {
       "type": "ACCEPTS",
       "from": {
         "node_type": "Model",
@@ -13824,6 +15341,154 @@
       "to": {
         "node_type": "Model",
         "id": "deepnano-seq"
+      },
+      "properties": {}
+    },
+    {
+      "type": "BELONGS_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "nesso-1"
+      },
+      "to": {
+        "node_type": "Category",
+        "id": "protein"
+      },
+      "properties": {}
+    },
+    {
+      "type": "MEASURES",
+      "from": {
+        "node_type": "Model",
+        "id": "nesso-1"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "binding_affinity"
+      },
+      "properties": {}
+    },
+    {
+      "type": "MEASURES",
+      "from": {
+        "node_type": "Model",
+        "id": "nesso-1"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "ic50_ec50"
+      },
+      "properties": {}
+    },
+    {
+      "type": "MEASURES",
+      "from": {
+        "node_type": "Model",
+        "id": "nesso-1"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "docking_score"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ACCEPTS",
+      "from": {
+        "node_type": "Model",
+        "id": "nesso-1"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "smiles"
+      },
+      "properties": {
+        "required": true
+      }
+    },
+    {
+      "type": "ACCEPTS",
+      "from": {
+        "node_type": "Model",
+        "id": "nesso-1"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "pdb"
+      },
+      "properties": {
+        "required": true
+      }
+    },
+    {
+      "type": "PRODUCES",
+      "from": {
+        "node_type": "Model",
+        "id": "nesso-1"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "json"
+      },
+      "properties": {}
+    },
+    {
+      "type": "HAS_LICENSE",
+      "from": {
+        "node_type": "Model",
+        "id": "nesso-1"
+      },
+      "to": {
+        "node_type": "License",
+        "id": "apache-2-0"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ALTERNATIVE_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "nesso-1"
+      },
+      "to": {
+        "node_type": "Model",
+        "id": "boltz-2"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ALTERNATIVE_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "nesso-1"
+      },
+      "to": {
+        "node_type": "Model",
+        "id": "terrabind"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ALTERNATIVE_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "nesso-1"
+      },
+      "to": {
+        "node_type": "Model",
+        "id": "hermes"
+      },
+      "properties": {}
+    },
+    {
+      "type": "BASED_ON",
+      "from": {
+        "node_type": "Model",
+        "id": "nesso-1"
+      },
+      "to": {
+        "node_type": "Model",
+        "id": "boltz-2-terrabind-token-trunk"
       },
       "properties": {}
     },
@@ -15618,18 +17283,6 @@
       "properties": {}
     },
     {
-      "type": "TRAINED_ON",
-      "from": {
-        "node_type": "Model",
-        "id": "zhanghaotian-ssif-affinity"
-      },
-      "to": {
-        "node_type": "Dataset",
-        "id": "pdbbind"
-      },
-      "properties": {}
-    },
-    {
       "type": "BELONGS_TO",
       "from": {
         "node_type": "Model",
@@ -16097,7 +17750,7 @@
       },
       "to": {
         "node_type": "Model",
-        "id": "gromacs"
+        "id": "clean-ecn"
       },
       "properties": {}
     },
@@ -16243,7 +17896,7 @@
       },
       "to": {
         "node_type": "Model",
-        "id": "gromacs"
+        "id": "clean-ecn"
       },
       "properties": {}
     },
@@ -16341,7 +17994,7 @@
       },
       "to": {
         "node_type": "Model",
-        "id": "gromacs"
+        "id": "clean-ecn"
       },
       "properties": {}
     },
@@ -16451,7 +18104,7 @@
       },
       "to": {
         "node_type": "Model",
-        "id": "gromacs"
+        "id": "clean-ecn"
       },
       "properties": {}
     },
@@ -16875,6 +18528,68 @@
       "type": "ACCEPTS",
       "from": {
         "node_type": "Tool",
+        "id": "csm-ab"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "pdb"
+      },
+      "properties": {
+        "required": true
+      }
+    },
+    {
+      "type": "PRODUCES",
+      "from": {
+        "node_type": "Tool",
+        "id": "csm-ab"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "json"
+      },
+      "properties": {}
+    },
+    {
+      "type": "MEASURES",
+      "from": {
+        "node_type": "Tool",
+        "id": "csm-ab"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "binding_affinity"
+      },
+      "properties": {}
+    },
+    {
+      "type": "MEASURES",
+      "from": {
+        "node_type": "Tool",
+        "id": "csm-ab"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "kd"
+      },
+      "properties": {}
+    },
+    {
+      "type": "MEASURES",
+      "from": {
+        "node_type": "Tool",
+        "id": "csm-ab"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "docking_score"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ACCEPTS",
+      "from": {
+        "node_type": "Tool",
         "id": "flex-ddg"
       },
       "to": {
@@ -17047,6 +18762,56 @@
       "type": "ACCEPTS",
       "from": {
         "node_type": "Tool",
+        "id": "mcsm-ab"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "pdb"
+      },
+      "properties": {
+        "required": true
+      }
+    },
+    {
+      "type": "PRODUCES",
+      "from": {
+        "node_type": "Tool",
+        "id": "mcsm-ab"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "json"
+      },
+      "properties": {}
+    },
+    {
+      "type": "MEASURES",
+      "from": {
+        "node_type": "Tool",
+        "id": "mcsm-ab"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "ddG_bind"
+      },
+      "properties": {}
+    },
+    {
+      "type": "MEASURES",
+      "from": {
+        "node_type": "Tool",
+        "id": "mcsm-ab"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "binding_affinity"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ACCEPTS",
+      "from": {
+        "node_type": "Tool",
         "id": "mcsm-ab2"
       },
       "to": {
@@ -17086,6 +18851,56 @@
       "from": {
         "node_type": "Tool",
         "id": "mcsm-ab2"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "binding_affinity"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ACCEPTS",
+      "from": {
+        "node_type": "Tool",
+        "id": "mmcsm-ab"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "pdb"
+      },
+      "properties": {
+        "required": true
+      }
+    },
+    {
+      "type": "PRODUCES",
+      "from": {
+        "node_type": "Tool",
+        "id": "mmcsm-ab"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "json"
+      },
+      "properties": {}
+    },
+    {
+      "type": "MEASURES",
+      "from": {
+        "node_type": "Tool",
+        "id": "mmcsm-ab"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "ddG_bind"
+      },
+      "properties": {}
+    },
+    {
+      "type": "MEASURES",
+      "from": {
+        "node_type": "Tool",
+        "id": "mmcsm-ab"
       },
       "to": {
         "node_type": "Metric",
@@ -17199,7 +19014,83 @@
       "type": "ACCEPTS",
       "from": {
         "node_type": "Tool",
-        "id": "`prodigy`"
+        "id": "openfe"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "pdb"
+      },
+      "properties": {
+        "required": true
+      }
+    },
+    {
+      "type": "ACCEPTS",
+      "from": {
+        "node_type": "Tool",
+        "id": "openfe"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "smiles"
+      },
+      "properties": {
+        "required": true
+      }
+    },
+    {
+      "type": "PRODUCES",
+      "from": {
+        "node_type": "Tool",
+        "id": "openfe"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "json"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PRODUCES",
+      "from": {
+        "node_type": "Tool",
+        "id": "openfe"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "csv"
+      },
+      "properties": {}
+    },
+    {
+      "type": "MEASURES",
+      "from": {
+        "node_type": "Tool",
+        "id": "openfe"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "ddG_bind"
+      },
+      "properties": {}
+    },
+    {
+      "type": "MEASURES",
+      "from": {
+        "node_type": "Tool",
+        "id": "openfe"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "binding_affinity"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ACCEPTS",
+      "from": {
+        "node_type": "Tool",
+        "id": "prodigy"
       },
       "to": {
         "node_type": "FileType",
@@ -17213,7 +19104,7 @@
       "type": "ACCEPTS",
       "from": {
         "node_type": "Tool",
-        "id": "`prodigy`"
+        "id": "prodigy"
       },
       "to": {
         "node_type": "FileType",
@@ -17222,6 +19113,882 @@
       "properties": {
         "required": true
       }
+    },
+    {
+      "type": "MEASURES",
+      "from": {
+        "node_type": "Tool",
+        "id": "prodigy"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "binding_affinity"
+      },
+      "properties": {}
+    },
+    {
+      "type": "MEASURES",
+      "from": {
+        "node_type": "Tool",
+        "id": "prodigy"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "kd"
+      },
+      "properties": {}
+    },
+    {
+      "type": "LABELS",
+      "from": {
+        "node_type": "Dataset",
+        "id": "ab-bind"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "ddG_bind"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PROVIDES",
+      "from": {
+        "node_type": "Dataset",
+        "id": "ab-bind"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "pdb"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PROVIDES",
+      "from": {
+        "node_type": "Dataset",
+        "id": "ab-bind"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "csv"
+      },
+      "properties": {}
+    },
+    {
+      "type": "LABELS",
+      "from": {
+        "node_type": "Dataset",
+        "id": "bprna"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "contact_map"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PROVIDES",
+      "from": {
+        "node_type": "Dataset",
+        "id": "bprna"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "fasta"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PROVIDES",
+      "from": {
+        "node_type": "Dataset",
+        "id": "bprna"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "csv"
+      },
+      "properties": {}
+    },
+    {
+      "type": "LABELS",
+      "from": {
+        "node_type": "Dataset",
+        "id": "brenda"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "kcat"
+      },
+      "properties": {}
+    },
+    {
+      "type": "LABELS",
+      "from": {
+        "node_type": "Dataset",
+        "id": "brenda"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "km"
+      },
+      "properties": {}
+    },
+    {
+      "type": "LABELS",
+      "from": {
+        "node_type": "Dataset",
+        "id": "brenda"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "ki"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PROVIDES",
+      "from": {
+        "node_type": "Dataset",
+        "id": "brenda"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "json"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PROVIDES",
+      "from": {
+        "node_type": "Dataset",
+        "id": "brenda"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "csv"
+      },
+      "properties": {}
+    },
+    {
+      "type": "LABELS",
+      "from": {
+        "node_type": "Dataset",
+        "id": "cath"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "embedding"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PROVIDES",
+      "from": {
+        "node_type": "Dataset",
+        "id": "cath"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "fasta"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PROVIDES",
+      "from": {
+        "node_type": "Dataset",
+        "id": "cath"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "pdb"
+      },
+      "properties": {}
+    },
+    {
+      "type": "LABELS",
+      "from": {
+        "node_type": "Dataset",
+        "id": "catpred-db"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "kcat"
+      },
+      "properties": {}
+    },
+    {
+      "type": "LABELS",
+      "from": {
+        "node_type": "Dataset",
+        "id": "catpred-db"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "km"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PROVIDES",
+      "from": {
+        "node_type": "Dataset",
+        "id": "catpred-db"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "fasta"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PROVIDES",
+      "from": {
+        "node_type": "Dataset",
+        "id": "catpred-db"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "smiles"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PROVIDES",
+      "from": {
+        "node_type": "Dataset",
+        "id": "catpred-db"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "csv"
+      },
+      "properties": {}
+    },
+    {
+      "type": "LABELS",
+      "from": {
+        "node_type": "Dataset",
+        "id": "cellxgene-census"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "expression_level"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PROVIDES",
+      "from": {
+        "node_type": "Dataset",
+        "id": "cellxgene-census"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "csv"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PROVIDES",
+      "from": {
+        "node_type": "Dataset",
+        "id": "cellxgene-census"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "h5ad"
+      },
+      "properties": {}
+    },
+    {
+      "type": "LABELS",
+      "from": {
+        "node_type": "Dataset",
+        "id": "esm-metagenomic-atlas"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "plddt"
+      },
+      "properties": {}
+    },
+    {
+      "type": "LABELS",
+      "from": {
+        "node_type": "Dataset",
+        "id": "esm-metagenomic-atlas"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "embedding"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PROVIDES",
+      "from": {
+        "node_type": "Dataset",
+        "id": "esm-metagenomic-atlas"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "fasta"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PROVIDES",
+      "from": {
+        "node_type": "Dataset",
+        "id": "esm-metagenomic-atlas"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "pdb"
+      },
+      "properties": {}
+    },
+    {
+      "type": "LABELS",
+      "from": {
+        "node_type": "Dataset",
+        "id": "indi"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "embedding"
+      },
+      "properties": {}
+    },
+    {
+      "type": "LABELS",
+      "from": {
+        "node_type": "Dataset",
+        "id": "indi"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "binding_affinity"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PROVIDES",
+      "from": {
+        "node_type": "Dataset",
+        "id": "indi"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "fasta"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PROVIDES",
+      "from": {
+        "node_type": "Dataset",
+        "id": "indi"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "csv"
+      },
+      "properties": {}
+    },
+    {
+      "type": "LABELS",
+      "from": {
+        "node_type": "Dataset",
+        "id": "kinhub-27k"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "kcat"
+      },
+      "properties": {}
+    },
+    {
+      "type": "LABELS",
+      "from": {
+        "node_type": "Dataset",
+        "id": "kinhub-27k"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "km"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PROVIDES",
+      "from": {
+        "node_type": "Dataset",
+        "id": "kinhub-27k"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "fasta"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PROVIDES",
+      "from": {
+        "node_type": "Dataset",
+        "id": "kinhub-27k"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "csv"
+      },
+      "properties": {}
+    },
+    {
+      "type": "LABELS",
+      "from": {
+        "node_type": "Dataset",
+        "id": "megascale"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "ddG_bind"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PROVIDES",
+      "from": {
+        "node_type": "Dataset",
+        "id": "megascale"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "fasta"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PROVIDES",
+      "from": {
+        "node_type": "Dataset",
+        "id": "megascale"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "csv"
+      },
+      "properties": {}
+    },
+    {
+      "type": "LABELS",
+      "from": {
+        "node_type": "Dataset",
+        "id": "ncbi-refseq"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "embedding"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PROVIDES",
+      "from": {
+        "node_type": "Dataset",
+        "id": "ncbi-refseq"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "fasta"
+      },
+      "properties": {}
+    },
+    {
+      "type": "LABELS",
+      "from": {
+        "node_type": "Dataset",
+        "id": "oas"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "embedding"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PROVIDES",
+      "from": {
+        "node_type": "Dataset",
+        "id": "oas"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "fasta"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PROVIDES",
+      "from": {
+        "node_type": "Dataset",
+        "id": "oas"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "csv"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PROVIDES",
+      "from": {
+        "node_type": "Dataset",
+        "id": "pdb"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "mmcif"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PROVIDES",
+      "from": {
+        "node_type": "Dataset",
+        "id": "pdb"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "pdb"
+      },
+      "properties": {}
+    },
+    {
+      "type": "LABELS",
+      "from": {
+        "node_type": "Dataset",
+        "id": "pdbbind"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "binding_affinity"
+      },
+      "properties": {}
+    },
+    {
+      "type": "LABELS",
+      "from": {
+        "node_type": "Dataset",
+        "id": "pdbbind"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "kd"
+      },
+      "properties": {}
+    },
+    {
+      "type": "LABELS",
+      "from": {
+        "node_type": "Dataset",
+        "id": "pdbbind"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "ki"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PROVIDES",
+      "from": {
+        "node_type": "Dataset",
+        "id": "pdbbind"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "pdb"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PROVIDES",
+      "from": {
+        "node_type": "Dataset",
+        "id": "pdbbind"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "csv"
+      },
+      "properties": {}
+    },
+    {
+      "type": "LABELS",
+      "from": {
+        "node_type": "Dataset",
+        "id": "rna3db"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "plddt"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PROVIDES",
+      "from": {
+        "node_type": "Dataset",
+        "id": "rna3db"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "fasta"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PROVIDES",
+      "from": {
+        "node_type": "Dataset",
+        "id": "rna3db"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "mmcif"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PROVIDES",
+      "from": {
+        "node_type": "Dataset",
+        "id": "rna3db"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "pdb"
+      },
+      "properties": {}
+    },
+    {
+      "type": "LABELS",
+      "from": {
+        "node_type": "Dataset",
+        "id": "rnacentral"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "embedding"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PROVIDES",
+      "from": {
+        "node_type": "Dataset",
+        "id": "rnacentral"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "fasta"
+      },
+      "properties": {}
+    },
+    {
+      "type": "LABELS",
+      "from": {
+        "node_type": "Dataset",
+        "id": "sabdab"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "binding_affinity"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PROVIDES",
+      "from": {
+        "node_type": "Dataset",
+        "id": "sabdab"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "mmcif"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PROVIDES",
+      "from": {
+        "node_type": "Dataset",
+        "id": "sabdab"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "pdb"
+      },
+      "properties": {}
+    },
+    {
+      "type": "LABELS",
+      "from": {
+        "node_type": "Dataset",
+        "id": "sabio-rk"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "kcat"
+      },
+      "properties": {}
+    },
+    {
+      "type": "LABELS",
+      "from": {
+        "node_type": "Dataset",
+        "id": "sabio-rk"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "km"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PROVIDES",
+      "from": {
+        "node_type": "Dataset",
+        "id": "sabio-rk"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "json"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PROVIDES",
+      "from": {
+        "node_type": "Dataset",
+        "id": "sabio-rk"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "csv"
+      },
+      "properties": {}
+    },
+    {
+      "type": "LABELS",
+      "from": {
+        "node_type": "Dataset",
+        "id": "sdab-db"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "binding_affinity"
+      },
+      "properties": {}
+    },
+    {
+      "type": "LABELS",
+      "from": {
+        "node_type": "Dataset",
+        "id": "sdab-db"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "kd"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PROVIDES",
+      "from": {
+        "node_type": "Dataset",
+        "id": "sdab-db"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "fasta"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PROVIDES",
+      "from": {
+        "node_type": "Dataset",
+        "id": "sdab-db"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "csv"
+      },
+      "properties": {}
+    },
+    {
+      "type": "LABELS",
+      "from": {
+        "node_type": "Dataset",
+        "id": "skempi-v2"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "ddG_bind"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PROVIDES",
+      "from": {
+        "node_type": "Dataset",
+        "id": "skempi-v2"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "pdb"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PROVIDES",
+      "from": {
+        "node_type": "Dataset",
+        "id": "skempi-v2"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "csv"
+      },
+      "properties": {}
+    },
+    {
+      "type": "LABELS",
+      "from": {
+        "node_type": "Dataset",
+        "id": "uniref50-uniref90"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "embedding"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PROVIDES",
+      "from": {
+        "node_type": "Dataset",
+        "id": "uniref50-uniref90"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "fasta"
+      },
+      "properties": {}
     }
   ],
   "indexes": {
@@ -17263,8 +20030,10 @@
         "xbind",
         "aliyun-lucaone",
         "abaffinity",
+        "abagipa",
         "ablang",
         "affinityflow",
+        "alphabind",
         "google-deepmind-alphafold2",
         "google-deepmind-alphafold3",
         "antiberta",
@@ -17272,6 +20041,7 @@
         "boltz-2",
         "sokrypton-colabfold",
         "fredhutch-cosine",
+        "deepab",
         "deepnano-seq",
         "deeppredict",
         "zywang-dlp-affinity",
@@ -17336,6 +20106,7 @@
         "unikp",
         "diffdock",
         "kdnet",
+        "nesso-1",
         "onionnet-2",
         "pafnucy"
       ],
@@ -17350,15 +20121,20 @@
         "hdock",
         "megadock",
         "xbind",
+        "abagipa",
         "fudan-aippa",
         "google-deepmind-alphafold2",
+        "antipasti",
         "bind-ddg",
         "bindcraft",
         "boltz-1",
         "boltz-2",
         "ddgwizard",
+        "deeprank-ab",
         "deepsurf",
         "diffdock",
+        "dlab",
+        "dsmbind",
         "gearbind",
         "biogeom-geoflow-v3",
         "geoppi",
@@ -17367,6 +20143,7 @@
         "zhang-itasser",
         "kdnet",
         "labind",
+        "nesso-1",
         "onionnet-2",
         "p2pxml",
         "pafnucy",
@@ -17383,6 +20160,7 @@
         "suspect-abl",
         "solubat",
         "pioneer",
+        "alphabind",
         "evolvepro",
         "gearbind",
         "marks-lab-ml-nanobody-maturation",
@@ -17464,6 +20242,7 @@
         "suspect-abl",
         "fudan-aippa",
         "bind-ddg",
+        "bindcraft",
         "ddgwizard",
         "esmtherm",
         "gearbind",
@@ -17549,6 +20328,7 @@
         "grasp",
         "sppider-seq",
         "xbind",
+        "bindcraft",
         "deepsurf",
         "diffdock",
         "hotspot-wizard",
@@ -17563,13 +20343,19 @@
         "sppider-seq",
         "xbind",
         "abaffinity",
+        "abagipa",
         "affinityflow",
+        "alphabind",
+        "antipasti",
         "bind-ddg",
         "bindcraft",
         "boltz-2",
         "fredhutch-cosine",
+        "deepab",
         "deepnano-seq",
+        "dlab",
         "zywang-dlp-affinity",
+        "dsmbind",
         "evolvepro",
         "gearbind",
         "biogeom-geoflow-v3",
@@ -17578,6 +20364,7 @@
         "marks-lab-ml-nanobody-maturation",
         "aist-multidim-vhh-maturation",
         "mvsf-ab",
+        "nesso-1",
         "p2pxml",
         "pafnucy",
         "zhanggroup-pplm-2026",
@@ -17586,11 +20373,15 @@
       "docking_score": [
         "hdock",
         "megadock",
+        "abagipa",
         "google-deepmind-alphafold3",
         "boltz-1",
         "boltz-2",
+        "deeprank-ab",
         "diffdock",
+        "dlab",
         "gromacs",
+        "nesso-1",
         "onionnet-2",
         "bytedance-protenix",
         "rosettafold3"
@@ -17601,9 +20392,16 @@
       ],
       "pkd": [
         "abaffinity",
+        "antipasti",
         "zywang-dlp-affinity",
         "kdnet",
         "onionnet-2"
+      ],
+      "kd": [
+        "abaffinity",
+        "antipasti",
+        "zywang-dlp-affinity",
+        "mvsf-ab"
       ],
       "plddt": [
         "google-deepmind-alphafold2",
@@ -17613,6 +20411,7 @@
         "boltz-1",
         "boltz-2",
         "sokrypton-colabfold",
+        "deepab",
         "ember3d",
         "evolutionaryscale-esm3-sm-open",
         "meta-esmfold",
@@ -17629,7 +20428,8 @@
         "rnabpflow"
       ],
       "ic50_ec50": [
-        "boltz-2"
+        "boltz-2",
+        "nesso-1"
       ],
       "tm": [
         "ddgwizard",
@@ -17649,6 +20449,144 @@
         "deepmvp",
         "mtprompt-ptm",
         "ptm-predictor"
+      ]
+    },
+    "by_metric_tool": {
+      "binding_affinity": [
+        "csm-ab",
+        "flex-ddg",
+        "foldx",
+        "mcsm-ab",
+        "mcsm-ab2",
+        "mmcsm-ab",
+        "mutabind2",
+        "openfe",
+        "prodigy"
+      ],
+      "kd": [
+        "csm-ab",
+        "prodigy"
+      ],
+      "docking_score": [
+        "csm-ab"
+      ],
+      "ddG_bind": [
+        "flex-ddg",
+        "foldx",
+        "mcsm-ab",
+        "mcsm-ab2",
+        "mmcsm-ab",
+        "mutabind2",
+        "openfe"
+      ]
+    },
+    "by_metric_dataset": {
+      "ddG_bind": [
+        "ab-bind",
+        "megascale",
+        "skempi-v2"
+      ],
+      "contact_map": [
+        "bprna"
+      ],
+      "kcat": [
+        "brenda",
+        "catpred-db",
+        "kinhub-27k",
+        "sabio-rk"
+      ],
+      "km": [
+        "brenda",
+        "catpred-db",
+        "kinhub-27k",
+        "sabio-rk"
+      ],
+      "ki": [
+        "brenda",
+        "pdbbind"
+      ],
+      "embedding": [
+        "cath",
+        "esm-metagenomic-atlas",
+        "indi",
+        "ncbi-refseq",
+        "oas",
+        "rnacentral",
+        "uniref50-uniref90"
+      ],
+      "expression_level": [
+        "cellxgene-census"
+      ],
+      "plddt": [
+        "esm-metagenomic-atlas",
+        "rna3db"
+      ],
+      "binding_affinity": [
+        "indi",
+        "pdbbind",
+        "sabdab",
+        "sdab-db"
+      ],
+      "kd": [
+        "pdbbind",
+        "sdab-db"
+      ]
+    },
+    "by_format_dataset": {
+      "pdb": [
+        "ab-bind",
+        "cath",
+        "esm-metagenomic-atlas",
+        "pdb",
+        "pdbbind",
+        "rna3db",
+        "sabdab",
+        "skempi-v2"
+      ],
+      "csv": [
+        "ab-bind",
+        "bprna",
+        "brenda",
+        "catpred-db",
+        "cellxgene-census",
+        "indi",
+        "kinhub-27k",
+        "megascale",
+        "oas",
+        "pdbbind",
+        "sabio-rk",
+        "sdab-db",
+        "skempi-v2"
+      ],
+      "fasta": [
+        "bprna",
+        "cath",
+        "catpred-db",
+        "esm-metagenomic-atlas",
+        "indi",
+        "kinhub-27k",
+        "megascale",
+        "ncbi-refseq",
+        "oas",
+        "rna3db",
+        "rnacentral",
+        "sdab-db",
+        "uniref50-uniref90"
+      ],
+      "json": [
+        "brenda",
+        "sabio-rk"
+      ],
+      "smiles": [
+        "catpred-db"
+      ],
+      "h5ad": [
+        "cellxgene-census"
+      ],
+      "mmcif": [
+        "pdb",
+        "rna3db",
+        "sabdab"
       ]
     },
     "by_category": {
@@ -17710,12 +20648,15 @@
       ],
       "protein": [
         "abaffinity",
+        "abagipa",
         "ablang",
         "affinityflow",
         "fudan-aippa",
+        "alphabind",
         "google-deepmind-alphafold2",
         "google-deepmind-alphafold3",
         "antiberta",
+        "antipasti",
         "bind-ddg",
         "bindcraft",
         "boltz-1",
@@ -17723,11 +20664,15 @@
         "sokrypton-colabfold",
         "fredhutch-cosine",
         "ddgwizard",
+        "deepab",
         "deepnano-seq",
         "deeppredict",
+        "deeprank-ab",
         "deepsurf",
         "diffdock",
+        "dlab",
         "zywang-dlp-affinity",
+        "dsmbind",
         "ember3d",
         "meta-esm2",
         "evolutionaryscale-esm3-sm-open",
@@ -17751,6 +20696,7 @@
         "marks-lab-ml-nanobody-maturation",
         "aist-multidim-vhh-maturation",
         "mvsf-ab",
+        "nesso-1",
         "fredhutch-nucleotide-cnn-shm",
         "helixon-omegafold",
         "onionnet-2",
@@ -17790,21 +20736,17 @@
         "brenda",
         "kinhub-27k"
       ],
-      "genome": [
-        "ncbi-refseq"
-      ],
       "protein": [
         "oas",
         "pdbbind",
         "pdb",
+        "sabdab",
         "skempi-v2",
         "indi",
         "ab-bind",
         "sdab-db",
         "uniref50-uniref90",
-        "esm-metagenomic-atlas",
         "cath",
-        "sabdab",
         "megascale"
       ],
       "rna": [

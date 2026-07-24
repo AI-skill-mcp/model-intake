@@ -175,6 +175,25 @@ python .cursor/skills/model-intake/kit/search.py "<name>"
 
 embedded 模式可额外参考 monorepo 的 `meta/*-TEMPLATE.md`。
 
+#### 字段规范：`name`（Model / Tool 必遵）
+
+`name` 使用该模型/工具**有代表性的常用短名**，保持**简洁可分辨**；**禁止**用一句话或论文标题整句充当 `name`。
+
+| 规则 | 说明 |
+|------|------|
+| 宜 | 社区通行称呼 / 仓库或项目品牌名，短、可检索、可区分版本时带版本号 |
+| 忌 | 论文题目、方法描述句、营销长句 |
+| 分工 | 论文标题 → `paper`；曾用名/扩写全称 → `alias`（可选） |
+
+| ✅ 正确 | ❌ 错误 |
+|---------|---------|
+| `BindCraft` | `One-shot design of functional protein binders with BindCraft` |
+| `ESM2` | `Evolutionary Scale Modeling 2: …`（整句） |
+| `RNAbpFlow` | `RNA structure prediction with base-pair guided flow matching` |
+| `OpenFE` | `Large-Scale Collaborative Assessment of Binding Free Energy…` |
+
+验收：列表/图谱 `display_name` 读起来应是专有名词，而非摘要句。
+
 ### 2b. 论文全文 PDF（调研后、撰写前）
 
 调研得到 `paper_url` 或 `paper_doi` 时，**尝试下载开放获取 PDF**（闭源/付费墙则跳过，不阻塞收录）：
@@ -275,7 +294,7 @@ cp -R $SKILL/graph/web Graph_Database/
 ```
 - [ ] 收录数据未写入 Skill 目录
 - [ ] workspace.yaml 路径与 graph_sync 偏好正确
-- [ ] 必填字段 / 实体同步
+- [ ] 必填字段 / 实体同步（含 `name`=常用短名，非论文句）
 - [ ] 论文 PDF：已下载并填 paper_pdf，或已说明无法获取
 - [ ] ETL：按偏好执行或已跳过并说明
 ```
