@@ -21,6 +21,15 @@ training_text_aliases:
   "CATH（预训练，无标注）": cath
   "SKEMPI v2（监督微调）": skempi-v2
   "SKEMPI v2": skempi-v2
+  "PPB-Affinity": ppb-affinity
+  "PPB_Affinity": ppb-affinity
+  "PPB Affinity": ppb-affinity
+  "Affinity Benchmark": affinity-benchmark
+  "Affinity Benchmark v2": affinity-benchmark
+  "Affinity Benchmark v5.5": affinity-benchmark
+  "Docking Benchmark 5.5": affinity-benchmark
+  "BM5.5": affinity-benchmark
+  "Protein-Protein Affinity Benchmark": affinity-benchmark
 
   # 蛋白语言模型
   "UniRef50 / UniRef90": uniref50-uniref90

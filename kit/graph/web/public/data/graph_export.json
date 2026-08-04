@@ -1,12 +1,276 @@
 {
   "schema_version": "0.1.0",
-  "generated_at": "2026-07-24T08:13:36.558134+00:00",
+  "generated_at": "2026-07-30T01:38:55.129297+00:00",
   "stats": {
-    "nodes": 278,
-    "edges": 1165,
-    "models": 183
+    "nodes": 303,
+    "edges": 1179,
+    "models": 203
   },
   "nodes": [
+    {
+      "node_type": "Model",
+      "model_id": "dmis-lab-biobert",
+      "name": "BioBERT",
+      "display_name": "BioBERT",
+      "alias": [],
+      "summary": "BioBERT 在通用 BERT 基础上用大规模生物医学语料继续预训练，是生物医学 NLP 的奠基模型之一，广泛用于 NER、关系抽取与问答等判别式任务。",
+      "version": null,
+      "node_subtype": "downstream",
+      "release_date": "2019-09",
+      "parameter_count": "~110M（Base）",
+      "architecture_type": "BERT Encoder（领域继续预训练）",
+      "multimodal": false,
+      "commercial_use": "allowed",
+      "source_path": "bioinformatics/model/biomedical-text/biobert.md",
+      "content_hash": "078ccc658ee90330b469d3c6e169e6af7651ee1b3114eae6729026ece0b0aabc",
+      "online_resources": {
+        "github": "https://github.com/dmis-lab/biobert"
+      },
+      "online_resources_meta": {
+        "github": {
+          "status": "verified"
+        }
+      },
+      "organization": "DMIS Lab (Korea University)",
+      "modalities": [
+        "text"
+      ],
+      "paper": {
+        "paper_id": "10-1093-bioinformatics-btz682",
+        "title": "BioBERT: a pre-trained biomedical language representation model for biomedical text mining",
+        "url": "https://doi.org/10.1093/bioinformatics/btz682"
+      }
+    },
+    {
+      "node_type": "Category",
+      "category_id": "biomedical-text",
+      "name": "biomedical-text"
+    },
+    {
+      "node_type": "FileType",
+      "format_id": "json",
+      "name": "JSON"
+    },
+    {
+      "node_type": "License",
+      "license_id": "apache-2-0",
+      "name": "Apache-2.0"
+    },
+    {
+      "node_type": "Model",
+      "model_id": "microsoft-biogpt",
+      "name": "BioGPT",
+      "display_name": "BioGPT",
+      "alias": [],
+      "summary": "BioGPT 是微软面向生物医学文献的生成式语言模型，在 PubMed 摘要上从头预训练，擅长关系抽取、PubMedQA 与生物医学文本生成，补足 BioBERT 等判别式模型的生成能力短板。",
+      "version": null,
+      "node_subtype": "downstream",
+      "release_date": "2022-09",
+      "parameter_count": "~347M（常用）",
+      "architecture_type": "GPT-style Transformer decoder",
+      "multimodal": false,
+      "commercial_use": "allowed",
+      "source_path": "bioinformatics/model/biomedical-text/biogpt.md",
+      "content_hash": "d37e14ff9cd5434f769a6df89753bb40bcb878d958f115a61d016727ce64876e",
+      "online_resources": {
+        "github": "https://github.com/microsoft/BioGPT"
+      },
+      "online_resources_meta": {
+        "github": {
+          "status": "verified"
+        }
+      },
+      "organization": "Microsoft Research",
+      "modalities": [
+        "text"
+      ],
+      "paper": {
+        "paper_id": "10-1093-bib-bbac409",
+        "title": "BioGPT: generative pre-trained transformer for biomedical text generation and mining",
+        "url": "https://doi.org/10.1093/bib/bbac409"
+      }
+    },
+    {
+      "node_type": "License",
+      "license_id": "mit",
+      "name": "MIT"
+    },
+    {
+      "node_type": "Model",
+      "model_id": "stanford-biomedlm",
+      "name": "BioMedLM",
+      "display_name": "BioMedLM",
+      "alias": [
+        "PubMedGPT",
+        "BioMedLM 2.7B"
+      ],
+      "summary": "BioMedLM（曾用名 PubMedGPT）是 Stanford CRFM 等发布的 2.7B 生物医学领域生成式语言模型，在 PubMed 语料上训练，面向生物医学问答与文本生成。",
+      "version": null,
+      "node_subtype": "downstream",
+      "release_date": "2022-12",
+      "parameter_count": "2.7B",
+      "architecture_type": "GPT-style decoder（2.7B）",
+      "multimodal": false,
+      "commercial_use": "allowed",
+      "source_path": "bioinformatics/model/biomedical-text/biomedlm.md",
+      "content_hash": "2e0642264070356596a2760ee959f84f3bb0e48afa99baf130dbc83eac2d972a",
+      "online_resources": {},
+      "online_resources_meta": {},
+      "organization": "Stanford CRFM / MosaicML 等",
+      "modalities": [
+        "text"
+      ],
+      "paper": {
+        "paper_id": "https-arxiv-org-abs-2403-18421",
+        "title": "BioMedLM: a Domain-Specific Large Language Model for Biomedical Text",
+        "url": "https://arxiv.org/abs/2403.18421"
+      }
+    },
+    {
+      "node_type": "License",
+      "license_id": "bigscience-openrail-m",
+      "name": "BigScience OpenRAIL-M"
+    },
+    {
+      "node_type": "Model",
+      "model_id": "biomistral",
+      "name": "BioMistral",
+      "display_name": "BioMistral",
+      "alias": [],
+      "summary": "BioMistral 基于 Mistral 构建开放医学大模型系列，在 PMC 等语料上继续预训练，提供多语言医学任务能力，强调开源可复现。",
+      "version": null,
+      "node_subtype": "downstream",
+      "release_date": "2024-02",
+      "parameter_count": "7B 级（系列）",
+      "architecture_type": "Mistral 基座继续预训练/指令微调",
+      "multimodal": false,
+      "commercial_use": "allowed",
+      "source_path": "bioinformatics/model/biomedical-text/biomistral.md",
+      "content_hash": "670868317d03c87fd1711ae193496d4b3afd11bfe10c7840c4e82a4dce88ef48",
+      "online_resources": {
+        "github": "https://github.com/BioMistral/BioMistral"
+      },
+      "online_resources_meta": {
+        "github": {
+          "status": "verified"
+        }
+      },
+      "organization": "Labrak et al. / BioMistral 团队",
+      "modalities": [
+        "text"
+      ],
+      "paper": {
+        "paper_id": "10-18653-v1-2024-findings-acl-348",
+        "title": "BioMistral: A Collection of Open-Source Pretrained Large Language Models for Medical Domains",
+        "url": "https://doi.org/10.18653/v1/2024.findings-acl.348"
+      }
+    },
+    {
+      "node_type": "Model",
+      "model_id": "ufl-gatortron",
+      "name": "GatorTron",
+      "display_name": "GatorTron",
+      "alias": [],
+      "summary": "GatorTron 是面向电子病历的大规模临床语言模型，在超大规模去标识临床文本上训练，显著提升临床概念抽取、关系与问答等任务，是临床 NLP 重要开源基座。",
+      "version": null,
+      "node_subtype": "downstream",
+      "release_date": "2022-12",
+      "parameter_count": "345M–8.9B（多档）",
+      "architecture_type": "Transformer Encoder（Megatron-LM 训练）",
+      "multimodal": false,
+      "commercial_use": "unknown",
+      "source_path": "bioinformatics/model/biomedical-text/gatortron.md",
+      "content_hash": "c85fb85242261d4ad80c22c6805c89b1d6a11a10c9f9bc4f1669b6f93debd91a",
+      "online_resources": {
+        "github": "https://github.com/uf-hobi-informatics-lab/GatorTron"
+      },
+      "online_resources_meta": {
+        "github": {
+          "status": "verified"
+        }
+      },
+      "organization": "University of Florida / NVIDIA",
+      "modalities": [
+        "text"
+      ],
+      "paper": {
+        "paper_id": "10-1038-s41746-022-00742-2",
+        "title": "A large language model for electronic health records",
+        "url": "https://doi.org/10.1038/s41746-022-00742-2"
+      }
+    },
+    {
+      "node_type": "Model",
+      "model_id": "google-med-palm2",
+      "name": "Med-PaLM 2",
+      "display_name": "Med-PaLM 2",
+      "alias": [
+        "Med-PaLM2",
+        "MedPaLM 2"
+      ],
+      "summary": "Med-PaLM 2 是 Google 医学大模型，在 MedQA 等基准上达到专家级答题表现，强调医学安全与对齐；权重不开放，主要以研究/产品 API 形式提供。",
+      "version": null,
+      "node_subtype": "downstream",
+      "release_date": "2023-05",
+      "parameter_count": "未公开（闭源）",
+      "architecture_type": "PaLM 2 医学对齐大模型",
+      "multimodal": false,
+      "commercial_use": "denied",
+      "source_path": "bioinformatics/model/biomedical-text/med-palm2.md",
+      "content_hash": "6d0007a55839521064dff732fffeb2451ad274de0d329e6eb243895e937b91f3",
+      "online_resources": {},
+      "online_resources_meta": {},
+      "organization": "Google Research / Google DeepMind",
+      "modalities": [
+        "text"
+      ],
+      "paper": {
+        "paper_id": "10-1038-s41591-024-03423-7",
+        "title": "Towards Expert-Level Medical Question Answering with Large Language Models",
+        "url": "https://doi.org/10.1038/s41591-024-03423-7"
+      }
+    },
+    {
+      "node_type": "License",
+      "license_id": "",
+      "name": "见仓库"
+    },
+    {
+      "node_type": "Model",
+      "model_id": "microsoft-pubmedbert",
+      "name": "PubMedBERT",
+      "display_name": "PubMedBERT",
+      "alias": [
+        "Microsoft Biomedical BERT"
+      ],
+      "summary": "PubMedBERT 主张在领域语料上从零预训练优于通用 BERT 继续预训练，并在 BLURB 生物医学 NLP 基准上取得领先，成为后续生物医学编码器的重要基线。",
+      "version": null,
+      "node_subtype": "downstream",
+      "release_date": "2021-01",
+      "parameter_count": "~110M（Base）",
+      "architecture_type": "BERT（从零在 PubMed 预训练）",
+      "multimodal": false,
+      "commercial_use": "allowed",
+      "source_path": "bioinformatics/model/biomedical-text/pubmedbert.md",
+      "content_hash": "7a0510ea09ead19f81c357eec1e2a52cb42c6783aa7e214384df0a5068938122",
+      "online_resources": {
+        "github": "https://github.com/microsoft/BLURB"
+      },
+      "online_resources_meta": {
+        "github": {
+          "status": "verified"
+        }
+      },
+      "organization": "Microsoft Research",
+      "modalities": [
+        "text"
+      ],
+      "paper": {
+        "paper_id": "10-1145-3458754",
+        "title": "Domain-Specific Language Model Pretraining for Biomedical Natural Language Processing",
+        "url": "https://doi.org/10.1145/3458754"
+      }
+    },
     {
       "node_type": "Model",
       "model_id": "deeploc2",
@@ -63,9 +327,122 @@
       "name": "CSV"
     },
     {
-      "node_type": "License",
-      "license_id": "",
-      "name": "开源 (MIT或同等级)"
+      "node_type": "Model",
+      "model_id": "chemberta",
+      "name": "ChemBERTa",
+      "display_name": "ChemBERTa",
+      "alias": [
+        "ChemBERTa-2"
+      ],
+      "summary": "ChemBERTa 将 Transformer 预训练用于 SMILES 分子串，学习可迁移的分子表示，用于性质预测等化学信息学下游任务；后续有 ChemBERTa-2 等改进。",
+      "version": null,
+      "node_subtype": "downstream",
+      "release_date": "2020-10",
+      "parameter_count": "~5–45M（依版本）",
+      "architecture_type": "RoBERTa / BERT on SMILES",
+      "multimodal": false,
+      "commercial_use": "allowed",
+      "source_path": "bioinformatics/model/chemistry/chemberta.md",
+      "content_hash": "1185b401ca084c24f504ba489c004690d25663dab6c7aa39deb3ea5c6cbc6d7e",
+      "online_resources": {
+        "github": "https://github.com/seyonechithrananda/bert-loves-chemistry"
+      },
+      "online_resources_meta": {
+        "github": {
+          "status": "verified"
+        }
+      },
+      "organization": "DeepChem / Chithrananda et al.",
+      "modalities": [
+        "small_molecule"
+      ],
+      "paper": {
+        "paper_id": "https-arxiv-org-abs-2010-09885",
+        "title": "ChemBERTa: Large-Scale Self-Supervised Pretraining for Molecular Property Prediction",
+        "url": "https://arxiv.org/abs/2010.09885"
+      }
+    },
+    {
+      "node_type": "Category",
+      "category_id": "chemistry",
+      "name": "chemistry"
+    },
+    {
+      "node_type": "FileType",
+      "format_id": "smiles",
+      "name": "SMILES"
+    },
+    {
+      "node_type": "Model",
+      "model_id": "ibm-molformer",
+      "name": "MoLFormer",
+      "display_name": "MoLFormer",
+      "alias": [
+        "MolFormer",
+        "MoLFormer-XL"
+      ],
+      "summary": "MoLFormer 是 IBM 大规模化学语言模型，用高效注意力在十亿级分子 SMILES 上预训练，捕获结构与性质相关表示，在多种分子性质基准上表现优异。",
+      "version": null,
+      "node_subtype": "downstream",
+      "release_date": "2022-12",
+      "parameter_count": "~47M（XL 常用）",
+      "architecture_type": "线性注意力 Transformer（SMILES）",
+      "multimodal": false,
+      "commercial_use": "allowed",
+      "source_path": "bioinformatics/model/chemistry/molformer.md",
+      "content_hash": "07d78e014af948ab4a68caf3f6b4747927acc14639e5de2c1e796f04d545562c",
+      "online_resources": {
+        "github": "https://github.com/IBM/molformer"
+      },
+      "online_resources_meta": {
+        "github": {
+          "status": "verified"
+        }
+      },
+      "organization": "IBM Research",
+      "modalities": [
+        "small_molecule"
+      ],
+      "paper": {
+        "paper_id": "10-1038-s42256-022-00580-7",
+        "title": "Large-scale chemical language representations capture molecular structure and properties",
+        "url": "https://doi.org/10.1038/s42256-022-00580-7"
+      }
+    },
+    {
+      "node_type": "Model",
+      "model_id": "zitniklab-txgnn",
+      "name": "TxGNN",
+      "display_name": "TxGNN",
+      "alias": [],
+      "summary": "TxGNN 是面向临床药物重定位的基础模型，在大规模疾病–药物知识图谱上学习，可对缺乏治疗方案的疾病做零样本候选药物排序，并提供可解释的多跳推理路径。",
+      "version": null,
+      "node_subtype": "downstream",
+      "release_date": "2024-09",
+      "parameter_count": "见论文",
+      "architecture_type": "图神经网络（疾病-药物知识图谱）",
+      "multimodal": false,
+      "commercial_use": "allowed",
+      "source_path": "bioinformatics/model/chemistry/txgnn.md",
+      "content_hash": "2d9b10d11c8ab91ee5b2888dc2e7e8e5faa4cf463e177fbcc24c5c5c61d6dc81",
+      "online_resources": {
+        "github": "https://github.com/mims-harvard/TxGNN"
+      },
+      "online_resources_meta": {
+        "github": {
+          "status": "verified"
+        }
+      },
+      "organization": "Zitnik Lab (Harvard Medical School)",
+      "modalities": [
+        "graph",
+        "text"
+      ],
+      "paper": {
+        "paper_id": "10-1038-s41591-024-03233-x",
+        "title": "A foundation model for clinician-centered drug repurposing",
+        "url": "https://doi.org/10.1038/s41591-024-03233-x"
+      }
     },
     {
       "node_type": "Model",
@@ -128,16 +505,6 @@
       "typical_range": "10⁻⁹–10⁻² M",
       "higher_is_better": false,
       "source_path": "bioinformatics/metrics/km.md"
-    },
-    {
-      "node_type": "FileType",
-      "format_id": "smiles",
-      "name": "SMILES"
-    },
-    {
-      "node_type": "FileType",
-      "format_id": "json",
-      "name": "JSON"
     },
     {
       "node_type": "Model",
@@ -231,11 +598,6 @@
         "protein_sequence",
         "small_molecule"
       ],
-      "label_metrics": [
-        "kcat预测",
-        "Km预测"
-      ],
-      "file_formats": "CSV, FASTA, SMILES",
       "source_path": "bioinformatics/datasets/catpred-db.md"
     },
     {
@@ -345,11 +707,6 @@
       ],
       "typical_range": "依定义与单位而定",
       "source_path": "bioinformatics/metrics/esp.md"
-    },
-    {
-      "node_type": "License",
-      "license_id": "mit",
-      "name": "MIT"
     },
     {
       "node_type": "Model",
@@ -503,12 +860,6 @@
         "protein_sequence",
         "small_molecule"
       ],
-      "label_metrics": [
-        "kcat预测",
-        "Km预测",
-        "Ki预测"
-      ],
-      "file_formats": "CSV, JSON",
       "source_path": "bioinformatics/datasets/brenda.md"
     },
     {
@@ -882,11 +1233,6 @@
         "protein_sequence",
         "mutation_info"
       ],
-      "label_metrics": [
-        "kcat预测",
-        "Km预测"
-      ],
-      "file_formats": "CSV, FASTA",
       "source_path": "bioinformatics/datasets/kinhub-27k.md"
     },
     {
@@ -1340,6 +1686,177 @@
     },
     {
       "node_type": "Model",
+      "model_id": "calico-borzoi",
+      "name": "Borzoi",
+      "display_name": "Borzoi",
+      "alias": [],
+      "summary": "Borzoi 以 DNA 序列预测 RNA-seq 覆盖等为统一目标，建模剪接与表达等调控现象，被视为 Enformer 路线在 RNA-seq 覆盖任务上的重要后继，用于非编码变异与基因调控分析。",
+      "version": null,
+      "node_subtype": "downstream",
+      "release_date": "2025-01",
+      "parameter_count": "大规模（见论文/仓库）",
+      "architecture_type": "深度卷积/U-Net 风格基因组模型（长序列）",
+      "multimodal": false,
+      "commercial_use": "allowed",
+      "source_path": "bioinformatics/model/genome/borzoi.md",
+      "content_hash": "fa5ee863981bd20fcbb87531bc35a5a816bb394eeebd5853bd804e5b9038e24f",
+      "online_resources": {
+        "github": "https://github.com/calico/borzoi"
+      },
+      "online_resources_meta": {
+        "github": {
+          "status": "verified"
+        }
+      },
+      "organization": "Calico Life Sciences",
+      "modalities": [
+        "dna_sequence"
+      ],
+      "paper": {
+        "paper_id": "10-1038-s41588-024-02053-6",
+        "title": "Predicting RNA-seq coverage from DNA sequence as a unifying model of gene regulation",
+        "url": "https://doi.org/10.1038/s41588-024-02053-6"
+      }
+    },
+    {
+      "node_type": "Category",
+      "category_id": "genome",
+      "name": "genome"
+    },
+    {
+      "node_type": "Metric",
+      "metric_id": "expression_level",
+      "name": "基因表达",
+      "unit": null,
+      "description": "预测或生成基因在细胞中的表达水平。",
+      "quantity_kind": "表达量",
+      "domains": [
+        "single-cell"
+      ],
+      "source_path": "bioinformatics/metrics/expression_level.md"
+    },
+    {
+      "node_type": "Model",
+      "model_id": "ji-dnabert",
+      "name": "DNABERT",
+      "display_name": "DNABERT",
+      "alias": [
+        "DNA-BERT"
+      ],
+      "summary": "DNABERT 将 BERT 预训练范式引入 DNA：用 k-mer 分词在人类基因组上学习双向表示，微调后可同时胜任启动子、剪接位点、转录因子结合位点等调控元件预测，并支持跨物种迁移。",
+      "version": null,
+      "node_subtype": "foundation",
+      "release_date": "2021-02",
+      "parameter_count": "~110M（依 k-mer 配置）",
+      "architecture_type": "BERT Transformer Encoder",
+      "multimodal": false,
+      "commercial_use": "allowed",
+      "source_path": "bioinformatics/model/genome/dnabert.md",
+      "content_hash": "f4135c696c146a57a750ba17a8592f552a5afd701387636f601651f4cf0d7f1f",
+      "online_resources": {
+        "github": "https://github.com/jerryji1993/DNABERT"
+      },
+      "online_resources_meta": {
+        "github": {
+          "status": "verified"
+        }
+      },
+      "organization": "Northwestern / Stony Brook (Ji, Zhou, Liu, Davuluri)",
+      "modalities": [
+        "dna_sequence"
+      ],
+      "paper": {
+        "paper_id": "10-1093-bioinformatics-btab083",
+        "title": "DNABERT: pre-trained Bidirectional Encoder Representations from Transformers model for DNA-language in genome",
+        "url": "https://doi.org/10.1093/bioinformatics/btab083"
+      }
+    },
+    {
+      "node_type": "Metric",
+      "metric_id": "embedding",
+      "name": "序列表征",
+      "unit": null,
+      "description": "序列或细胞状态的高维数值表征，非单一物理量，常作为下游模型输入。",
+      "quantity_kind": "表征向量",
+      "domains": [
+        "protein",
+        "rna",
+        "genome"
+      ],
+      "source_path": "bioinformatics/metrics/embedding.md"
+    },
+    {
+      "node_type": "Model",
+      "model_id": "deepmind-enformer",
+      "name": "Enformer",
+      "display_name": "Enformer",
+      "alias": [],
+      "summary": "Enformer 从 DNA 序列预测基因表达与表观基因组轨迹，通过卷积与 Transformer 整合长程相互作用，显著提升序列到表达的预测，并用于变异效应解读。",
+      "version": null,
+      "node_subtype": "downstream",
+      "release_date": "2021-10",
+      "parameter_count": "~360M（常用引用）",
+      "architecture_type": "卷积 + Transformer（长程交互）",
+      "multimodal": false,
+      "commercial_use": "allowed",
+      "source_path": "bioinformatics/model/genome/enformer.md",
+      "content_hash": "22c0a8f3af7afbe7240e5d8c8fccd395461f355d99ae67729a06d160239b5be9",
+      "online_resources": {
+        "github": "https://github.com/deepmind/deepmind-research/tree/master/enformer"
+      },
+      "online_resources_meta": {
+        "github": {
+          "status": "verified"
+        }
+      },
+      "organization": "DeepMind / Google",
+      "modalities": [
+        "dna_sequence"
+      ],
+      "paper": {
+        "paper_id": "10-1038-s41592-021-01252-x",
+        "title": "Effective gene expression prediction from sequence by integrating long-range interactions",
+        "url": "https://doi.org/10.1038/s41592-021-01252-x"
+      }
+    },
+    {
+      "node_type": "Model",
+      "model_id": "hazyresearch-hyenadna",
+      "name": "HyenaDNA",
+      "display_name": "HyenaDNA",
+      "alias": [
+        "Hyena-DNA"
+      ],
+      "summary": "HyenaDNA 用 Hyena 算子替代注意力，在单碱基分辨率下将基因组上下文扩展至约 100 万 token，突破 Transformer DNA 模型短上下文限制，并在 GenomicBenchmarks / Nucleotide Transformer 微调任务上表现突出。",
+      "version": null,
+      "node_subtype": "foundation",
+      "release_date": "2023-12",
+      "parameter_count": "多档（至 ~百万 token 上下文配置）",
+      "architecture_type": "Hyena（隐式长卷积，亚二次复杂度）",
+      "multimodal": false,
+      "commercial_use": "allowed",
+      "source_path": "bioinformatics/model/genome/hyenadna.md",
+      "content_hash": "d55deb1c5a8c0122651ef23fe330b6fd50b7a02f8a5015e45efaa17f29cf313b",
+      "online_resources": {
+        "github": "https://github.com/HazyResearch/hyena-dna"
+      },
+      "online_resources_meta": {
+        "github": {
+          "status": "verified"
+        }
+      },
+      "organization": "Stanford Hazy Research / Arc Institute 等",
+      "modalities": [
+        "dna_sequence"
+      ],
+      "paper": {
+        "paper_id": "https-arxiv-org-abs-2306-15794",
+        "title": "HyenaDNA: Long-Range Genomic Sequence Modeling at Single Nucleotide Resolution",
+        "url": "https://arxiv.org/abs/2306.15794"
+      }
+    },
+    {
+      "node_type": "Model",
       "model_id": "instadeep-nucleotide-transformer",
       "name": "Nucleotide Transformer",
       "display_name": "Nucleotide Transformer",
@@ -1383,22 +1900,25 @@
       }
     },
     {
-      "node_type": "Category",
-      "category_id": "genome",
-      "name": "genome"
-    },
-    {
-      "node_type": "Metric",
-      "metric_id": "embedding",
-      "name": "序列表征",
-      "description": "序列或细胞状态的高维数值表征，非单一物理量，常作为下游模型输入。",
-      "quantity_kind": "表征向量",
-      "domains": [
-        "protein",
-        "rna",
-        "genome"
+      "node_type": "Dataset",
+      "dataset_id": "ncbi-refseq",
+      "name": "NCBI RefSeq",
+      "dataset_type": "reference",
+      "description": "NCBI 参考序列数据库，收录人类及多物种基因组与转录本参考序列；Nucleotide Transformer 等基因组模型训练来源。",
+      "url": "https://www.ncbi.nlm.nih.gov/refseq/",
+      "paper_doi": "10.1093/nar/gkaa1105",
+      "license_note": "公共领域/开放政府数据，部分基因组有独立许可",
+      "organizations": [
+        "NCBI",
+        "NLM",
+        "InstaDeep"
       ],
-      "source_path": "bioinformatics/metrics/embedding.md"
+      "modalities": [
+        "dna_sequence",
+        "genome",
+        "rna_sequence"
+      ],
+      "source_path": "bioinformatics/datasets/ncbi-refseq.md"
     },
     {
       "node_type": "Model",
@@ -1617,6 +2137,7 @@
       "node_type": "Metric",
       "metric_id": "contact_map",
       "name": "残基接触",
+      "unit": null,
       "description": "预测残基对之间是否存在空间接触或接近。",
       "quantity_kind": "接触图",
       "domains": [
@@ -1916,10 +2437,6 @@
       "modalities": [
         "antibody_sequence"
       ],
-      "label_metrics": [
-        "序列表征"
-      ],
-      "file_formats": "FASTA, CSV",
       "source_path": "bioinformatics/datasets/oas.md"
     },
     {
@@ -2032,21 +2549,17 @@
         "PDBBind Consortium",
         "Fudan HQLab / Molecafe",
         "MIT Tommi Jaakkola Lab",
-        "学术团队"
+        "学术团队",
+        "Zhang Haotian et al."
       ],
       "modalities": [
         "protein_structure",
         "small_molecule",
         "binding_affinity",
         "ppi",
-        "protein_ligand_complex"
+        "protein_ligand_complex",
+        "protein_sequence"
       ],
-      "label_metrics": [
-        "pKd预测",
-        "解离常数 Kd 预测",
-        "Ki预测"
-      ],
-      "file_formats": "PDB, CSV",
       "source_path": "bioinformatics/datasets/pdbbind.md"
     },
     {
@@ -2141,11 +2654,6 @@
       "source_path": "bioinformatics/metrics/plddt.md"
     },
     {
-      "node_type": "License",
-      "license_id": "apache-2-0",
-      "name": "Apache-2.0"
-    },
-    {
       "node_type": "Dataset",
       "dataset_id": "pdb",
       "name": "Protein Data Bank (PDB)",
@@ -2178,7 +2686,6 @@
         "covalent_modifier",
         "small_molecule"
       ],
-      "file_formats": "PDB, mmCIF",
       "source_path": "bioinformatics/datasets/pdb.md"
     },
     {
@@ -2279,7 +2786,7 @@
     {
       "node_type": "License",
       "license_id": "cc-by-nc-sa-4-0",
-      "name": "CC BY-NC-SA 4.0 (非商用) + 单独模型参数协议"
+      "name": "CC BY-NC-SA 4.0（权重；以 HF/仓库为准）"
     },
     {
       "node_type": "Model",
@@ -2298,6 +2805,44 @@
       "in_corpus": false,
       "node_subtype": "external",
       "source_path": null
+    },
+    {
+      "node_type": "Model",
+      "model_id": "elnaggarlab-ankh",
+      "name": "Ankh",
+      "display_name": "Ankh",
+      "alias": [
+        "Ankh Base",
+        "Ankh Large",
+        "Ankh3"
+      ],
+      "summary": "Ankh 是面向通用蛋白建模的优化型 PLM：强调数据效率与可及性，而非单纯放大参数。在多项结构/功能基准上以更少参数达到或超过当时 SOTA，并支持变体生成分析。",
+      "version": null,
+      "node_subtype": "foundation",
+      "release_date": "2023-01",
+      "parameter_count": "Base/Large（相对 ProtT5 更小参数达竞品性能）",
+      "architecture_type": "Encoder-Decoder Transformer（蛋白优化）",
+      "multimodal": false,
+      "commercial_use": "denied",
+      "source_path": "bioinformatics/model/protein/ankh.md",
+      "content_hash": "abcf7e8fd31bb1e363e264b153d5e3fbada37e79a7dc8128f3607d57eb2cce0d",
+      "online_resources": {
+        "github": "https://github.com/agemagician/Ankh"
+      },
+      "online_resources_meta": {
+        "github": {
+          "status": "verified"
+        }
+      },
+      "organization": "ElnaggarLab / Rostlab (TUM), Proteinea",
+      "modalities": [
+        "protein_sequence"
+      ],
+      "paper": {
+        "paper_id": "10-48550-arxiv-2301-06568",
+        "title": "Ankh: Optimized Protein Language Model Unlocks General-Purpose Modelling",
+        "url": "https://doi.org/10.48550/arXiv.2301.06568"
+      }
     },
     {
       "node_type": "Model",
@@ -2398,10 +2943,6 @@
         "protein_sequence",
         "functional_scores"
       ],
-      "label_metrics": [
-        "抗体-抗原亲和力预测"
-      ],
-      "file_formats": "PDB, mmCIF",
       "source_path": "bioinformatics/datasets/sabdab.md"
     },
     {
@@ -2454,7 +2995,6 @@
       "organizations": [
         "Barcelona Supercomputing Center",
         "HeliXon Protein / Tsinghua University（Shan Sisi, Luo Shitong 等）",
-        "DeepGraphLearning (Mila / HEC Montreal); Fudan University (Tianlei Ying lab, 湿实验)",
         "Tsinghua University（Liu Xianggen, Peng Jian 等）"
       ],
       "modalities": [
@@ -2462,10 +3002,6 @@
         "ppi",
         "binding_affinity"
       ],
-      "label_metrics": [
-        "ΔΔGbind预测"
-      ],
-      "file_formats": "PDB, CSV, TSV",
       "source_path": "bioinformatics/datasets/skempi-v2.md"
     },
     {
@@ -3117,11 +3653,6 @@
         "nanobody",
         "protein_sequence"
       ],
-      "label_metrics": [
-        "序列表征",
-        "sdAb亲和力"
-      ],
-      "file_formats": "FASTA, CSV",
       "source_path": "bioinformatics/datasets/indi.md"
     },
     {
@@ -3150,11 +3681,6 @@
         "binding_affinity",
         "protein_sequence"
       ],
-      "label_metrics": [
-        "ΔΔGbind预测"
-      ],
-      "file_formats": "PDB, CSV, XLSX",
-      "sample_count": "1101",
       "source_path": "bioinformatics/datasets/ab-bind.md"
     },
     {
@@ -3175,12 +3701,6 @@
         "antibody_sequence",
         "protein_sequence"
       ],
-      "label_metrics": [
-        "sdAb亲和力",
-        "pKd预测",
-        "解离常数 Kd 预测"
-      ],
-      "file_formats": "FASTA, CSV",
       "source_path": "bioinformatics/datasets/sdab-db.md"
     },
     {
@@ -3296,10 +3816,6 @@
       "modalities": [
         "protein_sequence"
       ],
-      "label_metrics": [
-        "序列表征"
-      ],
-      "file_formats": "FASTA",
       "source_path": "bioinformatics/datasets/uniref50-uniref90.md"
     },
     {
@@ -3466,6 +3982,29 @@
         "title": "*Language Modeling Materializes a World Model of Protein Biology* (Candido et al., 2026)",
         "url": "https://biohub.ai/papers/esm_protein.pdf"
       }
+    },
+    {
+      "node_type": "Dataset",
+      "dataset_id": "esm-metagenomic-atlas",
+      "name": "ESM Metagenomic Atlas",
+      "dataset_type": "reference",
+      "description": "EvolutionaryScale 发布的宏基因组蛋白图谱，含数十亿预测蛋白序列与大规模 AF2 结构。",
+      "url": "https://esmatlas.com/",
+      "paper_doi": "10.1101/2024.03.07.583805",
+      "license_note": "见 ESM Atlas 使用条款",
+      "organizations": [
+        "EvolutionaryScale",
+        "Biohub（Chan Zuckerberg Biohub）"
+      ],
+      "modalities": [
+        "protein_sequence",
+        "protein_structure",
+        "dna",
+        "rna",
+        "ligand (CCD)",
+        "covalent_modifier"
+      ],
+      "source_path": "bioinformatics/datasets/esm-metagenomic-atlas.md"
     },
     {
       "node_type": "Model",
@@ -3690,10 +4229,6 @@
         "protein_structure",
         "protein_sequence"
       ],
-      "label_metrics": [
-        "序列表征"
-      ],
-      "file_formats": "PDB, FASTA",
       "source_path": "bioinformatics/datasets/cath.md"
     },
     {
@@ -4045,17 +4580,6 @@
       }
     },
     {
-      "node_type": "Metric",
-      "metric_id": "expression_level",
-      "name": "基因表达",
-      "description": "预测或生成基因在细胞中的表达水平。",
-      "quantity_kind": "表达量",
-      "domains": [
-        "single-cell"
-      ],
-      "source_path": "bioinformatics/metrics/expression_level.md"
-    },
-    {
       "node_type": "Model",
       "model_id": "mvsf-ab",
       "name": "MVSF-AB",
@@ -4377,6 +4901,42 @@
     },
     {
       "node_type": "Model",
+      "model_id": "salesforce-progen2",
+      "name": "ProGen2",
+      "display_name": "ProGen2",
+      "alias": [
+        "ProGen-2"
+      ],
+      "summary": "ProGen2 是 Salesforce 发布的自回归蛋白语言模型系列，最大 6.4B 参数，面向蛋白工程中的序列生成与零样本适应度预测。相对判别式 PLM，强调可控生成与进化分布建模。",
+      "version": null,
+      "node_subtype": "downstream",
+      "release_date": "2023-11",
+      "parameter_count": "151M–6.4B（多档）",
+      "architecture_type": "自回归 Transformer (decoder)",
+      "multimodal": false,
+      "commercial_use": "allowed",
+      "source_path": "bioinformatics/model/protein/progen2.md",
+      "content_hash": "55ed507d2b0267a72205cb48f9f3b7bdc6ef08eafd9bd796e66d8236bb4b7166",
+      "online_resources": {
+        "github": "https://github.com/salesforce/progen"
+      },
+      "online_resources_meta": {
+        "github": {
+          "status": "verified"
+        }
+      },
+      "organization": "Salesforce Research",
+      "modalities": [
+        "protein_sequence"
+      ],
+      "paper": {
+        "paper_id": "10-1016-j-cels-2023-10-002",
+        "title": "ProGen2: Exploring the boundaries of protein language models",
+        "url": "https://doi.org/10.1016/j.cels.2023.10.002"
+      }
+    },
+    {
+      "node_type": "Model",
       "model_id": "rostlab-prot-t5-xl",
       "name": "Prot-T5 XL",
       "display_name": "Prot-T5 XL",
@@ -4404,6 +4964,40 @@
       "node_type": "License",
       "license_id": "afl-3-0-mit",
       "name": "AFL-3.0 或 MIT (以HuggingFace仓库为准)"
+    },
+    {
+      "node_type": "Model",
+      "model_id": "brandes-proteinbert",
+      "name": "ProteinBERT",
+      "display_name": "ProteinBERT",
+      "alias": [],
+      "summary": "ProteinBERT 是轻量级通用蛋白深度学习模型，将序列语言模型与 Gene Ontology 功能注释联合预训练，适合在有限算力下获得可用嵌入与功能相关表示。",
+      "version": null,
+      "node_subtype": "foundation",
+      "release_date": "2022-01",
+      "parameter_count": "~16M 量级（轻量）",
+      "architecture_type": "Transformer（局部+全局注意力）",
+      "multimodal": false,
+      "commercial_use": "allowed",
+      "source_path": "bioinformatics/model/protein/proteinbert.md",
+      "content_hash": "e32a6cd278826248498fd3bfcc9eb926bf9ccb93f2584f073edd74b6a6d118c1",
+      "online_resources": {
+        "github": "https://github.com/nadavbra/protein_bert"
+      },
+      "online_resources_meta": {
+        "github": {
+          "status": "verified"
+        }
+      },
+      "organization": "Brandes / Linial Lab (Hebrew University)",
+      "modalities": [
+        "protein_sequence"
+      ],
+      "paper": {
+        "paper_id": "10-1093-bioinformatics-btac020",
+        "title": "ProteinBERT: a universal deep-learning model of protein sequence and function",
+        "url": "https://doi.org/10.1093/bioinformatics/btac020"
+      }
     },
     {
       "node_type": "Model",
@@ -4757,10 +5351,6 @@
         "stability",
         "protein_structure"
       ],
-      "label_metrics": [
-        "ΔΔG预测"
-      ],
-      "file_formats": "CSV, FASTA",
       "source_path": "bioinformatics/datasets/megascale.md"
     },
     {
@@ -4780,6 +5370,47 @@
       "in_corpus": false,
       "node_subtype": "external",
       "source_path": null
+    },
+    {
+      "node_type": "Model",
+      "model_id": "churchlab-unirep",
+      "name": "UniRep",
+      "display_name": "UniRep",
+      "alias": [
+        "Unified Representation"
+      ],
+      "summary": "UniRep 是早期序列表征学习代表作：用 mLSTM 在 UniRef50 上学习统一蛋白表示，支持少量实验数据下的工程优化与适应度预测，开创了深度序列表征用于理性蛋白工程的路线。",
+      "version": null,
+      "node_subtype": "foundation",
+      "release_date": "2019-10",
+      "parameter_count": "~18M（经典 UniRep）",
+      "architecture_type": "mLSTM（乘性 LSTM）",
+      "multimodal": false,
+      "commercial_use": "denied",
+      "source_path": "bioinformatics/model/protein/unirep.md",
+      "content_hash": "1b0ae9fa27a4a7620f0e2ac7e10704fa0fff6d6e1cc1abe366a10b07e25a002f",
+      "online_resources": {
+        "github": "https://github.com/churchlab/UniRep"
+      },
+      "online_resources_meta": {
+        "github": {
+          "status": "verified"
+        }
+      },
+      "organization": "Church Lab (Harvard) / Alley et al.",
+      "modalities": [
+        "protein_sequence"
+      ],
+      "paper": {
+        "paper_id": "10-1038-s41592-019-0598-1",
+        "title": "Unified rational protein engineering with sequence-based deep representation learning",
+        "url": "https://doi.org/10.1038/s41592-019-0598-1"
+      }
+    },
+    {
+      "node_type": "License",
+      "license_id": "cc-by-nc-4-0-gplv3",
+      "name": "权重 CC BY-NC 4.0；代码 GPLv3"
     },
     {
       "node_type": "Model",
@@ -4993,10 +5624,6 @@
       "modalities": [
         "rna_sequence"
       ],
-      "label_metrics": [
-        "序列表征"
-      ],
-      "file_formats": "FASTA",
       "source_path": "bioinformatics/datasets/rnacentral.md"
     },
     {
@@ -5178,10 +5805,6 @@
         "rna_structure",
         "base_pair_map"
       ],
-      "label_metrics": [
-        "结构置信度"
-      ],
-      "file_formats": "PDB, mmCIF, FASTA",
       "source_path": "bioinformatics/datasets/rna3db.md"
     },
     {
@@ -5202,10 +5825,6 @@
         "rna_structure",
         "base_pair_map"
       ],
-      "label_metrics": [
-        "接触图"
-      ],
-      "file_formats": "FASTA, CSV",
       "source_path": "bioinformatics/datasets/bprna.md"
     },
     {
@@ -5264,6 +5883,39 @@
     },
     {
       "node_type": "Model",
+      "model_id": "theodoris-geneformer",
+      "name": "Geneformer",
+      "display_name": "Geneformer",
+      "alias": [],
+      "summary": "Geneformer 在约 3000 万单细胞转录组上预训练，将基因表达秩次化为 token，学习网络层级与上下文依赖，并在小样本下游任务与疾病靶点发现中展现迁移学习优势。",
+      "version": null,
+      "node_subtype": "foundation",
+      "release_date": "2023-06",
+      "parameter_count": "见 HF 模型卡",
+      "architecture_type": "Transformer（基因 rank 作为 token）",
+      "multimodal": false,
+      "commercial_use": "allowed",
+      "source_path": "bioinformatics/model/single-cell/geneformer.md",
+      "content_hash": "5e5840f49213c14b9f473ae365f69316120ef63665f443c2e2197fab066b4d93",
+      "online_resources": {},
+      "online_resources_meta": {},
+      "organization": "Broad Institute / Theodoris Lab 等",
+      "modalities": [
+        "single_cell_rna"
+      ],
+      "paper": {
+        "paper_id": "10-1038-s41586-023-06139-9",
+        "title": "Transfer learning enables predictions in network biology",
+        "url": "https://doi.org/10.1038/s41586-023-06139-9"
+      }
+    },
+    {
+      "node_type": "Category",
+      "category_id": "single-cell",
+      "name": "single-cell"
+    },
+    {
+      "node_type": "Model",
       "model_id": "scgpt",
       "name": "scGPT",
       "display_name": "scGPT",
@@ -5304,11 +5956,6 @@
       }
     },
     {
-      "node_type": "Category",
-      "category_id": "single-cell",
-      "name": "single-cell"
-    },
-    {
       "node_type": "Dataset",
       "dataset_id": "cellxgene-census",
       "name": "CELLxGENE Census",
@@ -5326,10 +5973,6 @@
         "gene_expression",
         "single_cell_rna"
       ],
-      "label_metrics": [
-        "基因表达预测"
-      ],
-      "file_formats": "CSV, H5AD",
       "source_path": "bioinformatics/datasets/cellxgene-census.md"
     },
     {
@@ -5340,6 +5983,42 @@
       "in_corpus": false,
       "node_subtype": "external",
       "source_path": null
+    },
+    {
+      "node_type": "Model",
+      "model_id": "scbert",
+      "name": "scBERT",
+      "display_name": "scBERT",
+      "alias": [
+        "sc-BERT"
+      ],
+      "summary": "scBERT 将 BERT 预训练用于 scRNA-seq 细胞类型注释：以基因为词、表达为上下文，在大规模单细胞数据上预训练后微调，提升注释鲁棒性并缓解批次差异。",
+      "version": null,
+      "node_subtype": "foundation",
+      "release_date": "2022-09",
+      "parameter_count": "见论文",
+      "architecture_type": "BERT-style Transformer（基因表达 token）",
+      "multimodal": false,
+      "commercial_use": "unknown",
+      "source_path": "bioinformatics/model/single-cell/scbert.md",
+      "content_hash": "e789a8537f1c99584c62dc371a3f130c4024dd48e9c62a7ee1dc6af2f9e25ca9",
+      "online_resources": {
+        "github": "https://github.com/TencentAILabHealthcare/scBERT"
+      },
+      "online_resources_meta": {
+        "github": {
+          "status": "verified"
+        }
+      },
+      "organization": "Yang et al.（多机构）",
+      "modalities": [
+        "single_cell_rna"
+      ],
+      "paper": {
+        "paper_id": "10-1038-s42256-022-00534-z",
+        "title": "scBERT as a large-scale pretrained deep language model for cell type annotation of single-cell RNA-seq data",
+        "url": "https://doi.org/10.1038/s42256-022-00534-z"
+      }
     },
     {
       "node_type": "Tool",
@@ -5550,49 +6229,58 @@
     },
     {
       "node_type": "Dataset",
-      "dataset_id": "esm-metagenomic-atlas",
-      "name": "ESM Metagenomic Atlas",
-      "dataset_type": "reference",
-      "description": "EvolutionaryScale 发布的宏基因组蛋白图谱，含数十亿预测蛋白序列与大规模 AF2 结构。",
-      "url": "https://esmatlas.com/",
-      "paper_doi": "10.1101/2024.03.07.583805",
-      "license_note": "见 ESM Atlas 使用条款",
+      "dataset_id": "affinity-benchmark",
+      "name": "Affinity Benchmark (integrated with Protein-Protein Docking Benchmark)",
+      "dataset_type": "benchmark",
+      "description": "非冗余 PPI 复合物 bound/unbound 结构对，并附实验结合亲和力；用于对接成功率与绝对亲和力预测评测。",
+      "size_description": "Affinity Benchmark v2：179；Docking BM5：230；PPB-Affinity 引用的「v5.5」约 207 PPI（其中约 78 条无亲和力标注被过滤）",
+      "scope": "异源蛋白–蛋白复合物（含酶–抑制剂、抗体–抗原、其他）；按构象变化难度分 Rigid-body / Medium / Difficult；不含纯同源寡聚体为主的设计。",
+      "url": "https://zlab.wenglab.org/benchmark/",
+      "paper_doi": "10.1016/j.jmb.2015.07.016",
+      "license_note": "CC BY 4.0（官网 LICENSE）；须引用 Vreven et al. 2015；使用 BM5.5 抗体扩展时另引 Guest et al. 2021",
+      "release_date": "2015-07（v5/v2 论文）；BM5.5 抗体扩展 2021-02",
+      "version": "BM5.5（现行官网分发；亲和力子集对应 Affinity Benchmark v2 + 后续抗体扩展）",
+      "composition": "每例：结合态复合物 PDB、受体/配体 unbound PDB、难度类别、RMSD、ΔASA；亲和力子集含实验 \\(K_d\\)/\\(\\Delta G\\) 与测定条件（见表格）",
+      "preprocessing": "序列去冗余、高分辨率筛选；多结合模式拆成独立 case；社区清洗版见 HADDOCK `BM5-clean`",
       "organizations": [
-        "EvolutionaryScale"
+        "Weng Lab UMass Chan",
+        "Pierce Lab IBBR University of Maryland"
       ],
       "modalities": [
-        "protein_sequence",
-        "protein_structure"
+        "protein_structure",
+        "ppi",
+        "binding_affinity",
+        "antibody_sequence"
       ],
-      "label_metrics": [
-        "结构置信度",
-        "序列表征"
-      ],
-      "file_formats": "PDB, FASTA",
-      "source_path": "bioinformatics/datasets/esm-metagenomic-atlas.md"
+      "source_path": "bioinformatics/datasets/affinity-benchmark.md"
     },
     {
       "node_type": "Dataset",
-      "dataset_id": "ncbi-refseq",
-      "name": "NCBI RefSeq",
-      "dataset_type": "reference",
-      "description": "NCBI 参考序列数据库，收录人类及多物种基因组与转录本参考序列；Nucleotide Transformer 等基因组模型训练来源。",
-      "url": "https://www.ncbi.nlm.nih.gov/refseq/",
-      "paper_doi": "10.1093/nar/gkaa1105",
-      "license_note": "公共领域/开放政府数据，部分基因组有独立许可",
+      "dataset_id": "ppb-affinity",
+      "name": "PPB-Affinity: Protein-Protein Binding Affinity dataset for AI-based protein drug discovery",
+      "dataset_type": "benchmark",
+      "description": "整合多源 PPI 复合物实验亲和力与结构，统一 \\(K_D\\)/\\(\\Delta G\\)，并显式标注配体/受体链与突变；面向绝对亲和力（而非仅 \\(\\Delta\\Delta G\\)）的 AI 预测。",
+      "size_description": "12,062 unique samples / 3,032 unique PDB codes；另 PPB-Affinity-AF 95 条（AF3 结构）",
+      "scope": "配体与受体均为蛋白/多肽；排除无法换算为 \\(K_D\\) 的 IC50/EC50 等；含野生型与突变体；含抗体–抗原、TCR–pMHC 等亚群。",
+      "url": "https://zenodo.org/doi/10.5281/zenodo.11070823",
+      "paper_doi": "10.1038/s41597-024-03997-4",
+      "license_note": "CC BY 4.0；使用须引用 Liu et al., Sci Data 2024",
+      "release_date": "2024-07",
+      "version": "Zenodo v1.2（概念 DOI 锚定）",
+      "composition": "`summary.xlsx`：PDB、来源库、Model、Mutations、Ligand/Receptor Chains 与 Name、\\(K_D\\)(M)、\\(\\Delta G\\)(kcal/mol)、Affinity/Structure Method、Temperature、Resolution、PubMed ID 等；`PDB/` 按来源分子目录存放结构文件",
+      "splits": "原文基准按 PDB code 五折交叉验证；第三方 Hugging Face（proteinea/ppb_affinity）提供清洗/补序列配置",
+      "preprocessing": "Complex ID = `{pdb}:{chains}:{mutations}:PMID={affinity_PMID}` 去重；剔除无亲和力、非 PPI、链不可注、IC50 等不可换算条目",
       "organizations": [
-        "NCBI",
-        "NLM"
+        "Tsinghua Pearl River Delta Research Institute",
+        "Shenzhen People's Hospital"
       ],
       "modalities": [
-        "dna_sequence",
-        "genome"
+        "protein_structure",
+        "ppi",
+        "binding_affinity",
+        "antibody_sequence"
       ],
-      "label_metrics": [
-        "序列表征"
-      ],
-      "file_formats": "FASTA",
-      "source_path": "bioinformatics/datasets/ncbi-refseq.md"
+      "source_path": "bioinformatics/datasets/ppb-affinity.md"
     },
     {
       "node_type": "Dataset",
@@ -5610,20 +6298,214 @@
       "modalities": [
         "enzyme_kinetics"
       ],
-      "label_metrics": [
-        "kcat预测",
-        "Km预测"
-      ],
-      "file_formats": "CSV, JSON",
       "source_path": "bioinformatics/datasets/sabio-rk.md"
-    },
-    {
-      "node_type": "FileType",
-      "format_id": "h5ad",
-      "name": "H5AD"
     }
   ],
   "edges": [
+    {
+      "type": "BELONGS_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "dmis-lab-biobert"
+      },
+      "to": {
+        "node_type": "Category",
+        "id": "biomedical-text"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PRODUCES",
+      "from": {
+        "node_type": "Model",
+        "id": "dmis-lab-biobert"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "json"
+      },
+      "properties": {}
+    },
+    {
+      "type": "HAS_LICENSE",
+      "from": {
+        "node_type": "Model",
+        "id": "dmis-lab-biobert"
+      },
+      "to": {
+        "node_type": "License",
+        "id": "apache-2-0"
+      },
+      "properties": {}
+    },
+    {
+      "type": "BELONGS_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "microsoft-biogpt"
+      },
+      "to": {
+        "node_type": "Category",
+        "id": "biomedical-text"
+      },
+      "properties": {}
+    },
+    {
+      "type": "HAS_LICENSE",
+      "from": {
+        "node_type": "Model",
+        "id": "microsoft-biogpt"
+      },
+      "to": {
+        "node_type": "License",
+        "id": "mit"
+      },
+      "properties": {}
+    },
+    {
+      "type": "BELONGS_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "stanford-biomedlm"
+      },
+      "to": {
+        "node_type": "Category",
+        "id": "biomedical-text"
+      },
+      "properties": {}
+    },
+    {
+      "type": "HAS_LICENSE",
+      "from": {
+        "node_type": "Model",
+        "id": "stanford-biomedlm"
+      },
+      "to": {
+        "node_type": "License",
+        "id": "bigscience-openrail-m"
+      },
+      "properties": {}
+    },
+    {
+      "type": "BELONGS_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "biomistral"
+      },
+      "to": {
+        "node_type": "Category",
+        "id": "biomedical-text"
+      },
+      "properties": {}
+    },
+    {
+      "type": "HAS_LICENSE",
+      "from": {
+        "node_type": "Model",
+        "id": "biomistral"
+      },
+      "to": {
+        "node_type": "License",
+        "id": "apache-2-0"
+      },
+      "properties": {}
+    },
+    {
+      "type": "BELONGS_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "ufl-gatortron"
+      },
+      "to": {
+        "node_type": "Category",
+        "id": "biomedical-text"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PRODUCES",
+      "from": {
+        "node_type": "Model",
+        "id": "ufl-gatortron"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "json"
+      },
+      "properties": {}
+    },
+    {
+      "type": "HAS_LICENSE",
+      "from": {
+        "node_type": "Model",
+        "id": "ufl-gatortron"
+      },
+      "to": {
+        "node_type": "License",
+        "id": "mit"
+      },
+      "properties": {}
+    },
+    {
+      "type": "BELONGS_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "google-med-palm2"
+      },
+      "to": {
+        "node_type": "Category",
+        "id": "biomedical-text"
+      },
+      "properties": {}
+    },
+    {
+      "type": "HAS_LICENSE",
+      "from": {
+        "node_type": "Model",
+        "id": "google-med-palm2"
+      },
+      "to": {
+        "node_type": "License",
+        "id": ""
+      },
+      "properties": {}
+    },
+    {
+      "type": "BELONGS_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "microsoft-pubmedbert"
+      },
+      "to": {
+        "node_type": "Category",
+        "id": "biomedical-text"
+      },
+      "properties": {}
+    },
+    {
+      "type": "PRODUCES",
+      "from": {
+        "node_type": "Model",
+        "id": "microsoft-pubmedbert"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "json"
+      },
+      "properties": {}
+    },
+    {
+      "type": "HAS_LICENSE",
+      "from": {
+        "node_type": "Model",
+        "id": "microsoft-pubmedbert"
+      },
+      "to": {
+        "node_type": "License",
+        "id": "mit"
+      },
+      "properties": {}
+    },
     {
       "type": "BELONGS_TO",
       "from": {
@@ -5683,6 +6565,156 @@
       "to": {
         "node_type": "License",
         "id": ""
+      },
+      "properties": {}
+    },
+    {
+      "type": "BELONGS_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "chemberta"
+      },
+      "to": {
+        "node_type": "Category",
+        "id": "chemistry"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ACCEPTS",
+      "from": {
+        "node_type": "Model",
+        "id": "chemberta"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "smiles"
+      },
+      "properties": {
+        "required": true
+      }
+    },
+    {
+      "type": "PRODUCES",
+      "from": {
+        "node_type": "Model",
+        "id": "chemberta"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "json"
+      },
+      "properties": {}
+    },
+    {
+      "type": "HAS_LICENSE",
+      "from": {
+        "node_type": "Model",
+        "id": "chemberta"
+      },
+      "to": {
+        "node_type": "License",
+        "id": "mit"
+      },
+      "properties": {}
+    },
+    {
+      "type": "BELONGS_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "ibm-molformer"
+      },
+      "to": {
+        "node_type": "Category",
+        "id": "chemistry"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ACCEPTS",
+      "from": {
+        "node_type": "Model",
+        "id": "ibm-molformer"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "smiles"
+      },
+      "properties": {
+        "required": true
+      }
+    },
+    {
+      "type": "PRODUCES",
+      "from": {
+        "node_type": "Model",
+        "id": "ibm-molformer"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "json"
+      },
+      "properties": {}
+    },
+    {
+      "type": "HAS_LICENSE",
+      "from": {
+        "node_type": "Model",
+        "id": "ibm-molformer"
+      },
+      "to": {
+        "node_type": "License",
+        "id": "apache-2-0"
+      },
+      "properties": {}
+    },
+    {
+      "type": "BELONGS_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "zitniklab-txgnn"
+      },
+      "to": {
+        "node_type": "Category",
+        "id": "chemistry"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ACCEPTS",
+      "from": {
+        "node_type": "Model",
+        "id": "zitniklab-txgnn"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "json"
+      },
+      "properties": {
+        "required": true
+      }
+    },
+    {
+      "type": "PRODUCES",
+      "from": {
+        "node_type": "Model",
+        "id": "zitniklab-txgnn"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "json"
+      },
+      "properties": {}
+    },
+    {
+      "type": "HAS_LICENSE",
+      "from": {
+        "node_type": "Model",
+        "id": "zitniklab-txgnn"
+      },
+      "to": {
+        "node_type": "License",
+        "id": "mit"
       },
       "properties": {}
     },
@@ -8566,6 +9598,254 @@
       "type": "BELONGS_TO",
       "from": {
         "node_type": "Model",
+        "id": "calico-borzoi"
+      },
+      "to": {
+        "node_type": "Category",
+        "id": "genome"
+      },
+      "properties": {}
+    },
+    {
+      "type": "MEASURES",
+      "from": {
+        "node_type": "Model",
+        "id": "calico-borzoi"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "expression_level"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ACCEPTS",
+      "from": {
+        "node_type": "Model",
+        "id": "calico-borzoi"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "fasta"
+      },
+      "properties": {
+        "required": true
+      }
+    },
+    {
+      "type": "PRODUCES",
+      "from": {
+        "node_type": "Model",
+        "id": "calico-borzoi"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "json"
+      },
+      "properties": {}
+    },
+    {
+      "type": "HAS_LICENSE",
+      "from": {
+        "node_type": "Model",
+        "id": "calico-borzoi"
+      },
+      "to": {
+        "node_type": "License",
+        "id": "apache-2-0"
+      },
+      "properties": {}
+    },
+    {
+      "type": "BELONGS_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "ji-dnabert"
+      },
+      "to": {
+        "node_type": "Category",
+        "id": "genome"
+      },
+      "properties": {}
+    },
+    {
+      "type": "MEASURES",
+      "from": {
+        "node_type": "Model",
+        "id": "ji-dnabert"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "embedding"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ACCEPTS",
+      "from": {
+        "node_type": "Model",
+        "id": "ji-dnabert"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "fasta"
+      },
+      "properties": {
+        "required": true
+      }
+    },
+    {
+      "type": "PRODUCES",
+      "from": {
+        "node_type": "Model",
+        "id": "ji-dnabert"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "json"
+      },
+      "properties": {}
+    },
+    {
+      "type": "HAS_LICENSE",
+      "from": {
+        "node_type": "Model",
+        "id": "ji-dnabert"
+      },
+      "to": {
+        "node_type": "License",
+        "id": "apache-2-0"
+      },
+      "properties": {}
+    },
+    {
+      "type": "BELONGS_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "deepmind-enformer"
+      },
+      "to": {
+        "node_type": "Category",
+        "id": "genome"
+      },
+      "properties": {}
+    },
+    {
+      "type": "MEASURES",
+      "from": {
+        "node_type": "Model",
+        "id": "deepmind-enformer"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "expression_level"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ACCEPTS",
+      "from": {
+        "node_type": "Model",
+        "id": "deepmind-enformer"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "fasta"
+      },
+      "properties": {
+        "required": true
+      }
+    },
+    {
+      "type": "PRODUCES",
+      "from": {
+        "node_type": "Model",
+        "id": "deepmind-enformer"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "json"
+      },
+      "properties": {}
+    },
+    {
+      "type": "HAS_LICENSE",
+      "from": {
+        "node_type": "Model",
+        "id": "deepmind-enformer"
+      },
+      "to": {
+        "node_type": "License",
+        "id": "apache-2-0"
+      },
+      "properties": {}
+    },
+    {
+      "type": "BELONGS_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "hazyresearch-hyenadna"
+      },
+      "to": {
+        "node_type": "Category",
+        "id": "genome"
+      },
+      "properties": {}
+    },
+    {
+      "type": "MEASURES",
+      "from": {
+        "node_type": "Model",
+        "id": "hazyresearch-hyenadna"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "embedding"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ACCEPTS",
+      "from": {
+        "node_type": "Model",
+        "id": "hazyresearch-hyenadna"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "fasta"
+      },
+      "properties": {
+        "required": true
+      }
+    },
+    {
+      "type": "PRODUCES",
+      "from": {
+        "node_type": "Model",
+        "id": "hazyresearch-hyenadna"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "json"
+      },
+      "properties": {}
+    },
+    {
+      "type": "HAS_LICENSE",
+      "from": {
+        "node_type": "Model",
+        "id": "hazyresearch-hyenadna"
+      },
+      "to": {
+        "node_type": "License",
+        "id": "apache-2-0"
+      },
+      "properties": {}
+    },
+    {
+      "type": "BELONGS_TO",
+      "from": {
+        "node_type": "Model",
         "id": "instadeep-nucleotide-transformer"
       },
       "to": {
@@ -8633,6 +9913,18 @@
       "to": {
         "node_type": "License",
         "id": ""
+      },
+      "properties": {}
+    },
+    {
+      "type": "TRAINED_ON",
+      "from": {
+        "node_type": "Model",
+        "id": "instadeep-nucleotide-transformer"
+      },
+      "to": {
+        "node_type": "Dataset",
+        "id": "ncbi-refseq"
       },
       "properties": {}
     },
@@ -9362,7 +10654,7 @@
       },
       "to": {
         "node_type": "Model",
-        "id": "pplm"
+        "id": "sokrypton-colabfold"
       },
       "properties": {}
     },
@@ -9374,7 +10666,7 @@
       },
       "to": {
         "node_type": "Model",
-        "id": "pplm"
+        "id": "sokrypton-colabfold"
       },
       "properties": {}
     },
@@ -10558,6 +11850,68 @@
       "type": "BELONGS_TO",
       "from": {
         "node_type": "Model",
+        "id": "elnaggarlab-ankh"
+      },
+      "to": {
+        "node_type": "Category",
+        "id": "protein"
+      },
+      "properties": {}
+    },
+    {
+      "type": "MEASURES",
+      "from": {
+        "node_type": "Model",
+        "id": "elnaggarlab-ankh"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "embedding"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ACCEPTS",
+      "from": {
+        "node_type": "Model",
+        "id": "elnaggarlab-ankh"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "fasta"
+      },
+      "properties": {
+        "required": true
+      }
+    },
+    {
+      "type": "PRODUCES",
+      "from": {
+        "node_type": "Model",
+        "id": "elnaggarlab-ankh"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "json"
+      },
+      "properties": {}
+    },
+    {
+      "type": "HAS_LICENSE",
+      "from": {
+        "node_type": "Model",
+        "id": "elnaggarlab-ankh"
+      },
+      "to": {
+        "node_type": "License",
+        "id": "cc-by-nc-sa-4-0"
+      },
+      "properties": {}
+    },
+    {
+      "type": "BELONGS_TO",
+      "from": {
+        "node_type": "Model",
         "id": "antiberta"
       },
       "to": {
@@ -11089,6 +12443,42 @@
       "to": {
         "node_type": "License",
         "id": "mit-cc-by-nc-nd-4-0-pyrosetta-af"
+      },
+      "properties": {}
+    },
+    {
+      "type": "RELATED_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "bindcraft"
+      },
+      "to": {
+        "node_type": "Model",
+        "id": "alphafold2"
+      },
+      "properties": {}
+    },
+    {
+      "type": "RELATED_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "bindcraft"
+      },
+      "to": {
+        "node_type": "Model",
+        "id": "proteinmpnn"
+      },
+      "properties": {}
+    },
+    {
+      "type": "RELATED_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "bindcraft"
+      },
+      "to": {
+        "node_type": "Model",
+        "id": "rfdiffusion"
       },
       "properties": {}
     },
@@ -13301,6 +14691,18 @@
       "properties": {}
     },
     {
+      "type": "TRAINED_ON",
+      "from": {
+        "node_type": "Model",
+        "id": "meta-esmfold"
+      },
+      "to": {
+        "node_type": "Dataset",
+        "id": "uniref50-uniref90"
+      },
+      "properties": {}
+    },
+    {
       "type": "ALTERNATIVE_TO",
       "from": {
         "node_type": "Model",
@@ -13421,6 +14823,18 @@
       "to": {
         "node_type": "FileType",
         "id": "mmcif"
+      },
+      "properties": {}
+    },
+    {
+      "type": "TRAINED_ON",
+      "from": {
+        "node_type": "Model",
+        "id": "`biohub-esmfold2`"
+      },
+      "to": {
+        "node_type": "Dataset",
+        "id": "esm-metagenomic-atlas"
       },
       "properties": {}
     },
@@ -13704,7 +15118,7 @@
       },
       "to": {
         "node_type": "Model",
-        "id": "pplm"
+        "id": "sokrypton-colabfold"
       },
       "properties": {}
     },
@@ -13740,7 +15154,7 @@
       },
       "to": {
         "node_type": "Model",
-        "id": "pplm"
+        "id": "sokrypton-colabfold"
       },
       "properties": {}
     },
@@ -14025,18 +15439,6 @@
       "to": {
         "node_type": "Dataset",
         "id": "cath"
-      },
-      "properties": {}
-    },
-    {
-      "type": "TRAINED_ON",
-      "from": {
-        "node_type": "Model",
-        "id": "gearbind"
-      },
-      "to": {
-        "node_type": "Dataset",
-        "id": "skempi-v2"
       },
       "properties": {}
     },
@@ -16202,6 +17604,68 @@
       "type": "BELONGS_TO",
       "from": {
         "node_type": "Model",
+        "id": "salesforce-progen2"
+      },
+      "to": {
+        "node_type": "Category",
+        "id": "protein"
+      },
+      "properties": {}
+    },
+    {
+      "type": "MEASURES",
+      "from": {
+        "node_type": "Model",
+        "id": "salesforce-progen2"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "embedding"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ACCEPTS",
+      "from": {
+        "node_type": "Model",
+        "id": "salesforce-progen2"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "fasta"
+      },
+      "properties": {
+        "required": true
+      }
+    },
+    {
+      "type": "PRODUCES",
+      "from": {
+        "node_type": "Model",
+        "id": "salesforce-progen2"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "fasta"
+      },
+      "properties": {}
+    },
+    {
+      "type": "HAS_LICENSE",
+      "from": {
+        "node_type": "Model",
+        "id": "salesforce-progen2"
+      },
+      "to": {
+        "node_type": "License",
+        "id": "bsd-3-clause"
+      },
+      "properties": {}
+    },
+    {
+      "type": "BELONGS_TO",
+      "from": {
+        "node_type": "Model",
         "id": "rostlab-prot-t5-xl"
       },
       "to": {
@@ -16257,6 +17721,68 @@
       "to": {
         "node_type": "License",
         "id": "afl-3-0-mit"
+      },
+      "properties": {}
+    },
+    {
+      "type": "BELONGS_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "brandes-proteinbert"
+      },
+      "to": {
+        "node_type": "Category",
+        "id": "protein"
+      },
+      "properties": {}
+    },
+    {
+      "type": "MEASURES",
+      "from": {
+        "node_type": "Model",
+        "id": "brandes-proteinbert"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "embedding"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ACCEPTS",
+      "from": {
+        "node_type": "Model",
+        "id": "brandes-proteinbert"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "fasta"
+      },
+      "properties": {
+        "required": true
+      }
+    },
+    {
+      "type": "PRODUCES",
+      "from": {
+        "node_type": "Model",
+        "id": "brandes-proteinbert"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "json"
+      },
+      "properties": {}
+    },
+    {
+      "type": "HAS_LICENSE",
+      "from": {
+        "node_type": "Model",
+        "id": "brandes-proteinbert"
+      },
+      "to": {
+        "node_type": "License",
+        "id": "mit"
       },
       "properties": {}
     },
@@ -17285,6 +18811,18 @@
       "properties": {}
     },
     {
+      "type": "TRAINED_ON",
+      "from": {
+        "node_type": "Model",
+        "id": "zhanghaotian-ssif-affinity"
+      },
+      "to": {
+        "node_type": "Dataset",
+        "id": "pdbbind"
+      },
+      "properties": {}
+    },
+    {
       "type": "BELONGS_TO",
       "from": {
         "node_type": "Model",
@@ -17417,6 +18955,68 @@
       "to": {
         "node_type": "Model",
         "id": "proteinmpnn"
+      },
+      "properties": {}
+    },
+    {
+      "type": "BELONGS_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "churchlab-unirep"
+      },
+      "to": {
+        "node_type": "Category",
+        "id": "protein"
+      },
+      "properties": {}
+    },
+    {
+      "type": "MEASURES",
+      "from": {
+        "node_type": "Model",
+        "id": "churchlab-unirep"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "embedding"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ACCEPTS",
+      "from": {
+        "node_type": "Model",
+        "id": "churchlab-unirep"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "fasta"
+      },
+      "properties": {
+        "required": true
+      }
+    },
+    {
+      "type": "PRODUCES",
+      "from": {
+        "node_type": "Model",
+        "id": "churchlab-unirep"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "json"
+      },
+      "properties": {}
+    },
+    {
+      "type": "HAS_LICENSE",
+      "from": {
+        "node_type": "Model",
+        "id": "churchlab-unirep"
+      },
+      "to": {
+        "node_type": "License",
+        "id": "cc-by-nc-4-0-gplv3"
       },
       "properties": {}
     },
@@ -17752,7 +19352,7 @@
       },
       "to": {
         "node_type": "Model",
-        "id": "pplm"
+        "id": "sokrypton-colabfold"
       },
       "properties": {}
     },
@@ -17898,7 +19498,7 @@
       },
       "to": {
         "node_type": "Model",
-        "id": "pplm"
+        "id": "sokrypton-colabfold"
       },
       "properties": {}
     },
@@ -17996,7 +19596,7 @@
       },
       "to": {
         "node_type": "Model",
-        "id": "pplm"
+        "id": "sokrypton-colabfold"
       },
       "properties": {}
     },
@@ -18106,7 +19706,7 @@
       },
       "to": {
         "node_type": "Model",
-        "id": "pplm"
+        "id": "sokrypton-colabfold"
       },
       "properties": {}
     },
@@ -18346,6 +19946,68 @@
       "type": "BELONGS_TO",
       "from": {
         "node_type": "Model",
+        "id": "theodoris-geneformer"
+      },
+      "to": {
+        "node_type": "Category",
+        "id": "single-cell"
+      },
+      "properties": {}
+    },
+    {
+      "type": "MEASURES",
+      "from": {
+        "node_type": "Model",
+        "id": "theodoris-geneformer"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "embedding"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ACCEPTS",
+      "from": {
+        "node_type": "Model",
+        "id": "theodoris-geneformer"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "csv"
+      },
+      "properties": {
+        "required": true
+      }
+    },
+    {
+      "type": "PRODUCES",
+      "from": {
+        "node_type": "Model",
+        "id": "theodoris-geneformer"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "json"
+      },
+      "properties": {}
+    },
+    {
+      "type": "HAS_LICENSE",
+      "from": {
+        "node_type": "Model",
+        "id": "theodoris-geneformer"
+      },
+      "to": {
+        "node_type": "License",
+        "id": "apache-2-0"
+      },
+      "properties": {}
+    },
+    {
+      "type": "BELONGS_TO",
+      "from": {
+        "node_type": "Model",
         "id": "scgpt"
       },
       "to": {
@@ -18473,6 +20135,68 @@
       "to": {
         "node_type": "Model",
         "id": "scanpy"
+      },
+      "properties": {}
+    },
+    {
+      "type": "BELONGS_TO",
+      "from": {
+        "node_type": "Model",
+        "id": "scbert"
+      },
+      "to": {
+        "node_type": "Category",
+        "id": "single-cell"
+      },
+      "properties": {}
+    },
+    {
+      "type": "MEASURES",
+      "from": {
+        "node_type": "Model",
+        "id": "scbert"
+      },
+      "to": {
+        "node_type": "Metric",
+        "id": "embedding"
+      },
+      "properties": {}
+    },
+    {
+      "type": "ACCEPTS",
+      "from": {
+        "node_type": "Model",
+        "id": "scbert"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "csv"
+      },
+      "properties": {
+        "required": true
+      }
+    },
+    {
+      "type": "PRODUCES",
+      "from": {
+        "node_type": "Model",
+        "id": "scbert"
+      },
+      "to": {
+        "node_type": "FileType",
+        "id": "json"
+      },
+      "properties": {}
+    },
+    {
+      "type": "HAS_LICENSE",
+      "from": {
+        "node_type": "Model",
+        "id": "scbert"
+      },
+      "to": {
+        "node_type": "License",
+        "id": ""
       },
       "properties": {}
     },
@@ -19139,858 +20863,6 @@
         "id": "kd"
       },
       "properties": {}
-    },
-    {
-      "type": "LABELS",
-      "from": {
-        "node_type": "Dataset",
-        "id": "ab-bind"
-      },
-      "to": {
-        "node_type": "Metric",
-        "id": "ddG_bind"
-      },
-      "properties": {}
-    },
-    {
-      "type": "PROVIDES",
-      "from": {
-        "node_type": "Dataset",
-        "id": "ab-bind"
-      },
-      "to": {
-        "node_type": "FileType",
-        "id": "pdb"
-      },
-      "properties": {}
-    },
-    {
-      "type": "PROVIDES",
-      "from": {
-        "node_type": "Dataset",
-        "id": "ab-bind"
-      },
-      "to": {
-        "node_type": "FileType",
-        "id": "csv"
-      },
-      "properties": {}
-    },
-    {
-      "type": "LABELS",
-      "from": {
-        "node_type": "Dataset",
-        "id": "bprna"
-      },
-      "to": {
-        "node_type": "Metric",
-        "id": "contact_map"
-      },
-      "properties": {}
-    },
-    {
-      "type": "PROVIDES",
-      "from": {
-        "node_type": "Dataset",
-        "id": "bprna"
-      },
-      "to": {
-        "node_type": "FileType",
-        "id": "fasta"
-      },
-      "properties": {}
-    },
-    {
-      "type": "PROVIDES",
-      "from": {
-        "node_type": "Dataset",
-        "id": "bprna"
-      },
-      "to": {
-        "node_type": "FileType",
-        "id": "csv"
-      },
-      "properties": {}
-    },
-    {
-      "type": "LABELS",
-      "from": {
-        "node_type": "Dataset",
-        "id": "brenda"
-      },
-      "to": {
-        "node_type": "Metric",
-        "id": "kcat"
-      },
-      "properties": {}
-    },
-    {
-      "type": "LABELS",
-      "from": {
-        "node_type": "Dataset",
-        "id": "brenda"
-      },
-      "to": {
-        "node_type": "Metric",
-        "id": "km"
-      },
-      "properties": {}
-    },
-    {
-      "type": "LABELS",
-      "from": {
-        "node_type": "Dataset",
-        "id": "brenda"
-      },
-      "to": {
-        "node_type": "Metric",
-        "id": "ki"
-      },
-      "properties": {}
-    },
-    {
-      "type": "PROVIDES",
-      "from": {
-        "node_type": "Dataset",
-        "id": "brenda"
-      },
-      "to": {
-        "node_type": "FileType",
-        "id": "json"
-      },
-      "properties": {}
-    },
-    {
-      "type": "PROVIDES",
-      "from": {
-        "node_type": "Dataset",
-        "id": "brenda"
-      },
-      "to": {
-        "node_type": "FileType",
-        "id": "csv"
-      },
-      "properties": {}
-    },
-    {
-      "type": "LABELS",
-      "from": {
-        "node_type": "Dataset",
-        "id": "cath"
-      },
-      "to": {
-        "node_type": "Metric",
-        "id": "embedding"
-      },
-      "properties": {}
-    },
-    {
-      "type": "PROVIDES",
-      "from": {
-        "node_type": "Dataset",
-        "id": "cath"
-      },
-      "to": {
-        "node_type": "FileType",
-        "id": "fasta"
-      },
-      "properties": {}
-    },
-    {
-      "type": "PROVIDES",
-      "from": {
-        "node_type": "Dataset",
-        "id": "cath"
-      },
-      "to": {
-        "node_type": "FileType",
-        "id": "pdb"
-      },
-      "properties": {}
-    },
-    {
-      "type": "LABELS",
-      "from": {
-        "node_type": "Dataset",
-        "id": "catpred-db"
-      },
-      "to": {
-        "node_type": "Metric",
-        "id": "kcat"
-      },
-      "properties": {}
-    },
-    {
-      "type": "LABELS",
-      "from": {
-        "node_type": "Dataset",
-        "id": "catpred-db"
-      },
-      "to": {
-        "node_type": "Metric",
-        "id": "km"
-      },
-      "properties": {}
-    },
-    {
-      "type": "PROVIDES",
-      "from": {
-        "node_type": "Dataset",
-        "id": "catpred-db"
-      },
-      "to": {
-        "node_type": "FileType",
-        "id": "fasta"
-      },
-      "properties": {}
-    },
-    {
-      "type": "PROVIDES",
-      "from": {
-        "node_type": "Dataset",
-        "id": "catpred-db"
-      },
-      "to": {
-        "node_type": "FileType",
-        "id": "smiles"
-      },
-      "properties": {}
-    },
-    {
-      "type": "PROVIDES",
-      "from": {
-        "node_type": "Dataset",
-        "id": "catpred-db"
-      },
-      "to": {
-        "node_type": "FileType",
-        "id": "csv"
-      },
-      "properties": {}
-    },
-    {
-      "type": "LABELS",
-      "from": {
-        "node_type": "Dataset",
-        "id": "cellxgene-census"
-      },
-      "to": {
-        "node_type": "Metric",
-        "id": "expression_level"
-      },
-      "properties": {}
-    },
-    {
-      "type": "PROVIDES",
-      "from": {
-        "node_type": "Dataset",
-        "id": "cellxgene-census"
-      },
-      "to": {
-        "node_type": "FileType",
-        "id": "csv"
-      },
-      "properties": {}
-    },
-    {
-      "type": "PROVIDES",
-      "from": {
-        "node_type": "Dataset",
-        "id": "cellxgene-census"
-      },
-      "to": {
-        "node_type": "FileType",
-        "id": "h5ad"
-      },
-      "properties": {}
-    },
-    {
-      "type": "LABELS",
-      "from": {
-        "node_type": "Dataset",
-        "id": "esm-metagenomic-atlas"
-      },
-      "to": {
-        "node_type": "Metric",
-        "id": "plddt"
-      },
-      "properties": {}
-    },
-    {
-      "type": "LABELS",
-      "from": {
-        "node_type": "Dataset",
-        "id": "esm-metagenomic-atlas"
-      },
-      "to": {
-        "node_type": "Metric",
-        "id": "embedding"
-      },
-      "properties": {}
-    },
-    {
-      "type": "PROVIDES",
-      "from": {
-        "node_type": "Dataset",
-        "id": "esm-metagenomic-atlas"
-      },
-      "to": {
-        "node_type": "FileType",
-        "id": "fasta"
-      },
-      "properties": {}
-    },
-    {
-      "type": "PROVIDES",
-      "from": {
-        "node_type": "Dataset",
-        "id": "esm-metagenomic-atlas"
-      },
-      "to": {
-        "node_type": "FileType",
-        "id": "pdb"
-      },
-      "properties": {}
-    },
-    {
-      "type": "LABELS",
-      "from": {
-        "node_type": "Dataset",
-        "id": "indi"
-      },
-      "to": {
-        "node_type": "Metric",
-        "id": "embedding"
-      },
-      "properties": {}
-    },
-    {
-      "type": "LABELS",
-      "from": {
-        "node_type": "Dataset",
-        "id": "indi"
-      },
-      "to": {
-        "node_type": "Metric",
-        "id": "binding_affinity"
-      },
-      "properties": {}
-    },
-    {
-      "type": "PROVIDES",
-      "from": {
-        "node_type": "Dataset",
-        "id": "indi"
-      },
-      "to": {
-        "node_type": "FileType",
-        "id": "fasta"
-      },
-      "properties": {}
-    },
-    {
-      "type": "PROVIDES",
-      "from": {
-        "node_type": "Dataset",
-        "id": "indi"
-      },
-      "to": {
-        "node_type": "FileType",
-        "id": "csv"
-      },
-      "properties": {}
-    },
-    {
-      "type": "LABELS",
-      "from": {
-        "node_type": "Dataset",
-        "id": "kinhub-27k"
-      },
-      "to": {
-        "node_type": "Metric",
-        "id": "kcat"
-      },
-      "properties": {}
-    },
-    {
-      "type": "LABELS",
-      "from": {
-        "node_type": "Dataset",
-        "id": "kinhub-27k"
-      },
-      "to": {
-        "node_type": "Metric",
-        "id": "km"
-      },
-      "properties": {}
-    },
-    {
-      "type": "PROVIDES",
-      "from": {
-        "node_type": "Dataset",
-        "id": "kinhub-27k"
-      },
-      "to": {
-        "node_type": "FileType",
-        "id": "fasta"
-      },
-      "properties": {}
-    },
-    {
-      "type": "PROVIDES",
-      "from": {
-        "node_type": "Dataset",
-        "id": "kinhub-27k"
-      },
-      "to": {
-        "node_type": "FileType",
-        "id": "csv"
-      },
-      "properties": {}
-    },
-    {
-      "type": "LABELS",
-      "from": {
-        "node_type": "Dataset",
-        "id": "megascale"
-      },
-      "to": {
-        "node_type": "Metric",
-        "id": "ddG_bind"
-      },
-      "properties": {}
-    },
-    {
-      "type": "PROVIDES",
-      "from": {
-        "node_type": "Dataset",
-        "id": "megascale"
-      },
-      "to": {
-        "node_type": "FileType",
-        "id": "fasta"
-      },
-      "properties": {}
-    },
-    {
-      "type": "PROVIDES",
-      "from": {
-        "node_type": "Dataset",
-        "id": "megascale"
-      },
-      "to": {
-        "node_type": "FileType",
-        "id": "csv"
-      },
-      "properties": {}
-    },
-    {
-      "type": "LABELS",
-      "from": {
-        "node_type": "Dataset",
-        "id": "ncbi-refseq"
-      },
-      "to": {
-        "node_type": "Metric",
-        "id": "embedding"
-      },
-      "properties": {}
-    },
-    {
-      "type": "PROVIDES",
-      "from": {
-        "node_type": "Dataset",
-        "id": "ncbi-refseq"
-      },
-      "to": {
-        "node_type": "FileType",
-        "id": "fasta"
-      },
-      "properties": {}
-    },
-    {
-      "type": "LABELS",
-      "from": {
-        "node_type": "Dataset",
-        "id": "oas"
-      },
-      "to": {
-        "node_type": "Metric",
-        "id": "embedding"
-      },
-      "properties": {}
-    },
-    {
-      "type": "PROVIDES",
-      "from": {
-        "node_type": "Dataset",
-        "id": "oas"
-      },
-      "to": {
-        "node_type": "FileType",
-        "id": "fasta"
-      },
-      "properties": {}
-    },
-    {
-      "type": "PROVIDES",
-      "from": {
-        "node_type": "Dataset",
-        "id": "oas"
-      },
-      "to": {
-        "node_type": "FileType",
-        "id": "csv"
-      },
-      "properties": {}
-    },
-    {
-      "type": "PROVIDES",
-      "from": {
-        "node_type": "Dataset",
-        "id": "pdb"
-      },
-      "to": {
-        "node_type": "FileType",
-        "id": "mmcif"
-      },
-      "properties": {}
-    },
-    {
-      "type": "PROVIDES",
-      "from": {
-        "node_type": "Dataset",
-        "id": "pdb"
-      },
-      "to": {
-        "node_type": "FileType",
-        "id": "pdb"
-      },
-      "properties": {}
-    },
-    {
-      "type": "LABELS",
-      "from": {
-        "node_type": "Dataset",
-        "id": "pdbbind"
-      },
-      "to": {
-        "node_type": "Metric",
-        "id": "binding_affinity"
-      },
-      "properties": {}
-    },
-    {
-      "type": "LABELS",
-      "from": {
-        "node_type": "Dataset",
-        "id": "pdbbind"
-      },
-      "to": {
-        "node_type": "Metric",
-        "id": "kd"
-      },
-      "properties": {}
-    },
-    {
-      "type": "LABELS",
-      "from": {
-        "node_type": "Dataset",
-        "id": "pdbbind"
-      },
-      "to": {
-        "node_type": "Metric",
-        "id": "ki"
-      },
-      "properties": {}
-    },
-    {
-      "type": "PROVIDES",
-      "from": {
-        "node_type": "Dataset",
-        "id": "pdbbind"
-      },
-      "to": {
-        "node_type": "FileType",
-        "id": "pdb"
-      },
-      "properties": {}
-    },
-    {
-      "type": "PROVIDES",
-      "from": {
-        "node_type": "Dataset",
-        "id": "pdbbind"
-      },
-      "to": {
-        "node_type": "FileType",
-        "id": "csv"
-      },
-      "properties": {}
-    },
-    {
-      "type": "LABELS",
-      "from": {
-        "node_type": "Dataset",
-        "id": "rna3db"
-      },
-      "to": {
-        "node_type": "Metric",
-        "id": "plddt"
-      },
-      "properties": {}
-    },
-    {
-      "type": "PROVIDES",
-      "from": {
-        "node_type": "Dataset",
-        "id": "rna3db"
-      },
-      "to": {
-        "node_type": "FileType",
-        "id": "fasta"
-      },
-      "properties": {}
-    },
-    {
-      "type": "PROVIDES",
-      "from": {
-        "node_type": "Dataset",
-        "id": "rna3db"
-      },
-      "to": {
-        "node_type": "FileType",
-        "id": "mmcif"
-      },
-      "properties": {}
-    },
-    {
-      "type": "PROVIDES",
-      "from": {
-        "node_type": "Dataset",
-        "id": "rna3db"
-      },
-      "to": {
-        "node_type": "FileType",
-        "id": "pdb"
-      },
-      "properties": {}
-    },
-    {
-      "type": "LABELS",
-      "from": {
-        "node_type": "Dataset",
-        "id": "rnacentral"
-      },
-      "to": {
-        "node_type": "Metric",
-        "id": "embedding"
-      },
-      "properties": {}
-    },
-    {
-      "type": "PROVIDES",
-      "from": {
-        "node_type": "Dataset",
-        "id": "rnacentral"
-      },
-      "to": {
-        "node_type": "FileType",
-        "id": "fasta"
-      },
-      "properties": {}
-    },
-    {
-      "type": "LABELS",
-      "from": {
-        "node_type": "Dataset",
-        "id": "sabdab"
-      },
-      "to": {
-        "node_type": "Metric",
-        "id": "binding_affinity"
-      },
-      "properties": {}
-    },
-    {
-      "type": "PROVIDES",
-      "from": {
-        "node_type": "Dataset",
-        "id": "sabdab"
-      },
-      "to": {
-        "node_type": "FileType",
-        "id": "mmcif"
-      },
-      "properties": {}
-    },
-    {
-      "type": "PROVIDES",
-      "from": {
-        "node_type": "Dataset",
-        "id": "sabdab"
-      },
-      "to": {
-        "node_type": "FileType",
-        "id": "pdb"
-      },
-      "properties": {}
-    },
-    {
-      "type": "LABELS",
-      "from": {
-        "node_type": "Dataset",
-        "id": "sabio-rk"
-      },
-      "to": {
-        "node_type": "Metric",
-        "id": "kcat"
-      },
-      "properties": {}
-    },
-    {
-      "type": "LABELS",
-      "from": {
-        "node_type": "Dataset",
-        "id": "sabio-rk"
-      },
-      "to": {
-        "node_type": "Metric",
-        "id": "km"
-      },
-      "properties": {}
-    },
-    {
-      "type": "PROVIDES",
-      "from": {
-        "node_type": "Dataset",
-        "id": "sabio-rk"
-      },
-      "to": {
-        "node_type": "FileType",
-        "id": "json"
-      },
-      "properties": {}
-    },
-    {
-      "type": "PROVIDES",
-      "from": {
-        "node_type": "Dataset",
-        "id": "sabio-rk"
-      },
-      "to": {
-        "node_type": "FileType",
-        "id": "csv"
-      },
-      "properties": {}
-    },
-    {
-      "type": "LABELS",
-      "from": {
-        "node_type": "Dataset",
-        "id": "sdab-db"
-      },
-      "to": {
-        "node_type": "Metric",
-        "id": "binding_affinity"
-      },
-      "properties": {}
-    },
-    {
-      "type": "LABELS",
-      "from": {
-        "node_type": "Dataset",
-        "id": "sdab-db"
-      },
-      "to": {
-        "node_type": "Metric",
-        "id": "kd"
-      },
-      "properties": {}
-    },
-    {
-      "type": "PROVIDES",
-      "from": {
-        "node_type": "Dataset",
-        "id": "sdab-db"
-      },
-      "to": {
-        "node_type": "FileType",
-        "id": "fasta"
-      },
-      "properties": {}
-    },
-    {
-      "type": "PROVIDES",
-      "from": {
-        "node_type": "Dataset",
-        "id": "sdab-db"
-      },
-      "to": {
-        "node_type": "FileType",
-        "id": "csv"
-      },
-      "properties": {}
-    },
-    {
-      "type": "LABELS",
-      "from": {
-        "node_type": "Dataset",
-        "id": "skempi-v2"
-      },
-      "to": {
-        "node_type": "Metric",
-        "id": "ddG_bind"
-      },
-      "properties": {}
-    },
-    {
-      "type": "PROVIDES",
-      "from": {
-        "node_type": "Dataset",
-        "id": "skempi-v2"
-      },
-      "to": {
-        "node_type": "FileType",
-        "id": "pdb"
-      },
-      "properties": {}
-    },
-    {
-      "type": "PROVIDES",
-      "from": {
-        "node_type": "Dataset",
-        "id": "skempi-v2"
-      },
-      "to": {
-        "node_type": "FileType",
-        "id": "csv"
-      },
-      "properties": {}
-    },
-    {
-      "type": "LABELS",
-      "from": {
-        "node_type": "Dataset",
-        "id": "uniref50-uniref90"
-      },
-      "to": {
-        "node_type": "Metric",
-        "id": "embedding"
-      },
-      "properties": {}
-    },
-    {
-      "type": "PROVIDES",
-      "from": {
-        "node_type": "Dataset",
-        "id": "uniref50-uniref90"
-      },
-      "to": {
-        "node_type": "FileType",
-        "id": "fasta"
-      },
-      "properties": {}
     }
   ],
   "indexes": {
@@ -20025,6 +20897,10 @@
         "deepgoplus",
         "netgo-3",
         "microsoft-protnote",
+        "calico-borzoi",
+        "ji-dnabert",
+        "deepmind-enformer",
+        "hazyresearch-hyenadna",
         "instadeep-nucleotide-transformer",
         "pioneer",
         "pplm",
@@ -20038,6 +20914,7 @@
         "alphabind",
         "google-deepmind-alphafold2",
         "google-deepmind-alphafold3",
+        "elnaggarlab-ankh",
         "antiberta",
         "boltz-1",
         "boltz-2",
@@ -20069,13 +20946,16 @@
         "helixon-omegafold",
         "p2pxml",
         "zhanggroup-pplm-2026",
+        "salesforce-progen2",
         "rostlab-prot-t5-xl",
+        "brandes-proteinbert",
         "bytedance-protenix",
         "rossetta-rosettafold",
         "rosettafold3",
         "spurs",
         "zhanghaotian-ssif-affinity",
         "thermomppn",
+        "churchlab-unirep",
         "deepmvp",
         "mtprompt-ptm",
         "ptm-predictor",
@@ -20086,6 +20966,8 @@
         "rnabpflow"
       ],
       "smiles": [
+        "chemberta",
+        "ibm-molformer",
         "aldele",
         "catapro",
         "maranas-catpred",
@@ -20111,6 +20993,22 @@
         "nesso-1",
         "onionnet-2",
         "pafnucy"
+      ],
+      "json": [
+        "zitniklab-txgnn",
+        "bioreason-pro",
+        "microsoft-protnote",
+        "google-deepmind-alphafold3",
+        "bindcraft",
+        "boltz-2",
+        "fredhutch-cosine",
+        "`biohub-esmfold2`",
+        "biogeom-geoflow-v3",
+        "bytedance-protenix",
+        "rfdiffusion",
+        "rfdiffusion3",
+        "rosettafold3",
+        "mtprompt-ptm"
       ],
       "pdb": [
         "enzyclip",
@@ -20166,22 +21064,9 @@
         "evolvepro",
         "gearbind",
         "marks-lab-ml-nanobody-maturation",
-        "scgpt"
-      ],
-      "json": [
-        "bioreason-pro",
-        "microsoft-protnote",
-        "google-deepmind-alphafold3",
-        "bindcraft",
-        "boltz-2",
-        "fredhutch-cosine",
-        "`biohub-esmfold2`",
-        "biogeom-geoflow-v3",
-        "bytedance-protenix",
-        "rfdiffusion",
-        "rfdiffusion3",
-        "rosettafold3",
-        "mtprompt-ptm"
+        "theodoris-geneformer",
+        "scgpt",
+        "scbert"
       ],
       "mmcif": [
         "xbind"
@@ -20272,7 +21157,15 @@
         "evolutionaryscale-esm3-sm-open",
         "zhang-itasser"
       ],
+      "expression_level": [
+        "calico-borzoi",
+        "deepmind-enformer",
+        "aist-multidim-vhh-maturation",
+        "scgpt"
+      ],
       "embedding": [
+        "ji-dnabert",
+        "hazyresearch-hyenadna",
         "instadeep-nucleotide-transformer",
         "aliyun-lucaone",
         "ablang",
@@ -20280,6 +21173,7 @@
         "fudan-aippa",
         "google-deepmind-alphafold2",
         "google-deepmind-alphafold3",
+        "elnaggarlab-ankh",
         "antiberta",
         "boltz-1",
         "sokrypton-colabfold",
@@ -20311,7 +21205,9 @@
         "onionnet-2",
         "pafnucy",
         "zhanggroup-pplm-2026",
+        "salesforce-progen2",
         "rostlab-prot-t5-xl",
+        "brandes-proteinbert",
         "proteinmpnn",
         "bytedance-protenix",
         "rfdiffusion",
@@ -20319,12 +21215,15 @@
         "spurs",
         "zhanghaotian-ssif-affinity",
         "thermomppn",
+        "churchlab-unirep",
         "plant-rna-fm",
         "rhofold-plus",
         "baidu-rnaernie",
         "rna-fm",
         "rnabpflow",
-        "scgpt"
+        "theodoris-geneformer",
+        "scgpt",
+        "scbert"
       ],
       "binding_site": [
         "grasp",
@@ -20443,157 +21342,29 @@
       "rsa": [
         "deeppredict"
       ],
-      "expression_level": [
-        "aist-multidim-vhh-maturation",
-        "scgpt"
-      ],
       "ptm_site": [
         "deepmvp",
         "mtprompt-ptm",
         "ptm-predictor"
       ]
     },
-    "by_metric_tool": {
-      "binding_affinity": [
-        "csm-ab",
-        "flex-ddg",
-        "foldx",
-        "mcsm-ab",
-        "mcsm-ab2",
-        "mmcsm-ab",
-        "mutabind2",
-        "openfe",
-        "prodigy"
-      ],
-      "kd": [
-        "csm-ab",
-        "prodigy"
-      ],
-      "docking_score": [
-        "csm-ab"
-      ],
-      "ddG_bind": [
-        "flex-ddg",
-        "foldx",
-        "mcsm-ab",
-        "mcsm-ab2",
-        "mmcsm-ab",
-        "mutabind2",
-        "openfe"
-      ]
-    },
-    "by_metric_dataset": {
-      "ddG_bind": [
-        "ab-bind",
-        "megascale",
-        "skempi-v2"
-      ],
-      "contact_map": [
-        "bprna"
-      ],
-      "kcat": [
-        "brenda",
-        "catpred-db",
-        "kinhub-27k",
-        "sabio-rk"
-      ],
-      "km": [
-        "brenda",
-        "catpred-db",
-        "kinhub-27k",
-        "sabio-rk"
-      ],
-      "ki": [
-        "brenda",
-        "pdbbind"
-      ],
-      "embedding": [
-        "cath",
-        "esm-metagenomic-atlas",
-        "indi",
-        "ncbi-refseq",
-        "oas",
-        "rnacentral",
-        "uniref50-uniref90"
-      ],
-      "expression_level": [
-        "cellxgene-census"
-      ],
-      "plddt": [
-        "esm-metagenomic-atlas",
-        "rna3db"
-      ],
-      "binding_affinity": [
-        "indi",
-        "pdbbind",
-        "sabdab",
-        "sdab-db"
-      ],
-      "kd": [
-        "pdbbind",
-        "sdab-db"
-      ]
-    },
-    "by_format_dataset": {
-      "pdb": [
-        "ab-bind",
-        "cath",
-        "esm-metagenomic-atlas",
-        "pdb",
-        "pdbbind",
-        "rna3db",
-        "sabdab",
-        "skempi-v2"
-      ],
-      "csv": [
-        "ab-bind",
-        "bprna",
-        "brenda",
-        "catpred-db",
-        "cellxgene-census",
-        "indi",
-        "kinhub-27k",
-        "megascale",
-        "oas",
-        "pdbbind",
-        "sabio-rk",
-        "sdab-db",
-        "skempi-v2"
-      ],
-      "fasta": [
-        "bprna",
-        "cath",
-        "catpred-db",
-        "esm-metagenomic-atlas",
-        "indi",
-        "kinhub-27k",
-        "megascale",
-        "ncbi-refseq",
-        "oas",
-        "rna3db",
-        "rnacentral",
-        "sdab-db",
-        "uniref50-uniref90"
-      ],
-      "json": [
-        "brenda",
-        "sabio-rk"
-      ],
-      "smiles": [
-        "catpred-db"
-      ],
-      "h5ad": [
-        "cellxgene-census"
-      ],
-      "mmcif": [
-        "pdb",
-        "rna3db",
-        "sabdab"
-      ]
-    },
     "by_category": {
+      "biomedical-text": [
+        "dmis-lab-biobert",
+        "microsoft-biogpt",
+        "stanford-biomedlm",
+        "biomistral",
+        "ufl-gatortron",
+        "google-med-palm2",
+        "microsoft-pubmedbert"
+      ],
       "cellular": [
         "deeploc2"
+      ],
+      "chemistry": [
+        "chemberta",
+        "ibm-molformer",
+        "zitniklab-txgnn"
       ],
       "enzyme": [
         "aldele",
@@ -20634,6 +21405,10 @@
         "microsoft-protnote"
       ],
       "genome": [
+        "calico-borzoi",
+        "ji-dnabert",
+        "deepmind-enformer",
+        "hazyresearch-hyenadna",
         "instadeep-nucleotide-transformer"
       ],
       "interaction": [
@@ -20657,6 +21432,7 @@
         "alphabind",
         "google-deepmind-alphafold2",
         "google-deepmind-alphafold3",
+        "elnaggarlab-ankh",
         "antiberta",
         "antipasti",
         "bind-ddg",
@@ -20705,7 +21481,9 @@
         "p2pxml",
         "pafnucy",
         "zhanggroup-pplm-2026",
+        "salesforce-progen2",
         "rostlab-prot-t5-xl",
+        "brandes-proteinbert",
         "proteinmpnn",
         "bytedance-protenix",
         "rfdiffusion",
@@ -20714,7 +21492,8 @@
         "rosettafold3",
         "spurs",
         "zhanghaotian-ssif-affinity",
-        "thermomppn"
+        "thermomppn",
+        "churchlab-unirep"
       ],
       "ptm": [
         "deepmvp",
@@ -20729,7 +21508,9 @@
         "rnabpflow"
       ],
       "single-cell": [
-        "scgpt"
+        "theodoris-geneformer",
+        "scgpt",
+        "scbert"
       ]
     },
     "by_category_dataset": {
@@ -20737,6 +21518,9 @@
         "catpred-db",
         "brenda",
         "kinhub-27k"
+      ],
+      "genome": [
+        "ncbi-refseq"
       ],
       "protein": [
         "oas",
@@ -20748,6 +21532,7 @@
         "ab-bind",
         "sdab-db",
         "uniref50-uniref90",
+        "esm-metagenomic-atlas",
         "cath",
         "megascale"
       ],

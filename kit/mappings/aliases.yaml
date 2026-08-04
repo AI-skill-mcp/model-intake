@@ -69,6 +69,37 @@ models:
   UniKP: unikp
   CatPred: catpred
 
+  # ben-air bio-llm 批量（2026-07-28）
+  ProGen2: salesforce-progen2
+  ProGen-2: salesforce-progen2
+  Ankh: elnaggarlab-ankh
+  UniRep: churchlab-unirep
+  ProteinBERT: brandes-proteinbert
+  DNABERT: ji-dnabert
+  DNA-BERT: ji-dnabert
+  HyenaDNA: hazyresearch-hyenadna
+  Hyena-DNA: hazyresearch-hyenadna
+  Enformer: deepmind-enformer
+  Borzoi: calico-borzoi
+  Geneformer: theodoris-geneformer
+  scBERT: scbert
+  sc-BERT: scbert
+  BioGPT: microsoft-biogpt
+  BioBERT: dmis-lab-biobert
+  PubMedBERT: microsoft-pubmedbert
+  BioMedLM: stanford-biomedlm
+  PubMedGPT: stanford-biomedlm
+  BioMistral: biomistral
+  GatorTron: ufl-gatortron
+  Med-PaLM 2: google-med-palm2
+  Med-PaLM2: google-med-palm2
+  MedPaLM 2: google-med-palm2
+  TxGNN: zitniklab-txgnn
+  ChemBERTa: chemberta
+  ChemBERTa-2: chemberta
+  MoLFormer: ibm-molformer
+  MolFormer: ibm-molformer
+
 tools:
   bpRNA: bprna
   DSSR: dssr
@@ -88,6 +119,10 @@ tools:
   mmCSM-AB: mcsm-ab2
   MutaBind2: mutabind2
   MutaBind: mutabind2
+  ViennaRNA: viennarna
+  Vienna RNA: viennarna
+  RNAfold: viennarna
+  RNAlib: viennarna
 
 external_policy:
   create_stub: true
