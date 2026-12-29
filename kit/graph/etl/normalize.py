@@ -83,13 +83,25 @@ def resolve_model_id(name: str, model_aliases: dict[str, str], known_ids: set[st
 
 
 def infer_file_types(text: str) -> list[str]:
-    """从 input_format / output_format 文本推断 FileType ID 列表。"""
+    """按工作区格式映射识别 I/O；映射文件不存在时使用内置兼容表。"""
     if not text:
         return []
+    from etl.config import get_paths
+
+    keywords = _FORMAT_KEYWORDS
+    mapping_path = get_paths().mappings / "format-keywords.yaml"
+    if mapping_path.exists():
+        mapping = yaml.safe_load(mapping_path.read_text(encoding="utf-8")) or {}
+        keywords = [
+            (str(item["keyword"]).lower(), str(item["format_id"]))
+            for item in mapping.get("keywords", [])
+        ]
     lower = text.lower()
     found: list[str] = []
-    for keyword, fmt_id in _FORMAT_KEYWORDS:
-        if keyword in lower and fmt_id not in found:
+    for keyword, fmt_id in keywords:
+        # JSONL 不能误作 JSON，.fastq 不能因 .fa 被误作 FASTA。
+        pattern = r"(?<![a-z0-9_])" + re.escape(keyword) + r"(?![a-z0-9_])"
+        if re.search(pattern, lower) and fmt_id not in found:
             found.append(fmt_id)
     return found
 

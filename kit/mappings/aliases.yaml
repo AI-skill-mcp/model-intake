@@ -100,6 +100,67 @@ models:
   MoLFormer: ibm-molformer
   MolFormer: ibm-molformer
 
+  # 2026-11-11 生物模型批量收录
+  "rfd4-proteina": rfd4-proteina
+  "RFD4-Proteina": rfd4-proteina
+  "RFD4": rfd4-proteina
+  "RFD4-Proteína": rfd4-proteina
+  "instructpro2": instructpro2
+  "InstructPro2": instructpro2
+  "prompteina": prompteina
+  "Prompteina": prompteina
+  "omnitcr": omnitcr
+  "OmniTCR": omnitcr
+  "trion-1": trion-1
+  "Trion-1": trion-1
+  "panda": panda
+  "PANDA": panda
+  "Protein All-atom Nested-tree Denoising Architecture": panda
+  "alphaprotein-novo": alphaprotein-novo
+  "AlphaProtein Novo": alphaprotein-novo
+  "AP Novo": alphaprotein-novo
+  "AP Novo Generator": alphaprotein-novo
+  "enzgfm": enzgfm
+  "EnzGFM": enzgfm
+  "ragenome": ragenome
+  "RAGenome": ragenome
+  "gpn-star": gpn-star
+  "GPN-Star": gpn-star
+  "Genomic Pretrained Network with Species Tree and Alignment Representations": gpn-star
+  "alphagenome": alphagenome
+  "AlphaGenome": alphagenome
+  "evo2": evo2
+  "Evo 2": evo2
+  "Evo2": evo2
+  "ribospan": ribospan
+  "RIBOSPAN": ribospan
+  "RiboSpan": ribospan
+  "RIBOSPAN-FM": ribospan
+  "structrfm": structrfm
+  "structRFM": structrfm
+  "Structure-guided RNA Foundation Model": structrfm
+  "eco-rna": eco-rna
+  "Eco-RNA": eco-rna
+  "screp": screp
+  "scRep": screp
+  "scRep-3M; scRep-30M": screp
+  "scrm": scrm
+  "scRM": scrm
+  "Single-cell Read Model": scrm
+  "tahoe-x1": tahoe-x1
+  "Tahoe-x1": tahoe-x1
+  "Tx1; Tahoe-X1": tahoe-x1
+  "state": state
+  "State": state
+  "STATE; State Embedding; State Transition": state
+  "biomatrix": biomatrix
+  "BioMatrix": biomatrix
+  "amix-2": amix-2
+  "AMix-2": amix-2
+  "AMix-2 dLLM; AMix-2 AR": amix-2
+  "gpt-6-rosalind": gpt-6-rosalind
+  "GPT-6 Rosalind": gpt-6-rosalind
+
 tools:
   bpRNA: bprna
   DSSR: dssr

@@ -36,3 +36,49 @@ keywords:
     format_id: python_api
   - keyword: python sdk
     format_id: python_api
+
+  # 2026-11-11 批量模型 I/O 与关联数据分发格式
+  - keyword: "h5ad"
+    format_id: h5ad
+  - keyword: "anndata"
+    format_id: h5ad
+  - keyword: "pir"
+    format_id: pir-alignment
+  - keyword: ".ali"
+    format_id: pir-alignment
+  - keyword: "xlsx"
+    format_id: csv
+  - keyword: ".xls"
+    format_id: csv
+  - keyword: "fastq"
+    format_id: fastq
+  - keyword: ".fq"
+    format_id: fastq
+  - keyword: "yaml"
+    format_id: yaml
+  - keyword: "yml"
+    format_id: yaml
+  - keyword: "jsonl"
+    format_id: jsonl
+  - keyword: "maf"
+    format_id: maf
+  - keyword: "bed"
+    format_id: bed
+  - keyword: "bigwig"
+    format_id: bigwig
+  - keyword: ".bw"
+    format_id: bigwig
+  - keyword: "selfies"
+    format_id: selfies
+  - keyword: ".pt"
+    format_id: pytorch-checkpoint
+  - keyword: ".pth"
+    format_id: pytorch-checkpoint
+  - keyword: "pytorch tensor"
+    format_id: pytorch-checkpoint
+  - keyword: "parquet"
+    format_id: parquet
+  - keyword: arrow
+    format_id: arrow
+  - keyword: feather
+    format_id: arrow

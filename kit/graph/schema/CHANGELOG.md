@@ -39,3 +39,10 @@
 - 索引：`by_metric_dataset`、`by_format_dataset`
 - 选型页展示相关数据集；探索图默认可选 LABELS/PROVIDES
 
+
+## 2026-11-11 批量模型收录支持
+
+- 格式关键词以工作区YAML注册表为主，缺失时回退内置表；JSONL/JSON及FASTQ/FASTA独立识别。
+- commercial_use支持模板true/false及有条件权限，避免公开权重限制在图谱中变成unknown。
+- 同步22个模型别名及已验证数据集/格式关联映射；未公开接口不强行构造格式边。
+- 回归验证：tests/test_intake_normalization.py。

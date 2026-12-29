@@ -67,3 +67,74 @@ training_text_aliases:
 
   # 稳定性
   "Megascale数据集 (Nature 2023)": megascale
+
+  # 2026-11-11 批量收录：仅映射已核验的公共来源
+  "uniprotkb": uniprotkb
+  "UniProtKB": uniprotkb
+  "UniProtKB/Swiss-Prot": uniprotkb
+  "UniProtKB/TrEMBL": uniprotkb
+  "Swiss-Prot": uniprotkb
+  "TrEMBL": uniprotkb
+  "alphafold-db": alphafold-db
+  "AlphaFold Protein Structure Database": alphafold-db
+  "AlphaFold DB": alphafold-db
+  "AlphaFoldDB": alphafold-db
+  "AFDB": alphafold-db
+  "pubchem": pubchem
+  "PubChem": pubchem
+  "PubChem Compound": pubchem
+  "ucsc-multiz": ucsc-multiz
+  "UCSC Multiz whole-genome alignments": ucsc-multiz
+  "UCSC Multiz": ucsc-multiz
+  "UCSC multiz100way": ucsc-multiz
+  "UCSC 100-way WGA": ucsc-multiz
+  "100-way WGA": ucsc-multiz
+  "100 vertebrate WGA": ucsc-multiz
+  "ensembl": ensembl
+  "Ensembl": ensembl
+  "encode": encode
+  "ENCODE": encode
+  "ENCODE3": encode
+  "ENCODE 3": encode
+  "gtex": gtex
+  "GTEx": gtex
+  "GTEx v8": gtex
+  "fantom5": fantom5
+  "FANTOM5": fantom5
+  "FANTOM 5": fantom5
+  "4dn": 4dn
+  "4D Nucleome Data Portal": 4dn
+  "4DN": 4dn
+  "4D Nucleome": 4dn
+  "tahoe-100m": tahoe-100m
+  "Tahoe-100M": tahoe-100m
+  "Tahoe100M": tahoe-100m
+  "Tahoe 100M": tahoe-100m
+  "scbasecount": scbasecount
+  "scBaseCount": scbasecount
+  "scBaseCamp": scbasecount
+  "UniRef50": uniref50-uniref90
+  "UniRef90": uniref50-uniref90
+  "UniRef50/90": uniref50-uniref90
+  "PDB": pdb
+  "SAbDab": sabdab
+  "BRENDA": brenda
+  "SABIO-RK": sabio-rk
+  "RNAcentral": rnacentral
+  "CELLxGENE": cellxgene-census
+  "CELLxGENE Census": cellxgene-census
+
+  # 免疫序列及单细胞来源别名
+  "TCRdb 2.0": tcrdb
+  "TCRdb2.0": tcrdb
+  "TCRdb": tcrdb
+  "iReceptor": ireceptor
+  "iReceptor Gateway": ireceptor
+  "IEDB": iedb
+  "Immune Epitope Database": iedb
+  "VDJdb": vdjdb
+  "McPAS-TCR": mcpas-tcr
+  "McPAS TCR": mcpas-tcr
+  "CZ CELLxGENE": cellxgene-census
+  "Arc scBaseCount": scbasecount
+  "Arc scBaseCount（旧名 scBaseCamp）": scbasecount

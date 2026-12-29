@@ -218,11 +218,13 @@ def build_graph(paths: Paths) -> tuple[dict[str, dict], list[dict], dict[str, st
         multimodal = multimodal_raw.strip() in ("是", "true", "True", "yes")
 
         commercial = fields.get("commercial_use", "unknown")
-        if "✅" in commercial or "是" in commercial:
+        commercial_lower = commercial.strip().lower()
+        commercial_prefix = commercial_lower.split("（", 1)[0].split("(", 1)[0].strip()
+        if commercial_prefix in ("true", "yes") or "✅" in commercial or commercial.strip().startswith("是"):
             commercial_use = "allowed"
-        elif "❌" in commercial or "否" in commercial:
+        elif commercial_prefix in ("false", "no") or "❌" in commercial or commercial.strip().startswith("否"):
             commercial_use = "denied"
-        elif "⚠️" in commercial:
+        elif "⚠️" in commercial or commercial.strip().startswith("有条件"):
             commercial_use = "restricted"
         else:
             commercial_use = "unknown"
